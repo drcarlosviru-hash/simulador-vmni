@@ -77,6 +77,10 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
 @keyframes t1{0%{transform:translate(1300px,530px);opacity:0}5%{opacity:1}75%{opacity:1}88%{transform:translate(330px,532px);opacity:0}100%{transform:translate(330px,532px);opacity:0}}
 .traffic.t2{display:none}
 .heliwrap{animation:heli 26s linear infinite}
+/* el helicóptero es el acceso al capítulo «El aire» (Simulador HEMS): se detiene al pasar el ratón o con el foco */
+.heliwrap:hover,.heliwrap:focus-within{animation-play-state:paused}
+.heli-node:hover .heli-tag rect,.heli-node:focus .heli-tag rect{stroke-width:2.5;stroke-opacity:1}
+.heli-tag{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box}
 @keyframes heli{0%{transform:translate(1320px,120px)}45%{transform:translate(700px,96px)}55%{transform:translate(560px,92px)}100%{transform:translate(-160px,70px)}}
 .rotor{animation:rot .12s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes rot{50%{transform:scaleX(.25)}}
@@ -223,7 +227,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-
   <div class="mapwrap">
     <svg id="map" viewBox="0 0 1200 620" role="img" aria-label="Mapa del mundo de la emergencia"></svg>
     <button class="clock" id="clock" title="Cambiar el cielo"></button>
-    <div class="legend">Toca un lugar del mapa para entrar en su capítulo</div>
+    <div class="legend">Toca un lugar del mapa (o el helicóptero) para entrar en su capítulo</div>
   </div>
 
   <div class="caps" id="caps"></div>
@@ -334,9 +338,9 @@ function asegurarEscena(forzar){
 }
 function renderMap(){
   asegurarEscena();
-  const pts = CAPITULOS.map(c => POS[c.id]);
+  const pts = CAPITULOS.filter(c => !c.heli).map(c => POS[c.id]);
   $("#route").setAttribute("d", "M" + pts.map(p => p[2] + " " + p[3]).join(" L"));
-  $("#nodes").innerHTML = CAPITULOS.map(c => {
+  $("#nodes").innerHTML = CAPITULOS.filter(c => !c.heli).map(c => {
     const [x, y, gx, gy] = POS[c.id], st = capStats(c), lk = !unlocked(c), stars = sens.stars(c.id);
     const R = 24, circ = 2 * Math.PI * (R + 5);
     const next = !lk && !st.complete && nextCap() === c;
@@ -361,10 +365,27 @@ function renderMap(){
         </g>
       </g></g>`;
   }).join("");
+  pintarHeli();
   $("#nodes").querySelectorAll(".node").forEach(n => {
     const f = () => openCap(n.dataset.cap);
     n.onclick = f; n.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } };
   });
+}
+/* Capítulo «El aire»: su insignia viaja con el helicóptero del cielo */
+function pintarHeli(){
+  const c = CAPITULOS.find(x => x.heli), h = $("#heli"), tag = $("#heliTag");
+  if (!c || !h || !tag) return;
+  const st = capStats(c), stars = sens.stars(c.id), next = !st.complete && nextCap() === c;
+  tag.innerHTML = `<g transform="translate(10,-50)"><g class="heli-tag">
+    ${next ? `<rect x="-74" y="-14" width="148" height="44" rx="10" fill="${c.color}" opacity=".25" class="pulse"/>` : ""}
+    <rect x="-74" y="-14" width="148" height="44" rx="10" fill="#070b16" fill-opacity=".88" stroke="${c.color}" stroke-opacity=".7" stroke-width="1.5"/>
+    <rect x="-74" y="27" width="${(148 * st.pct / 100).toFixed(1)}" height="3" rx="1.5" fill="${c.color}"/>
+    <circle cx="-56" cy="8" r="11" fill="${c.color}"/><text x="-56" y="12" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="11" font-weight="800" fill="#0b1020">${c.n}</text>
+    <text x="-40" y="4" font-family="Sora,Inter,sans-serif" font-size="12" font-weight="700" fill="#f1f5ff">${esc(c.titulo)} · HEMS</text>
+    <text x="-40" y="20" font-size="11" fill="#fbbf24" letter-spacing="1">${"★".repeat(stars)}<tspan fill="#334166">${"★".repeat(3 - stars)}</tspan><tspan fill="#c9d4f0" font-size="10" letter-spacing="0" font-family="Sora,Inter,sans-serif">  ${st.done}/${st.total} misiones</tspan></text>
+  </g></g>`;
+  const f = () => openCap(c.id);
+  h.onclick = f; h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } };
 }
 function renderCaps(){
   $("#caps").innerHTML = CAPITULOS.map(c => {
@@ -612,7 +633,7 @@ function openSettings(){
       </div>
     </div>`);
   $("#bExp").onclick = () => {
-    const extra = {}; ["phtls_ch","phtls_cs","phtls_qz","phtls_mn","atls_ch","atls_cs","atls_qz","atls_sim","pcr_hist","apad_done","apadSim2","cadtaller","cadehh_hist","hktaller","hiperk_hist","motor_hist","gaso-v1","ecg_hist"].forEach(k => { const v = localStorage.getItem(k); if (v != null) extra[k] = v; });
+    const extra = {}; ["phtls_ch","phtls_cs","phtls_qz","phtls_mn","atls_ch","atls_cs","atls_qz","atls_sim","pcr_hist","apad_done","apadSim2","cadtaller","cadehh_hist","hktaller","hiperk_hist","motor_hist","gaso-v1","ecg_hist","hems-best"].forEach(k => { const v = localStorage.getItem(k); if (v != null) extra[k] = v; });
     const blob = new Blob([JSON.stringify({ mundo: S, modulos: extra, fecha: new Date().toISOString() }, null, 1)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mundo-emergencia-progreso.json"; a.click();
   };
@@ -623,7 +644,7 @@ function openSettings(){
         const d = JSON.parse(t);
         if (!d.mundo) throw 0;
         S = Object.assign(S, d.mundo); save();
-        Object.entries(d.modulos || {}).forEach(([k, v]) => { if (/^(phtls_|atls_|pcr_hist|apad_done|apadSim2|cadtaller|cadehh_hist|hktaller|hiperk_hist|motor_hist|gaso-v1|ecg_hist)/.test(k)) localStorage.setItem(k, v); });
+        Object.entries(d.modulos || {}).forEach(([k, v]) => { if (/^(phtls_|atls_|pcr_hist|apad_done|apadSim2|cadtaller|cadehh_hist|hktaller|hiperk_hist|motor_hist|gaso-v1|ecg_hist|hems-best)/.test(k)) localStorage.setItem(k, v); });
         closeModal(); render(true); toast("✅ Progreso importado");
       }catch(err){ toast("❌ El archivo no es un progreso válido"); }
     });
@@ -633,7 +654,7 @@ function openSettings(){
       <div class="mb row"><button class="btn" id="rNo">Cancelar</button><button class="btn pri" id="rYes">Sí, reiniciar</button></div>`);
     $("#rNo").onclick = openSettings;
     $("#rYes").onclick = () => {
-      ["phtls_ch","phtls_cs","phtls_qz","phtls_mn","atls_ch","atls_cs","atls_qz","atls_sim","pcr_hist","apad_done","apadSim2","cadtaller","cadehh_hist","hktaller","hiperk_hist","motor_hist","gaso-v1","ecg_hist",KEY].forEach(k => localStorage.removeItem(k));
+      ["phtls_ch","phtls_cs","phtls_qz","phtls_mn","atls_ch","atls_cs","atls_qz","atls_sim","pcr_hist","apad_done","apadSim2","cadtaller","cadehh_hist","hktaller","hiperk_hist","motor_hist","gaso-v1","ecg_hist","hems-best",KEY].forEach(k => localStorage.removeItem(k));
       S = { nombre:"", rol:"", visitas:{}, estrellas:{}, mejorNota:{}, manual:{}, noche:0, libre:false, cielo:"", vistos:[], insVistas:[] };
       save(); closeModal(); render(true); openProfile(true);
     };

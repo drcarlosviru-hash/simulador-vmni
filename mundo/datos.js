@@ -194,6 +194,23 @@ const CAPITULOS = [
     ],
     sinExamen: true,
     insignia: { id: "relevo", nombre: "Buen relevo", icono: "🌅", txt: "Capítulo de fin de guardia completado" }
+  },
+  {
+    id: "hems", n: 11, titulo: "El aire", sub: "Helicóptero sanitario · Simulador HEMS SUC",
+    color: "#facc15", icono: "🚁", heli: true, // en el mapa es el helicóptero que cruza el cielo
+    historia: "Suena el teléfono de la base: activación primaria. En el aire no hay segunda oportunidad para lo que se pudo resolver en tierra. Revisa la cabina, respeta el arco de seguridad y decide con sala y comandante.",
+    modulos: [
+      { id: "hems", nombre: "Simulador HEMS SUC", url: "modulos/hems/index.html", desc: "Cabina AW139 y EC145 con fotos reales, zonas de aproximación, 2 misiones (primaria en barranco y secundaria interisla nocturna) y manual operativo." }
+    ],
+    misiones: [
+      { id: "hems_open", txt: "Sube al helicóptero: abre el Simulador HEMS", xp: 50, auto: s => s.visit("hems") },
+      { id: "hems_m1", txt: "Completa la misión primaria (politrauma en barranco)", xp: 100, auto: s => Object.keys(s.obj("hems-best")).some(k => k.startsWith("m1")) },
+      { id: "hems_m2", txt: "Completa la secundaria interisla nocturna", xp: 100, auto: s => Object.keys(s.obj("hems-best")).some(k => k.startsWith("m2")) },
+      { id: "hems_80", txt: "Saca 80 % o más en una misión", xp: 150, auto: s => Object.values(s.obj("hems-best")).some(v => +v >= 80) },
+      { id: "hems_ac", txt: "Vuela una misión en AW139 y otra en EC145", xp: 100, auto: s => { const k = Object.keys(s.obj("hems-best")); return k.some(x => x.endsWith("aw139")) && k.some(x => x.endsWith("h145")); } },
+      { id: "hems_exam", txt: "Supera el examen del capítulo", xp: 0, auto: s => s.stars("hems") >= 1 }
+    ],
+    insignia: { id: "alas", nombre: "Alas del SUC", icono: "🚁", txt: "Examen HEMS superado" }
   }
 ];
 
@@ -251,6 +268,13 @@ const PREGUNTAS = {
     { q: "¿Cómo se pasa de insulina IV a subcutánea?", o: ["Parar la IV y poner la basal a la vez", "Basal SC y mantener la perfusión IV 1–2 h más", "Esperar 24 h de perfusión", "Solo insulina rápida SC"], c: 1, e: "Sin solape quedan horas sin insulina eficaz y la CAD rebota." },
     { q: "Ritmo de descenso recomendado para evitar el edema cerebral:", o: ["Glucosa −150 mg/dL/h", "Glucosa −50 a −70 mg/dL/h y osmolaridad ≤ 3 mOsm/kg/h", "Lo más rápido posible", "Glucosa −10 mg/dL/h"], c: 1, e: "El descenso brusco de la osmolaridad desplaza agua hacia la neurona, sobre todo en jóvenes y en el EHH." },
     { q: "Na⁺ 138, Cl⁻ 100, HCO₃⁻ 10. ¿Brecha aniónica?", o: ["18", "28", "38", "8"], c: 1, e: "138 − (100 + 10) = 28 mEq/L: muy elevada, por la acumulación de cetoácidos." }
+  ],
+  hems: [
+    { q: "¿Quién decide si el helicóptero vuela tras la activación?", o: ["El médico de la base", "El coordinador de sala", "El comandante de la aeronave", "El hospital receptor"], c: 2, e: "Activa el coordinador, pero vuela si lo decide el comandante: es la autoridad final del vuelo (§3)." },
+    { q: "¿Por dónde te aproximas al helicóptero con el rotor en marcha?", o: ["Por el arco frontal, a la vista del piloto", "Por detrás, para no molestar", "Por el lado del rotor de cola", "Por el lado alto si hay pendiente"], c: 0, e: "Arco frontal siempre; nunca el rotor de cola y, en pendiente, por el lado bajo (§4)." },
+    { q: "Base que opera de noche: ¿qué tipo de misión puede hacer?", o: ["Solo primarias", "Primarias y secundarias", "Solo secundarias", "Ninguna"], c: 2, e: "La primaria es solo de día; de noche se permiten las secundarias (§3)." },
+    { q: "Principio clave de la asistencia antes del vuelo:", o: ["Despegar cuanto antes y tratar en el aire", "Resolver en tierra lo que puede complicarse en el aire", "Evitar la vía aérea avanzada", "Retrasar la analgesia"], c: 1, e: "Pre-vuelo: vía aérea, capnografía, tórax drenado, 2 accesos, sondas, temperatura, fijación y parches (§5)." },
+    { q: "Necesitas desfibrilar en vuelo. ¿Qué haces?", o: ["Descargar sin avisar para no perder tiempo", "Esperar siempre al aterrizaje", "Avisar al piloto y descargar tras su confirmación", "Pedir permiso a sala"], c: 2, e: "La desfibrilación en vuelo se hace con aviso y confirmación del piloto (§5)." }
   ],
   atls: [
     { q: "En la revisión primaria ATLS, la «A» incluye:", o: ["Solo la vía aérea", "Vía aérea con restricción del movimiento de la columna cervical", "Analgesia", "Auscultación pulmonar"], c: 1, e: "Se asegura la vía aérea protegiendo la columna cervical hasta descartar lesión." },

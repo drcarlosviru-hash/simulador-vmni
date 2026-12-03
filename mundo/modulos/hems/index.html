@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador HEMS SUC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: operativo, claro, de briefing de tripulación
+   IDEA: la tablet de misión (EFB) que el sanitario lleva en cabina
+   PICTURE: la propia cabina (fotos AW139 / esquema H145) y vistas cenitales del helicóptero
+   COLOUR and TYPE: amarillo HEMS + azul noche + rojo de rótulos de emergencia; Barlow
+   LAYOUT: barra de estado fija, una tarea por pantalla, feedback debajo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1322);--panel:light-dark(#f1f2ee,#152038);--line:light-dark(#d9dbd3,#26355a);--ink:light-dark(#10151f,#eef1f6);--mute:light-dark(#555c68,#a7b1c6);--y:#f0e400;--yink:#10151f;--b:light-dark(#1d3f9e,#6f93ff);--r:#d7262e;--ok:light-dark(#137a3a,#4fd884);--okbg:light-dark(#e3f5e8,#123524);--bad:light-dark(#b3141c,#ff7a7f);--badbg:light-dark(#fde6e7,#3a1519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+header{background:var(--y);color:var(--yink);padding:10px max(4vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header b{font-family:"Barlow Semi Condensed";font-size:20px;margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid currentColor;border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px max(4vw,14px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.hero .pic{border-radius:18px;overflow:hidden;background:#0c1322;min-height:320px;position:relative}
+.hero .pic img,.hero .pic svg{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.lead{color:var(--mute);margin:10px 0 18px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-weight:600}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.lbl{font-weight:600;font-size:14px;color:var(--mute)}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:0;background:var(--b);color:#fff;font-weight:600;font-size:16px}
+.btn.y{background:var(--y);color:var(--yink)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card p{margin:0;color:var(--mute)}
+.card .btn{align-self:flex-start;margin-top:auto}
+.tag{font-size:13px;font-weight:600;color:var(--b)}
+.note{font-size:13px;color:var(--mute)}
+/* cabina */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal>figure{flex:0 0 min(86%,420px);scroll-snap-align:start;margin:0}
+.ph{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.ph img{width:100%;display:block}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;background:var(--r);box-shadow:0 0 0 3px rgba(0,0,0,.35);padding:0}
+.dot.on{background:var(--y)}
+@media(prefers-reduced-motion:no-preference){.dot{animation:pu 1.8s infinite}@keyframes pu{50%{box-shadow:0 0 0 9px rgba(215,38,46,.25)}}}
+.info{background:var(--panel);border-left:5px solid var(--y);border-radius:12px;padding:14px 16px;margin:12px 0;min-height:70px}
+.info b{display:block;font-family:"Barlow Semi Condensed";font-size:19px}
+.ref{display:inline-block;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 7px;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px}
+.svgbox{background:var(--panel);border-radius:16px;padding:8px}
+.svgbox svg{width:100%;height:auto;display:block;max-height:560px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+/* juego */
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.bar .ph2{font-weight:700;margin-right:auto}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:-6px 0 14px}.prog i{display:block;height:100%;background:var(--y)}
+.radio{background:#0c1322;color:#e9f0ff;border-radius:14px;padding:14px 16px;margin:12px 0;font-size:16px;border-left:5px solid var(--y)}
+.radio .who{font-family:"Barlow Semi Condensed";color:var(--y);font-size:15px;display:block;margin-bottom:4px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{text-align:left;min-height:48px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16px;display:flex;gap:10px;align-items:flex-start}
+.opt .k{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel{border-color:var(--b)}.opt.sel .k{background:var(--b);border-color:var(--b);color:#fff}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt .st{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.seq{display:grid;gap:6px;margin:10px 0;counter-reset:n}
+.seq button{counter-increment:n;text-align:left;min-height:44px;padding:10px 12px;border-radius:10px;border:2px solid var(--b);background:var(--bg)}
+.seq button::before{content:counter(n) ". ";font-weight:700;color:var(--b)}
+.fb{border-radius:14px;padding:14px 16px;margin:14px 0}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)}.fb.ko{background:var(--badbg);border:2px solid var(--bad)}
+.fb h3{margin-bottom:4px}.fb p{margin:6px 0 0}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.zone path{cursor:pointer;transition:opacity .2s}
+.hit{cursor:crosshair}
+.big{font-family:"Barlow Semi Condensed";font-size:clamp(52px,12vw,96px);line-height:1}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi div{background:var(--panel);border-radius:12px;padding:12px}.kpi b{display:block;font-size:26px;font-family:"Barlow Semi Condensed"}.kpi span{font-size:13px;color:var(--mute)}
+details{background:var(--panel);border-radius:12px;margin:8px 0;padding:0 14px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;font-family:"Barlow Semi Condensed";font-size:19px}
+details ul{margin:0 0 14px;padding-left:20px}
+@media(max-width:420px){header b{font-size:17px}.chip{font-size:12px;padding:1px 8px}header{gap:6px}}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero .pic{min-height:260px;order:-1}}
+</style>
+</head>
+<body>
+<header><b>Simulador HEMS · SUC</b><span class="chip" id="hAc">AW139</span><span class="chip" id="hBase">AH30</span></header>
+<nav id="nav"><a href="#inicio">Inicio</a><a href="#cabina">Cabina</a><a href="#misiones">Misiones</a><a href="#manual">Manual</a></nav>
+<main id="app"><p>Cargando simulador…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=x=>typeof x==='function'?x(S):x;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({ac:'aw139',base:'AH30'},store.get('hems-prefs',{}),{view:'inicio',m:null});
+const best=store.get('hems-best',{});
+
+/* ---------- Aeronaves ---------- */
+const AC={
+ aw139:{name:'AW139',full:'Leonardo AW139',door:'puerta corredera lateral',
+  specs:[['Fabricante','Leonardo Helicopters'],['Motores','2 turboejes PW PT6C-67C'],['Rotor principal','5 palas'],['Rotor de cola','Convencional, 4 palas (expuesto)'],['Tren','Ruedas, retráctil'],['Carga de camilla','Puertas correderas laterales amplias'],['Cabina','Amplia: acceso al paciente por ambos lados']]},
+ h145:{name:'EC145',full:'Airbus Helicopters EC145 (BK117 C-2), familia H145 · Babcock',door:'puertas traseras tipo concha',
+  specs:[['Fabricante','Airbus Helicopters (ex Eurocopter); familia BK117 / H145'],['Motores','2 turboejes Turbomeca Arriel 1E2'],['Rotor principal','4 palas'],['Rotor de cola','Convencional, 2 palas, expuesto (no Fenestron)'],['Tren','Patines'],['Carga de camilla','Puertas traseras tipo concha, bajo el botalón'],['Cabina','Compacta: camilla a un lado, material en red al otro']]}
+};
+/* fotos AW139 (AH30): x,y en % ; r radio de acierto en % del ancho */
+const PH=[
+ {src:'img/cab1.jpg',cap:'Camilla y asiento sanitario',hs:[
+  {id:'exit',x:24,y:28,r:16,n:'Ventana de salida de emergencia',t:'Rótulos «EMERGENCY PUSH HERE / EMPUJAR AQUÍ» en las esquinas: se empuja la ventana hacia fuera. Conoce tus salidas antes de cada vuelo.',ref:'§4.5'},
+  {id:'seat',x:60,y:40,r:14,n:'Asiento con arnés de 4 puntos',t:'Cinturón abrochado desde antes del arranque hasta la parada de rotores o la señal de desembarque.',ref:'§4.1'},
+  {id:'obst',x:74,y:24,r:10,n:'Kit obstétrico desechable',t:'El embarazo avanzado es una situación de precaución especial en vuelo.',ref:'§5.5'},
+  {id:'stretcher',x:55,y:70,r:16,n:'Camilla con colchón de vacío',t:'El colchón pierde rigidez al subir: revísalo durante el vuelo. Paciente inmovilizado y fijado a la camilla antes de despegar.',ref:'§5.1 · §5.2'},
+  {id:'strap',x:37,y:86,r:10,n:'Cinchas de fijación',t:'Todo objeto suelto, estibado o sujeto. Nada por encima de la cabeza.',ref:'§4.1'},
+  {id:'o2',x:86,y:32,r:11,n:'Panel de gases / tomas de O₂',t:'Al empezar el turno: presión y autonomía de oxígeno. Con paciente: oxígeno suficiente para el vuelo con margen.',ref:'§2 · §5.1'}]},
+ {src:'img/cab2.jpg',cap:'Respirador y panel de gases',hs:[
+  {id:'vent',x:64,y:17,r:13,n:'Respirador Hamilton-T1',t:'Respirador comprobado y capnografía continua antes de despegar. En secundarios, autonomía de batería para todo el trayecto con margen.',ref:'§5.1 · §5.4'},
+  {id:'o2',x:45,y:43,r:10,n:'Panel de gases y regulador',t:'Comprueba presión y autonomía al empezar el turno y calcula el consumo con margen antes de cada traslado.',ref:'§2 · §5.1'},
+  {id:'vest',x:76,y:42,r:9,n:'Chaleco salvavidas (TCM)',t:'En vuelo sobre el mar, chaleco salvavidas puesto en todo momento.',ref:'§4.1'},
+  {id:'headset',x:92,y:72,r:9,n:'Cascos de intercomunicación',t:'Comunicación en bucle cerrado y silencio estéril en despegue, aproximación y toma.',ref:'§4.1 · §4.6'},
+  {id:'circuit',x:60,y:66,r:9,n:'Tubuladuras del respirador',t:'Material y tubuladuras estibados: nada suelto en cabina durante el vuelo.',ref:'§4.1'}]},
+ {src:'img/cab3.jpg',cap:'Monitor-desfibrilador y bombas',hs:[
+  {id:'defib',x:55,y:30,r:16,n:'Monitor-desfibrilador corpuls3',t:'Aprobado por el operador, fijado y con batería. Parches (nunca palas) en pacientes de riesgo. Análisis en modo manual por el médico.',ref:'§5.3'},
+  {id:'pumps',x:15,y:64,r:12,n:'Bombas de perfusión B. Braun',t:'En secundarios, pasa las perfusiones a las bombas de la aeronave. Bombas estibadas antes del despegue.',ref:'§5.1 · §5.4'},
+  {id:'ear',x:37,y:62,r:8,n:'Protección auditiva',t:'Casco y protección auditiva desde antes del arranque hasta la parada de rotores.',ref:'§4.1'},
+  {id:'bag',x:78,y:76,r:12,n:'Mochila asistencial',t:'Material listo en un punto fijo junto a la salida; estibado en vuelo.',ref:'Anexo A'},
+  {id:'power',x:44,y:4,r:9,n:'Tomas eléctricas 24/28 VDC',t:'Baterías de monitor, respirador y bombas: revisión al empezar el turno y autonomía para todo el trayecto.',ref:'§2 · §5.4'}]},
+ {src:'img/cab4.jpg',cap:'Salida de emergencia y asiento de grúa',hs:[
+  {id:'exit',main:1,x:48,y:34,r:16,n:'Ventana de evacuación',t:'Empuja en las esquinas marcadas «EMERGENCY PUSH HERE» para expulsarla. Sigue siempre las instrucciones del comandante.',ref:'§4.5'},
+  {id:'redstrap',x:48,y:59,r:8,n:'Cinta roja de extracción',t:'«Pull red strap to remove rope / push out window»: tira de la cinta roja para retirar el burlete y empuja la ventana.',ref:'§4.5'},
+  {id:'cutter',x:85,y:5,r:10,n:'Corta cables',t:'Bajo el asiento del operador de grúa. Localízalo antes de volar.',ref:'§4.5'},
+  {id:'seat',x:20,y:46,r:12,n:'Arnés del asiento',t:'Conoce el cierre del cinturón como para soltarlo a ciegas.',ref:'§4.5'},
+  {id:'ics',x:55,y:66,r:9,n:'Panel de intercomunicación',t:'Fraseología breve; nunca interferir con las comunicaciones aeronáuticas en fases críticas.',ref:'§3.3'}]}
+];
+const PH2=[
+ {src:'img/h145-ext.jpg',cap:'Exterior EC145 del SUC',hs:[
+  {id:'exit',main:1,x:33,y:57,r:10,n:'Puerta corredera lateral',t:'Salida de cabina y acceso del personal. Conoce tus salidas antes de cada vuelo y sigue las instrucciones del comandante.',ref:'§4.5'},
+  {id:'clam',x:58,y:58,r:8,n:'Puertas traseras tipo concha',t:'Carga de la camilla bajo el botalón de cola: solo con señal del TCM y sin pasar nunca más atrás de las puertas.',ref:'§4.1 · §4.3'},
+  {id:'tail',x:96,y:33,r:9,n:'Rotor de cola convencional',t:'Expuesto y a la altura de una persona en pendiente: zona prohibida. Nunca te acerques por detrás.',ref:'§4.1'},
+  {id:'rotor',x:37,y:40,r:9,n:'Rotor principal (4 palas)',t:'Aproximación agachado por el arco frontal visible para el piloto; en pendiente, por el lado bajo.',ref:'§4.1'},
+  {id:'cockpit',x:21,y:58,r:8,n:'Cabina de pilotos',t:'El comandante decide el vuelo y la zona de toma. Nadie actúa alrededor de la aeronave sin su señal o la del TCM.',ref:'§2 · §4'},
+  {id:'skids',x:45,y:74,r:9,n:'Patines',t:'En arena, polvo o tierra suelta, cuenta con pérdida de visibilidad en la toma.',ref:'§4.2'}]},
+ {src:'img/h145-cab1.jpg',cap:'Cabina vista desde las puertas traseras',hs:[
+  {id:'o2',x:20,y:36,r:9,n:'Botellas y panel de O₂',t:'Presión y autonomía al empezar el turno; con paciente, oxígeno para todo el vuelo con margen.',ref:'§2 · §5.1'},
+  {id:'gases',x:28,y:14,r:8,n:'Reguladores y caudalímetros',t:'Comprueba conexiones y fugas en la revisión de turno.',ref:'§2'},
+  {id:'vent',x:43,y:21,r:9,n:'Respirador Hamilton-T1',t:'Respirador comprobado y capnografía continua antes de despegar.',ref:'§5.1'},
+  {id:'defib',x:31,y:53,r:9,n:'Monitor-desfibrilador corpuls3',t:'Aprobado por el operador, fijado y con batería. Parches (nunca palas) en pacientes de riesgo.',ref:'§5.3'},
+  {id:'lock',x:12,y:52,r:7,n:'«Check stretcher lock is engaged»',t:'Camilla y plataforma de equipos bloqueadas antes de despegar: nada suelto en cabina.',ref:'§4.1 · §5.1'},
+  {id:'stretcher',x:24,y:77,r:11,n:'Camilla con colchón de vacío',t:'El colchón pierde rigidez al subir: revísalo en vuelo. Paciente fijado a la camilla.',ref:'§5.1 · §5.2'},
+  {id:'seat',x:49,y:38,r:8,n:'Asiento sanitario con chaleco',t:'Cinturón abrochado de arranque a parada; chaleco puesto sobre el mar.',ref:'§4.1'},
+  {id:'ics',x:58,y:33,r:7,n:'Panel de intercomunicación',t:'Fraseología breve y silencio estéril en fases críticas.',ref:'§3.3 · §4.1'},
+  {id:'bags',x:84,y:56,r:10,n:'Mochilas (balón resucitador adulto)',t:'Material listo en un punto fijo y estibado: nada por encima de la cabeza.',ref:'§4.1 · Anexo A'}]},
+ {src:'img/h145-cab2.jpg',cap:'Desde la puerta trasera abierta',hs:[
+  {id:'clam',x:6,y:38,r:8,n:'Hoja de la puerta trasera',t:'Por aquí entra la camilla. Con rotores en marcha, solo con señal del TCM.',ref:'§4.3'},
+  {id:'pumps',x:43,y:53,r:8,n:'Bomba de perfusión',t:'Pasa las perfusiones a las bombas de la aeronave y estíbalas antes del despegue: no viajan sueltas sobre la camilla.',ref:'§5.1 · §5.4'},
+  {id:'net',x:82,y:42,r:12,n:'Red de sujeción',t:'Todo objeto suelto estibado o sujeto.',ref:'§4.1'},
+  {id:'seat',x:44,y:30,r:8,n:'Asiento delantero de cabina',t:'Conoce el cierre del arnés para soltarlo a ciegas en una evacuación.',ref:'§4.5'}]},
+ {src:'img/h145-cab3.jpg',cap:'Pared de equipos',hs:[
+  {id:'pumps',x:43,y:38,r:9,n:'Bombas de perfusión B. Braun',t:'Fijadas en su soporte, con batería para todo el trayecto.',ref:'§5.4'},
+  {id:'vent',x:59,y:12,r:9,n:'Respirador Hamilton-T1',t:'Alarmas visibles y circuito estibado.',ref:'§5.1'},
+  {id:'power',x:32,y:82,r:8,n:'Regleta de alimentación',t:'Baterías de monitor, respirador y bombas cargadas al empezar el turno.',ref:'§2'},
+  {id:'headset',x:92,y:52,r:7,n:'Casco de intercomunicación',t:'Comunicación en bucle cerrado con la tripulación.',ref:'§4.6'}]}
+];
+const PHS={aw139:PH,h145:PH2};
+/* vista cenital con sectores de aproximación */
+function topView(ac,mode){
+ const big=ac==='aw139',R=big?150:132,W=190;
+ const pt=(a,r)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
+ const wedge=(a1,a2)=>{const[x1,y1]=pt(a1,W),[x2,y2]=pt(a2,W);return `M0 0L${x1.toFixed(1)} ${y1.toFixed(1)}A${W} ${W} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z`};
+ const Z=[['front',-60,60],['right',60,120],['rear',120,240],['left',240,300]];
+ const col={front:'var(--ok)',right:'#e69a00',left:'#e69a00',rear:'var(--r)'};
+ const show=mode!=='quiz';
+ const sectors=Z.map(([id,a,b])=>`<path data-act="zone" data-z="${id}" d="${wedge(a,b)}" fill="${show?col[id]:'var(--line)'}" opacity="${show?.28:.35}" stroke="var(--bg)" stroke-width="3"/>`).join('');
+ const body=big?`<ellipse cx="0" cy="-15" rx="34" ry="78" fill="var(--y)" stroke="#10151f" stroke-width="2"/><rect x="-7" y="58" width="14" height="112" fill="var(--y)" stroke="#10151f" stroke-width="2"/><rect x="7" y="150" width="6" height="40" fill="#10151f"/><line x1="10" y1="148" x2="10" y2="192" stroke="var(--r)" stroke-width="3"/>`
+ :`<ellipse cx="0" cy="-10" rx="30" ry="64" fill="var(--y)" stroke="#10151f" stroke-width="2"/><rect x="-6" y="50" width="12" height="100" fill="var(--y)" stroke="#10151f" stroke-width="2"/><rect x="6" y="138" width="5" height="22" fill="#10151f"/><line x1="9" y1="132" x2="9" y2="166" stroke="var(--r)" stroke-width="3"/><path d="M-26 44 Q0 60 26 44" fill="none" stroke="#10151f" stroke-width="3"/>`;
+ return `<svg viewBox="-200 -205 400 410" class="zone" role="img" aria-label="Vista cenital del ${AC[ac].name} con zonas de aproximación">${sectors}
+ <circle r="${R}" fill="none" stroke="currentColor" stroke-dasharray="6 6" opacity=".7"/>${body}
+ <text y="-188" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">MORRO · visión del piloto</text>
+ ${show?`<text x="0" y="-110" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ok)">Aproximación</text><text x="0" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="var(--r)">Rotor de cola · prohibido</text>`:''}</svg>`;
+}
+const ZONEINFO={front:['Arco frontal','Correcto: siempre a la vista del piloto y con su señal o la del TCM. En pendiente, por el lado bajo.',true],right:['Lateral derecho','Fuera del campo visual del piloto: no te acerques hasta que te vea y te dé señal. La aproximación es por el arco frontal.',false],left:['Lateral izquierdo','Fuera del campo visual del piloto: no te acerques hasta que te vea y te dé señal. La aproximación es por el arco frontal.',false],rear:['Zona del rotor de cola','Nunca. Es la zona de mayor riesgo: en AW139 y EC145 el rotor de cola es convencional y expuesto.',false]};
+/* escena de toma con peligros */
+const HAZ={cable:'Tendido eléctrico cruzando la senda',people:'Curiosos dentro del perímetro',tarp:'Lona suelta que puede salir volando',car:'Vehículo junto a la zona de toma',antenna:'Antena en la cresta'};
+function scene(found,reveal){
+ const mark=(id,x,y)=>(found.includes(id)||reveal)?`<circle cx="${x}" cy="${y}" r="22" fill="none" stroke="${found.includes(id)?'var(--ok)':'var(--r)'}" stroke-width="4"/>`:'';
+ return `<svg viewBox="0 0 400 260" class="hit" data-act="miss" role="img" aria-label="Zona de toma en barranco">
+ <rect width="400" height="260" fill="light-dark(#cfe6fb,#16264a)"/>
+ <path d="M0 70 L80 40 L150 95 L200 60 L260 100 L330 30 L400 70 L400 260 L0 260Z" fill="light-dark(#b98c5a,#5a4128)"/>
+ <path d="M0 150 Q200 120 400 150 L400 260 L0 260Z" fill="light-dark(#d8b27d,#7a5a36)"/>
+ <ellipse cx="205" cy="200" rx="62" ry="22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/><text x="205" y="207" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">H</text>
+ <g data-act="haz" data-h="antenna"><line x1="330" y1="30" x2="330" y2="-2" stroke="#333" stroke-width="3"/><line x1="322" y1="8" x2="338" y2="8" stroke="#333" stroke-width="3"/><rect x="310" y="-5" width="40" height="45" fill="transparent"/></g>
+ <g data-act="haz" data-h="cable"><line x1="40" y1="70" x2="40" y2="160" stroke="#555" stroke-width="5"/><line x1="370" y1="60" x2="370" y2="150" stroke="#555" stroke-width="5"/><path d="M40 75 Q205 135 370 65" fill="none" stroke="#222" stroke-width="2"/><path d="M40 75 Q205 135 370 65" fill="none" stroke="transparent" stroke-width="22"/></g>
+ <g data-act="haz" data-h="people"><circle cx="128" cy="178" r="6" fill="#222"/><line x1="128" y1="184" x2="128" y2="204" stroke="#222" stroke-width="4"/><line x1="128" y1="204" x2="121" y2="218" stroke="#222" stroke-width="4"/><line x1="128" y1="204" x2="135" y2="218" stroke="#222" stroke-width="4"/><circle cx="146" cy="182" r="5" fill="#222"/><line x1="146" y1="187" x2="146" y2="206" stroke="#222" stroke-width="4"/><rect x="110" y="165" width="48" height="58" fill="transparent"/></g>
+ <g data-act="haz" data-h="tarp"><path d="M262 205 Q275 190 292 200 Q300 212 284 218 Q270 222 262 205Z" fill="#2f6fe0"/><rect x="255" y="185" width="50" height="40" fill="transparent"/></g>
+ <g data-act="haz" data-h="car"><rect x="318" y="196" width="52" height="20" rx="5" fill="#c33"/><rect x="328" y="186" width="30" height="14" rx="4" fill="#c33"/><circle cx="330" cy="218" r="6" fill="#222"/><circle cx="358" cy="218" r="6" fill="#222"/></g>
+ ${mark('antenna',330,14)}${mark('cable',205,104)}${mark('people',134,195)}${mark('tarp',280,206)}${mark('car',344,204)}
+ </svg>`;
+}
+
+/* ---------- Misiones ---------- */
+const HOSP={AH20:['Hospital Universitario de Fuerteventura','Hospital Universitario de Gran Canaria Dr. Negrín'],AH40:['Hospital Nuestra Señora de Guadalupe (La Gomera)','Hospital Universitario Nuestra Señora de Candelaria']};
+const LUGAR={AH20:'el barranco de la Peña (Betancuria)',AH30:'el barranco de Guayadeque (Agüimes)',AH40:'el barranco de Masca'};
+const M1=[
+{ph:'Inicio de turno',type:'multi',title:'Revisión al empezar el turno',text:'Antes del primer vuelo, ¿qué revisa la tripulación sanitaria? Marca todo lo que corresponde.',
+ options:[['Material y medicación según la lista de la base',1],['Oxígeno: presión y autonomía',1],['Baterías del monitor, desfibrilador, respirador y bombas',1],['Equipo personal: casco, protección auditiva, ropa ignífuga, chaleco',1],['Briefing con el comandante',1],['Meteorología, para decidir si se vuela',0],['Cálculo de combustible',0]],
+ exp:'La revisión sanitaria cubre material, medicación, oxígeno, baterías, equipo personal y briefing. Meteorología y combustible son del ámbito del comandante y del manual del operador.',ref:'§2'},
+{ph:'Inicio de turno',type:'hot',target:'defib',title:'Comprueba el desfibrilador',text:'Toca en la cabina el monitor-desfibrilador para comprobar la batería y que está fijado.',ref:'§5.3'},
+{ph:'Inicio de turno',type:'hot',target:'vent',title:'Comprueba el respirador',text:'Ahora toca el respirador de transporte.',ref:'§5.1'},
+{ph:'Activación',type:'info',mark:'act',t:1,title:'Activación',radio:s=>`${s.base}, misión primaria. Varón de 45 años, caída de moto en ${LUGAR[s.base]}. Inconsciente, sangrado abundante en pierna. SVB en el lugar. Acceso terrestre estimado: más de 40 minutos.`},
+{ph:'Activación',type:'choice',title:'¿Quién decide?',text:'El médico coordinador ha activado el recurso. ¿Quién tiene la decisión final de volar?',
+ options:['El médico coordinador de sala','El comandante de la aeronave','El médico de la tripulación','El TCM'],correct:1,
+ exp:'La decisión de activar es del médico coordinador; la de volar, del comandante.',ref:'§3'},
+{ph:'Activación',type:'multi',title:'Criterios de activación',text:'¿Qué criterios de activación se cumplen en este caso?',
+ options:[['Gravedad: criterios de código politrauma',1],['Accesibilidad: barranco',1],['Tiempo: el terrestre es claramente más largo',1],['Interisla: cartera de servicios inexistente en la isla',0]],
+ exp:'Gravedad, accesibilidad y tiempo. No es un traslado interisla.',ref:'§3.1'},
+{ph:'Salida',type:'choice',title:'Salida de la tripulación',text:s=>s.base==='AH20'?'En AH20 el helicóptero recoge a la tripulación sanitaria. ¿Cómo embarcas?':`En ${s.base} sala avisa a la vez a pilotos y sanitarios. ¿Cómo está organizado tu material?`,
+ options:s=>s.base==='AH20'?['Material listo; embarque con rotores en marcha solo con señal del TCM o del piloto, en fila, agachado, material bajo el brazo, por la ruta indicada','Me acerco en cuanto toma para ganar tiempo','Pido que paren rotores siempre para embarcar']:['Listo en un punto fijo junto a la salida','Lo preparo en el almacén tras la activación','Espero a que el comandante confirme para empezar a prepararlo'],correct:0,
+ exp:s=>s.base==='AH20'?'Embarque con rotores en marcha: solo con señal, en fila, agachados, con el material bajo el brazo y por la ruta indicada. La recogida es un indicador propio de AH20.':'Material en un punto fijo junto a la salida; sala avisa a la vez a pilotos y tripulación sanitaria.',ref:s=>s.base==='AH20'?'§4.3 · Anexo A':'Anexo A'},
+{ph:'Embarque',type:'zone',t:1,title:'Aproximación a la aeronave',text:s=>`Rotores en marcha. Toca la zona por la que te acercas al ${AC[s.ac].name}.`,ref:'§4.1'},
+{ph:'Embarque',type:'choice',title:'Carga de material y camilla',text:s=>`¿Por dónde se carga la camilla en el ${AC[s.ac].name}?`,
+ options:['Puerta corredera lateral','Puertas traseras tipo concha, bajo el botalón de cola','Por la puerta del piloto'],correct:s=>s.ac==='aw139'?0:1,
+ exp:s=>s.ac==='aw139'?'El AW139 carga por sus amplias puertas correderas laterales. Con rotores en marcha, solo con señal del TCM y lejos del rotor de cola.':'El EC145 carga por las puertas traseras tipo concha, bajo el botalón: solo con señal del TCM y sin pasar nunca más atrás de las puertas, hacia el rotor de cola.',ref:'§4.1 · §4.3'},
+{ph:'Embarque',type:'multi',title:'Normas básicas a bordo',text:'¿Cuáles son normas de la tripulación sanitaria?',
+ options:[['Casco, protección auditiva y cinturón desde antes del arranque hasta la parada de rotores',1],['Nada por encima de la cabeza: ni goteros ni palos de suero',1],['Todo objeto suelto estibado o sujeto',1],['Cualquier miembro puede detener una maniobra si ve un riesgo',1],['Se puede soltar el cinturón en crucero para revisar material',0],['En pendiente, acercarse por el lado alto',0]],
+ exp:'El cinturón va abrochado hasta la parada de rotores o la señal de desembarque, y en pendiente la aproximación es por el lado bajo.',ref:'§4 · §4.1'},
+{ph:'Despegue',type:'choice',mark:'despegue',t:2,title:'Silencio estéril',text:'En pleno despegue recuerdas que quieres pedir a sala el número de heridos. ¿Qué haces?',
+ options:['Lo pido ya por intercomunicador, es breve','Espero a que termine la fase crítica','Le pido al piloto que lo pregunte él'],correct:1,
+ exp:'Silencio estéril en despegue, aproximación y toma, salvo para avisar de un peligro. Nunca interferir con las comunicaciones aeronáuticas del piloto.',ref:'§3.3 · §4.1'},
+{ph:'En ruta',type:'multi',t:8,title:'Actualización con sala',text:'En vuelo hacia el incidente, ¿qué intercambias con sala?',
+ options:[['Estado actualizado del paciente',1],['Punto de toma propuesto',1],['Riesgos en tierra',1],['Hospital de destino definitivo',0]],
+ exp:'El destino se confirma después del informe clínico en el lugar.',ref:'§3.3'},
+{ph:'Toma',type:'find',t:2,title:'Zona de toma no preparada',text:'En la aproximación, toca todos los peligros que avisarías al comandante.',ref:'§4.2'},
+{ph:'Toma',type:'choice',title:'Terreno suelto',text:'La zona es de tierra suelta y polvo. ¿Qué debes esperar y quién decide la toma?',
+ options:['Pérdida de visibilidad en la toma; decide el comandante','Ninguna incidencia; decide el médico','Pérdida de visibilidad; decide el TCM'],correct:0,
+ exp:'En arena, polvo o tierra suelta hay que contar con pérdida de visibilidad. Elegir y aceptar la zona es del comandante; la tripulación avisa y pide a tierra que despeje y controle el perímetro.',ref:'§4.2'},
+{ph:'Escena',type:'info',mark:'llegada',t:1,title:'Llegada al paciente',radio:()=>'Paciente: varón de 45 años. Glasgow 7. Sangrado arterial en muslo derecho. FR 28, SpO₂ 88 %, hipoventilación derecha con desviación traqueal. TA 85/50, FC 128.',who:'Valoración inicial'},
+{ph:'Escena',type:'order',t:2,title:'Secuencia de valoración',text:'Ordena la valoración XABCDE.',items:['X · Hemorragia exsanguinante','A · Vía aérea','B · Ventilación','C · Circulación','D · Neurológico','E · Exposición'],ref:'§5.2'},
+{ph:'Escena',type:'choice',t:1,title:'Primera actuación',text:'¿Qué haces primero?',
+ options:['Torniquete en el muslo','Intubación','Descompresión torácica','Analítica'],correct:0,
+ exp:'Hemorragia exsanguinante primero: torniquete, hemostáticos, empaquetado, cinturón pélvico y ácido tranexámico.',ref:'§5.2'},
+{ph:'Escena',type:'choice',title:'Objetivo tensional',text:'Este paciente tiene un TCE grave. ¿Aplicas hipotensión permisiva?',
+ options:['Sí, siempre en politrauma','No: con TCE se busca una tensión arterial objetivo','Solo durante el vuelo'],correct:1,
+ exp:'Hipotensión permisiva salvo TCE. En TCE grave: normoxia, normocapnia guiada por capnografía y tensión arterial objetivo.',ref:'§5.2'},
+{ph:'Escena',type:'choice',t:4,title:'Vía aérea',text:'Glasgow 7 y un vuelo por delante. ¿Qué decides?',
+ options:['Aislar la vía aérea en tierra antes de volar','Esperar y decidir en vuelo si empeora','Cánula orofaríngea y oxígeno'],correct:0,
+ exp:'Umbral bajo para aislar la vía aérea antes del vuelo: en cabina apenas se puede intervenir.',ref:'§5 · §5.2'},
+{ph:'Escena',type:'order',title:'Informe ATMIST a sala',text:'Ordena el informe clínico a sala.',items:['A · Edad','T · Hora','M · Mecanismo','I · Lesiones','S · Signos','T · Tratamiento'],ref:'§3.3'},
+{ph:'Escena',type:'choice',title:'Destino',text:'Propones un hospital útil para el código politrauma. ¿Quién lo confirma y hace la prealerta?',
+ options:['El médico de la tripulación','El médico coordinador de sala','El comandante'],correct:1,
+ exp:'El médico coordinador confirma el hospital y realiza o autoriza la prealerta.',ref:'§3.3'},
+{ph:'Pre-vuelo',type:'resolve',t:6,title:'Lista pre-vuelo con paciente',text:'Revisa el estado y toca todo lo que hay que resolver antes de despegar.',
+ items:[['Tubo fijado, neumotaponamiento controlado',0],['Capnografía continua y respirador comprobado',0],['Neumotórax a tensión derecho sin descomprimir',1],['Un solo acceso venoso periférico',1],['Hemorragia controlada con torniquete',0],['Sin sonda gástrica, estómago distendido',1],['Analgesia, sedación y antiemético pautados',0],['Sin manta térmica',1],['Colchón de vacío y fijación a la camilla',0],['Parches de desfibrilación sin colocar (riesgo de arritmia)',1],['Monitor con alarmas visibles, bombas estibadas',0],['Destino confirmado y prealerta hecha',0]],
+ exp:'Neumotórax drenado, dos accesos fijados, sonda gástrica si hay distensión, temperatura y parches colocados si hay riesgo: lo que puede complicarse en el aire se resuelve en tierra.',ref:'§5.1'},
+{ph:'Traslado',type:'choice',mark:'escenaFin',t:12,title:'En vuelo con el paciente',text:'Ganando altura, ¿qué revisas en la inmovilización?',
+ options:['El colchón de vacío, que pierde rigidez al subir','Nada: la inmovilización no cambia con la altura','Desinflar el colchón para mayor comodidad'],correct:0,
+ exp:'El colchón de vacío pierde rigidez al subir: revisarlo durante el vuelo.',ref:'§5.2'},
+{ph:'Transferencia',type:'order',t:5,title:'Transferencia en el hospital',text:'Ordena la transferencia al equipo receptor.',items:['Informe verbal ATMIST, con todos en silencio','Traspaso físico del paciente','Entrega de copia del parte asistencial'],ref:'§6'},
+{ph:'Fin de misión',type:'multi',t:3,title:'Cierre',text:'¿Qué completas al terminar?',
+ options:[['Aviso a sala: disponible o fuera de servicio, con el motivo',1],['Parte asistencial digital completo',1],['Datos del registro de politrauma',1],['Notificar incidentes por el sistema del operador y del SUC',1],['Solo avisar si hubo incidencias',0]],
+ exp:'Fin de misión con estado y motivo, parte asistencial digital y registro de politrauma. Todo incidente o casi incidente se notifica, con cultura justa.',ref:'§3.3 · §6'}
+];
+const M2=[
+{ph:'Activación',type:'info',mark:'act',title:'Solicitud de traslado',radio:s=>`${s.base}, secundaria nocturna. Mujer de 62 años en ${HOSP[s.base][0]}: infarto inferior con fibrilación ventricular recuperada, intubada, noradrenalina en perfusión. Precisa hemodinámica en ${HOSP[s.base][1]}.`},
+{ph:'Activación',type:'multi',t:4,title:'Antes de aceptar',text:'¿Qué necesitas antes de aceptar el traslado?',
+ options:[['Informe médico a médico',1],['Motivo del traslado',1],['Estabilidad y tratamiento en curso',1],['Autorización del comandante para el plan clínico',0]],exp:'Informe médico a médico, motivo, estabilidad y tratamiento en curso.',ref:'§5.4'},
+{ph:'Activación',type:'choice',title:'Misión nocturna',text:'¿Está permitida esta misión de noche?',
+ options:['Sí: secundaria de helipuerto a helipuerto o aeropuerto','No: de noche no se vuela','Solo si es primaria'],correct:0,exp:'De noche se permiten secundarios de helipuerto a helipuerto o aeropuerto; las primarias son solo de día.',ref:'§3.2'},
+{ph:'Hospital emisor',type:'multi',t:20,title:'En el hospital emisor',text:'¿Qué haces antes de salir hacia la aeronave?',
+ options:[['Revisar la lista pre-vuelo',1],['Pasar las perfusiones a las bombas de la aeronave',1],['Autonomía de oxígeno y baterías para todo el trayecto con margen',1],['Preparar todo en el hospital: la cabina tiene luz mínima',1],['Dejar la recolocación de bombas para el vuelo',0]],exp:'De noche se prepara todo en el hospital.',ref:'§5.4'},
+{ph:'Hospital emisor',type:'choice',title:'Cálculo de oxígeno',text:'Consumo estimado 10 L/min. Trayecto puerta a puerta: 55 min. Con un margen didáctico de ×1,5 (aplica el criterio de tu base), ¿cuánto O₂ necesitas?',
+ options:['550 L','825 L','400 L','1.100 L'],correct:1,exp:'10 L/min × 55 min = 550 L; × 1,5 = 825 L. Una botella portátil de 2 L a 200 bar (unos 400 L) no basta sola.',ref:'§5.1 · Anexo A'},
+{ph:'Noche',type:'multi',title:'Vuelo nocturno',text:'¿Qué aplica de noche?',
+ options:[['Iluminación de cabina mínima, sin deslumbrar al piloto',1],['Linterna frontal de luz roja o baja intensidad',1],['Briefing obligatorio antes del despegue',1],['Embarque solo en helipuertos iluminados o autorizados',1],['Luz blanca de cabina para revisar bombas al despegar',0]],exp:'Luz mínima, linterna roja, briefing y helipuertos iluminados o autorizados.',ref:'§4.4'},
+{ph:'Sobre el mar',type:'hot',target:'exit',mark:'despegue',t:2,title:'Localiza tu salida',text:'Vas a cruzar el mar. Antes de despegar, toca tu salida de emergencia.',ref:'§4.5'},
+{ph:'Sobre el mar',type:'hot',target:'redstrap',cond:s=>s.ac==='aw139',title:'Mecanismo de la ventana',text:'Toca la cinta que debes usar para soltar la ventana.',ref:'§4.5'},
+{ph:'Sobre el mar',type:'choice',t:15,title:'Chaleco',text:'En crucero sobre el mar hace calor en cabina. ¿Te quitas el chaleco salvavidas?',
+ options:['No: puesto en todo momento sobre el mar','Sí, en crucero estable','Solo si el comandante lo autoriza'],correct:0,exp:'En vuelo sobre el mar, chaleco salvavidas puesto en todo momento.',ref:'§4.1 · Anexo A'},
+{ph:'Parada en vuelo',type:'info',title:'Alarma',radio:()=>'El monitor muestra un trazado compatible con fibrilación ventricular. Hay vibración en cabina.',who:'Monitor'},
+{ph:'Parada en vuelo',type:'choice',title:'Confirmar',text:'¿Cómo confirmas la parada?',
+ options:['Con el ECG basta','Capnografía, curva de SpO₂ o arterial y pulso','Auscultando'],correct:1,exp:'La vibración produce artefactos en el ECG. En vuelo no se ausculta.',ref:'§5.3'},
+{ph:'Parada en vuelo',type:'order',t:3,title:'Secuencia de desfibrilación',text:'Ordena los pasos.',items:['Confirmar la parada (capnografía, SpO₂, pulso)','Avisar al piloto: «parada en cabina, vamos a desfibrilar»','RCP, mecánica si la hay','Análisis en modo manual por el médico','O₂ lejos del tórax, «fuera todos, descargo» y confirmación del piloto','Descarga, RCP inmediata, aviso a sala y decisión con el piloto'],ref:'§5.3'},
+{ph:'Parada en vuelo',type:'multi',title:'Antes de descargar',text:'¿Qué debe cumplirse?',
+ options:[['Parches ya colocados: nunca palas en vuelo',1],['Oxígeno libre lejos del tórax',1],['Nadie toca al paciente ni la camilla',1],['Confirmación del piloto',1],['Descargar sin avisar para no distraer al piloto',0]],exp:'Frases acordadas con el piloto y su confirmación antes de cada descarga.',ref:'§5.3'},
+{ph:'Factores humanos',type:'choice',t:20,title:'Desvío',text:'Recuperada la circulación, el comandante informa de que empeora la meteorología en destino y propone desviarse. ¿Qué haces?',
+ options:['Insistes: la paciente necesita hemodinámica','Aceptas: rechazar o abortar por seguridad no se cuestiona, y avisas a sala','Pides al coordinador que lo resuelva con el comandante'],correct:1,exp:'CRM y gestión de la presión por la misión: la decisión de seguridad del comandante no se cuestiona.',ref:'§4.6'},
+{ph:'Después',type:'multi',t:5,title:'Tras el evento',text:'¿Qué haces después?',
+ options:[['Registrar el evento en el parte asistencial',1],['Notificar al operador las incidencias en la aviónica',1],['Debriefing',1],['Notificar por los sistemas del operador y del SUC, con cultura justa',1],['No registrar si la paciente se recuperó',0]],exp:'Registro, notificación de aviónica, debriefing y doble notificación sin buscar culpables.',ref:'§5.3 · §6'}
+];
+const MIS={
+ m1:{title:'Primaria · politrauma en barranco',sub:'Día · activación, embarque, toma no preparada, escena, ATMIST, pre-vuelo y transferencia',start:10*60+42,steps:M1},
+ m2:{title:'Secundaria interisla nocturna · parada en vuelo',sub:'Noche · aceptación, hospital emisor, O₂, vuelo sobre el mar, desfibrilación y CRM',start:23*60+15,steps:M2,block:s=>s.base==='AH30'?'AH30 opera 12 h de día: no hace secundarios nocturnos. Elige AH20 o AH40 en Inicio.':''}
+};
+const MAN=[['1. Objeto y alcance',['Unifica activación, seguridad, asistencia y registro en AH20, AH30 y AH40.','En lo aeronáutico prevalece el manual del operador (EASA SPA.HEMS).','Revisión anual o tras cambios e incidentes.']],
+['2. Recursos y tripulación',['Comandante: autoridad final del vuelo. TCM: navegación, obstáculos, embarque.','Médico: decisión clínica y comunicación. Enfermero: material, medicación, registro.','Revisión de turno: material, O₂, baterías, desfibrilador, respirador, bombas, EPI y briefing.']],
+['3. Activación y sala',['Activa el coordinador; vuela si lo decide el comandante.','Criterios: gravedad, tiempo, accesibilidad, interisla.','Primaria solo de día; secundaria permitida de noche.','Secuencia: activación → actualización → ATMIST → destino → estados → fin de misión.']],
+['4. Seguridad',['Casco, protección auditiva y cinturón de arranque a parada.','Arco frontal; nunca rotor de cola; en pendiente, lado bajo.','Silencio estéril; chaleco sobre el mar; noche con luz mínima.','Rechazar o abortar por seguridad no se cuestiona.']],
+['5. Asistencia',['Resolver en tierra lo que puede complicarse en el aire.','Pre-vuelo: vía aérea, capnografía, tórax drenado, 2 accesos, sondas, temperatura, fijación, parches, destino.','Politrauma XABCDE; desfibrilación en vuelo con aviso y confirmación del piloto.']],
+['6. Transferencia y calidad',['ATMIST con todos en silencio, traspaso y copia del parte.','Indicadores: activación→despegue, →paciente, tiempo en escena, hospital útil, eventos adversos.','Notificación doble con cultura justa; simulación semestral.']]];
+
+/* ---------- Render ---------- */
+const app=$('#app');
+function hdr(){$('#hAc').textContent=AC[S.ac].name;$('#hBase').textContent=S.base;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(S.view==='play'?'misiones':S.view)))}
+function seg(key,vals){return `<div class="seg">${vals.map(([v,l])=>`<button data-act="set" data-k="${key}" data-v="${v}" class="${S[key]===v?'on':''}" aria-pressed="${S[key]===v}">${l}</button>`).join('')}</div>`}
+function home(){
+ const pic=S.ac==='aw139'?`<img src="img/ext.jpg" alt="AW139 del SUC en plataforma al amanecer">`:`<img src="img/h145-ext.jpg" alt="EC145 del SUC en plataforma">`;
+ return `<section class="hero"><div><h1>Vuela el manual antes de volar la misión</h1>
+ <p class="lead">Simulador del Manual Operativo Sanitario HEMS: revisa la cabina, toma decisiones con sala y comandante, y recibe el porqué de cada paso con su apartado del manual.</p>
+ <span class="lbl">Aeronave</span>${seg('ac',[['aw139','AW139'],['h145','EC145 (H145)']])}
+ <span class="lbl">Base</span>${seg('base',[['AH20','AH20 Fuerteventura'],['AH30','AH30 Gran Canaria'],['AH40','AH40 Tenerife']])}
+ <div class="act"><button class="btn y" data-act="go" data-v="misiones">Empezar misión</button><button class="btn ghost" data-act="go" data-v="cabina">Explorar cabina</button></div>
+ <p class="note">${S.ac==='aw139'?'Cabina AW139 con fotos reales de la base AH30.':'Cabina EC145 con fotos y vídeo reales; datos de aeronave orientativos, a validar con el operador.'}</p></div>
+ <div class="pic">${pic}</div></section>`;
+}
+let hsSel=null;
+function cabin(){
+ const a=AC[S.ac];
+ const P=PHS[S.ac];
+ const view=`<div class="gal" id="gal">${P.map((p,pi)=>`<figure><div class="ph"><img src="${p.src}" alt="${p.cap}">${p.hs.map(h=>`<button class="dot${hsSel===pi+':'+h.id?' on':''}" style="left:${h.x}%;top:${h.y}%" data-act="hs" data-v="${pi}:${h.id}" aria-label="${h.n}"></button>`).join('')}</div><figcaption class="note">${p.cap} · desliza →</figcaption></figure>`).join('')}</div>`;
+ let inf='<b>Toca un punto de la cabina</b><span class="note">Cada elemento enlaza con lo que exige el manual.</span>';
+ if(hsSel){const[pi,id]=hsSel.split(':');const h=P[pi]&&P[pi].hs.find(x=>x.id===id);if(h)inf=`<b>${h.n}</b>${h.t}<br><span class="ref">${h.ref}</span>`}
+ const z=S.zsel?ZONEINFO[S.zsel]:null;
+ return `<h2>Cabina ${a.name}</h2><p class="lead">${a.full}. Explora el equipo y las salidas.</p>${view}<div class="info" id="hsinfo">${inf}</div>
+ <div class="two"><div><h3>Zonas de aproximación</h3><div class="svgbox">${topView(S.ac,'learn')}</div><div class="info">${z?`<b>${z[0]}</b>${z[1]}`:'<b>Toca una zona</b>Verde: arco frontal. Ámbar: fuera de la vista del piloto. Rojo: rotor de cola.'}<br><span class="ref">§4.1</span></div></div>
+ <div><h3>Ficha de la aeronave</h3><table>${a.specs.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table><p class="note">Datos orientativos. En todo lo aeronáutico manda el manual del operador.</p></div></div>`;
+}
+function missions(){
+ return `<h2>Misiones</h2><p class="lead">${AC[S.ac].name} · base ${S.base}. Cada error añade tiempo al reloj de misión y queda en el parte del debriefing.</p>
+ <div class="cards">${Object.entries(MIS).map(([k,m])=>{const b=m.block?m.block(S):'';const bs=best[k+S.ac];return `<div class="card"><span class="tag">${k==='m1'?'Misión 1':'Misión 2'}</span><h3>${m.title}</h3><p>${m.sub}</p>${bs!=null?`<span class="note">Mejor resultado con ${AC[S.ac].name}: ${bs} %</span>`:''}${b?`<p style="color:var(--bad)">${b}</p>`:''}<button class="btn" data-act="start" data-v="${k}" ${b?'disabled':''}>Iniciar</button></div>`}).join('')}</div>`;
+}
+function manual(){return `<h2>Manual en una pantalla</h2><p class="lead">Resumen de los seis capítulos. El simulador cita el apartado en cada respuesta.</p>${MAN.map(([t,l],i)=>`<details ${i===0?'open':''}><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}<p class="note">Pendiente según el propio manual: anexo de material por base, modelo de aeronave y grúa por base, y validación del operador.</p>`}
+const hhmm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+
+/* ---------- Motor ---------- */
+function start(k){const m=MIS[k];Object.assign(S,{m:k,steps:m.steps.filter(s=>!s.cond||s.cond(S)),i:0,score:0,max:0,clock:m.start,marks:{},log:[],a:fresh()});if(S.steps[0].mark)S.marks[S.steps[0].mark]=S.clock;if(S.steps[0].type==='order')S.shuf=shuffle(S.steps[0].items.length);S.view='play';location.hash='mision';render();window.scrollTo(0,0)}
+function fresh(){return {done:false,ok:null,sel:[],seq:[],found:[],tap:null}}
+function step(){return S.steps[S.i]}
+function finish(ok){const st=step();S.a.done=true;S.a.ok=ok;if(st.type!=='info'){S.max++;if(ok)S.score++;else S.log.push([V(st.title),V(st.ref)||''])}}
+function next(){const st=step();S.clock+=(st.t||0)+(S.a.ok===false?1:0);S.i++;if(S.i>=S.steps.length){S.view='debrief';const p=Math.round(100*S.score/Math.max(1,S.max));const key=S.m+S.ac;if(best[key]==null||p>best[key]){best[key]=p;store.set('hems-best',best)}render();window.scrollTo(0,0);return}S.a=fresh();const n=step();if(n.type==='order')S.shuf=shuffle(n.items.length);if(n.mark)S.marks[n.mark]=S.clock;render();window.scrollTo(0,0)}
+function fb(st){if(!S.a.done)return'';const ok=S.a.ok;const exp=V(st.exp)||'';return `<div class="fb ${ok?'ok':'ko'}" role="status"><h3>${ok?'Correcto':'Revisar'}</h3>${exp?`<p>${exp}</p>`:''}${st.ref?`<span class="ref">${V(st.ref)}</span>`:''}</div><div class="act"><button class="btn y" data-act="next">${S.i===S.steps.length-1?'Ver debriefing':'Continuar'}</button></div>`}
+function play(){
+ const st=step(),m=MIS[S.m],a=S.a;let body='';
+ const head=`<div class="bar"><span class="ph2">${st.ph}</span><span class="chip">${hhmm(S.clock)}</span><span class="chip">${S.score}/${S.max}</span><button class="btn ghost" style="min-height:36px;padding:4px 12px" data-act="quit">Salir</button></div><div class="prog"><i style="width:${100*S.i/S.steps.length}%"></i></div><p class="note">${m.title} · paso ${S.i+1} de ${S.steps.length}</p><h2>${V(st.title)}</h2>`;
+ const txt=st.text?`<p>${V(st.text)}</p>`:'';
+ if(st.type==='info'){body=`<div class="radio"><span class="who">${st.who||'Sala CECOES 1-1-2'}</span>${esc(V(st.radio))}</div><div class="act"><button class="btn y" data-act="next">Recibido</button></div>`}
+ else if(st.type==='choice'){const c=V(st.correct);body=txt+`<div class="opts">${V(st.options).map((o,i)=>{let cl='';if(a.done){if(i===c)cl='good';else if(i===a.tap)cl='wrong'}return `<button class="opt ${cl}" data-act="pick" data-v="${i}" ${a.done?'disabled':''}><span class="k">${'ABCD'[i]}</span><span>${o}</span></button>`}).join('')}</div>`+fb(st)}
+ else if(st.type==='multi'||st.type==='resolve'){const L=st.type==='multi'?st.options:st.items;body=txt+`<div class="opts">${L.map(([o,c],i)=>{const on=a.sel.includes(i);let cl=on?'sel':'',tag='';if(a.done){if(c&&on){cl='good';tag='✓'}else if(c&&!on){cl='wrong';tag=st.type==='multi'?'faltaba':'sin resolver'}else if(!c&&on){cl='wrong';tag=st.type==='multi'?'no corresponde':'estaba bien'}}return `<button class="opt ${cl}" data-act="tog" data-v="${i}" aria-pressed="${on}" ${a.done?'disabled':''}><span class="k">${on?'✓':''}</span><span>${o}</span>${tag?`<span class="st">${tag}</span>`:''}</button>`}).join('')}</div>`+(a.done?fb(st):`<div class="act"><button class="btn" data-act="check">Comprobar</button></div>`)}
+ else if(st.type==='order'){const pool=st.items.map((x,i)=>i).filter(i=>!a.seq.includes(i));body=txt+`<p class="lbl">Tu secuencia${a.done?'':' (toca para quitar)'}:</p><div class="seq">${a.seq.map(i=>`<button data-act="ordrm" data-v="${i}" ${a.done?'disabled':''} style="${a.done?(a.seq.indexOf(i)===i?'border-color:var(--ok)':'border-color:var(--bad)'):''}">${st.items[i]}</button>`).join('')||'<span class="note">Vacía</span>'}</div>${pool.length?`<p class="lbl">Opciones:</p><div class="opts">${S.shuf.filter(i=>pool.includes(i)).map(i=>`<button class="opt" data-act="ordadd" data-v="${i}">${st.items[i]}</button>`).join('')}</div>`:''}`+(a.done?(a.ok?'':`<p><b>Orden correcto:</b> ${st.items.join(' → ')}</p>`)+fb(st):`<div class="act"><button class="btn" data-act="check" ${pool.length?'disabled':''}>Comprobar</button><button class="btn ghost" data-act="ordreset">Reiniciar</button></div>`)}
+ else if(st.type==='zone'){const z=a.tap?ZONEINFO[a.tap]:null;body=txt+`<div class="svgbox" style="max-width:460px">${topView(S.ac,a.done?'learn':'quiz')}</div>`+(a.done?`<div class="fb ${a.ok?'ok':'ko'}"><h3>${z[0]}</h3><p>${z[1]}</p>${S.ac==='h145'?'<p>EC145: la carga trasera se hace bajo el botalón, solo con señal del TCM y sin pasar hacia el rotor de cola.</p>':''}<span class="ref">§4.1</span></div><div class="act"><button class="btn y" data-act="next">Continuar</button></div>`:'')}
+ else if(st.type==='find'){const n=Object.keys(HAZ).length;body=txt+`<p class="lbl">Encontrados: ${a.found.length} de ${n}</p><div class="svgbox">${scene(a.found,a.done)}</div><ul>${a.found.map(h=>`<li>${HAZ[h]}</li>`).join('')}</ul>`+(a.done?(a.ok?'':`<p><b>Te faltó:</b> ${Object.keys(HAZ).filter(h=>!a.found.includes(h)).map(h=>HAZ[h]).join(' · ')}</p>`)+fb(Object.assign({},st,{exp:'La tripulación avisa de cables, antenas, aerogeneradores, personas, vehículos u objetos sueltos, y pide a tierra que despeje y controle el perímetro.'})):`<div class="act"><button class="btn ghost" data-act="giveup">No veo más</button></div>`)}
+ else if(st.type==='hot'){
+
+  const P=PHS[S.ac];let pi=P.findIndex(p=>p.hs.some(h=>h.id===st.target&&h.main));if(pi<0)pi=P.findIndex(p=>p.hs.some(h=>h.id===st.target));S.hpi=pi;const p=P[pi],h=p.hs.find(x=>x.id===st.target);
+  const pic=`<div class="ph hit" data-act="photo" style="max-width:460px"><img src="${p.src}" alt="${p.cap}">${a.tap?`<span class="dot" style="left:${a.tap[0]}%;top:${a.tap[1]}%;background:${a.ok?'var(--ok)':'var(--r)'}"></span>`:''}${a.done&&!a.ok?`<span class="dot on" style="left:${h.x}%;top:${h.y}%"></span>`:''}</div>`;
+  const info=a.done?{exp:`${h.n}: ${h.t}`}:{};
+  body=txt+pic+(a.done?fb(Object.assign({},st,info)):'')}
+ return head+body;
+}
+function debrief(){
+ const p=Math.round(100*S.score/Math.max(1,S.max)),M=S.marks,d=(a,b)=>M[a]!=null&&M[b]!=null?(M[b]-M[a])+' min':'—';
+ const k=S.m==='m1'?[['Activación → despegue',d('act','despegue')],['Activación → llegada al paciente',d('act','llegada')],['Tiempo en escena',d('llegada','escenaFin')],['Eventos adversos en vuelo','0']]:[['Activación → despegue',d('act','despegue')],['Eventos adversos en vuelo','1 · PCR gestionada'],['Incidentes de seguridad','0'],['Fin de misión',hhmm(S.clock)]];
+ return `<p class="note">${MIS[S.m].title} · ${AC[S.ac].name} · ${S.base}</p><h2>Debriefing</h2><div class="big">${p} %</div><p>${S.score} de ${S.max} decisiones correctas a la primera.${S.log.length?' Cada error sumó 1 minuto al reloj.':''}</p>
+ <h3 style="margin-top:18px">Indicadores de la misión simulada</h3><div class="kpi">${k.map(r=>`<div><b>${r[1]}</b><span>${r[0]}</span></div>`).join('')}</div>
+ <h3>Para repasar</h3>${S.log.length?`<table>${S.log.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:right;white-space:nowrap">${esc(r[1])}</td></tr>`).join('')}</table>`:'<p>Nada pendiente: misión limpia.</p>'}
+ <div class="act" style="margin-top:18px"><button class="btn y" data-act="start" data-v="${S.m}">Repetir</button><button class="btn ghost" data-act="go" data-v="misiones">Otras misiones</button></div>`;
+}
+function render(){hdr();app.innerHTML=S.view==='inicio'?home():S.view==='cabina'?cabin():S.view==='misiones'?missions():S.view==='manual'?manual():S.view==='play'?play():debrief()}
+function route(){const h=location.hash.slice(1);if(h==='mision'){if(!S.steps)S.view='misiones';else if(S.view!=='debrief')S.view='play'}else S.view=['inicio','cabina','misiones','manual'].includes(h)?h:'inicio';render()}
+
+/* ---------- Eventos ---------- */
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v===i)&&n>1)[a[0],a[1]]=[a[1],a[0]];return a}
+app.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act,v=el.dataset.v,a=S.a,st=S.view==='play'?step():null;
+ if(act==='set'){S[el.dataset.k]=v;hsSel=null;S.zsel=null;store.set('hems-prefs',{ac:S.ac,base:S.base});render()}
+ else if(act==='go'){location.hash=v}
+ else if(act==='start'){start(v)}
+ else if(act==='quit'){location.hash='misiones'}
+ else if(act==='hs'){hsSel=v;const box=$('#hsinfo');const[pi,id]=v.split(':');const h=PHS[S.ac][pi].hs.find(x=>x.id===id);document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.v===v));box.innerHTML=`<b>${h.n}</b>${h.t}<br><span class="ref">${h.ref}</span>`}
+ else if(act==='zone'&&S.view==='cabina'){S.zsel=el.dataset.z;const y=window.scrollY;render();window.scrollTo(0,y)}
+ else if(!st||a.done&&act!=='next')return;
+ else if(act==='next'){next()}
+ else if(act==='pick'){a.tap=+v;finish(+v===V(st.correct));render()}
+ else if(act==='tog'){const i=+v;a.sel=a.sel.includes(i)?a.sel.filter(x=>x!==i):[...a.sel,i];render()}
+ else if(act==='check'){if(st.type==='order')finish(a.seq.every((x,i)=>x===i));else{const L=st.type==='multi'?st.options:st.items;finish(L.every(([o,c],i)=>!!c===a.sel.includes(i)))}render()}
+ else if(act==='ordadd'){a.seq.push(+v);render()}
+ else if(act==='ordrm'){a.seq=a.seq.filter(x=>x!==+v);render()}
+ else if(act==='ordreset'){a.seq=[];render()}
+ else if(act==='zone'){a.tap=el.dataset.z;finish(a.tap==='front');render()}
+ else if(act==='haz'){e.stopPropagation();const h=el.dataset.h;if(!a.found.includes(h))a.found.push(h);if(a.found.length===Object.keys(HAZ).length)finish(true);render()}
+ else if(act==='giveup'){finish(false);render()}
+ else if(act==='photo'){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;const h=PHS[S.ac][S.hpi].hs.find(q=>q.id===st.target);const dx=x-h.x,dy=(y-h.y)*r.height/r.width;a.tap=[x,y];finish(Math.hypot(dx,dy)<=h.r);render()}
+});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+<script data-goatcounter="https://mundoemergencia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

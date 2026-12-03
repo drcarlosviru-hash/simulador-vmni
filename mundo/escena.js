@@ -16,6 +16,7 @@ const ICONOS = {
   hk: '<path d="M2.5 12h4l2-5 3 10 2.5-7 1.5 2h6"/><text x="16.5" y="7.5" font-size="6.5" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,sans-serif">K</text>',
   gaso: '<path d="M8 3h8M9.5 3v12.5a2.5 2.5 0 0 0 5 0V3"/><path d="M9.5 11h5"/><text x="2" y="22" font-size="6.5" font-weight="800" fill="currentColor" stroke="none" font-family="Inter,sans-serif">pH</text>',
   ecg: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M5 13h3l1.5-4 2.5 8 2-6 1.2 2H19"/>',
+  hems: '<path d="M3 5.5h15"/><path d="M10.5 5.5v2.5"/><path d="M4 12.5a4.5 4.5 0 0 1 4.5-4.5h4a3.5 3.5 0 0 1 3.5 3.5V14H6a2 2 0 0 1-2-1.5z"/><path d="M16 11h5l1-2"/><path d="M6.5 17.5h9M8 14v3.5M13.5 14v3.5"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 function ico(id, size, color, sw){
@@ -127,18 +128,24 @@ function ambulancia(){
 }
 
 function helicoptero(){
-  return `<g id="heli">
-    <path class="heliBeam" d="M0 18 L-40 150 L40 150 Z" fill="url(#searchBeam)"/>
-    <path d="M-30 4 q4 -16 26 -16 h14 q14 0 18 14 q2 10 -10 12 h-36 q-12 0 -12 -10z" fill="#e5484d"/>
+  // EC145 del SUC (amarillo, morro y franja rojos). Es el acceso al capítulo «El aire»: id/data-cap los usa index.html
+  return `<g id="heli" class="node heli-node" data-cap="hems" tabindex="0" role="button" aria-label="Capítulo 11: El aire · Simulador HEMS">
+    <path class="heliBeam" d="M0 18 L-40 150 L40 150 Z" fill="url(#searchBeam)" pointer-events="none"/>
+    <rect x="-70" y="-30" width="160" height="58" fill="transparent"/>
+    <path d="M-30 4 q4 -16 26 -16 h14 q14 0 18 14 q2 10 -10 12 h-36 q-12 0 -12 -10z" fill="#f3e21b"/>
+    <path d="M-30 4 q1 -5 4 -9 l4 9 v5 h-6 q-2 -1 -2 -5z" fill="#e5484d"/>
     <path d="M-26 0 q3 -10 16 -10 h4 v12 h-18 q-3 0 -2 -2z" fill="#a9d4f5" opacity=".9"/>
-    <path d="M26 -2 h44 l6 -10 h5 l-3 14 h-52z" fill="#e5484d"/>
-    <path d="M-6 6 h30" stroke="#fff" stroke-width="2"/>
+    <path d="M26 -2 h44 l6 -10 h5 l-3 14 h-52z" fill="#f3e21b"/>
+    <path d="M72 -10 h6 l-1 4 h-6z" fill="#e5484d"/>
+    <path d="M-8 8 h28" stroke="#e5484d" stroke-width="3"/>
+    <circle cx="13" cy="1" r="4" fill="#e5484d"/>
     <rect x="66" y="-14" width="3" height="12" fill="#2b2f3a" class="tailrotor"/>
     <path d="M-18 16 v5 M14 16 v5 M-26 21 h48" stroke="#2b2f3a" stroke-width="2.2" stroke-linecap="round"/>
     <rect x="-2" y="-16" width="8" height="5" fill="#2b2f3a"/>
     <ellipse class="rotor" cx="2" cy="-17" rx="58" ry="2.2" fill="#c7cfdb" opacity=".55"/>
     <circle class="beacon" cx="10" cy="-11" r="2.2" fill="#ff4040"/>
     <circle class="beacon2" cx="-28" cy="8" r="1.6" fill="#7dff9a"/>
+    <g id="heliTag"></g>
   </g>`;
 }
 
@@ -300,12 +307,12 @@ function construirEscena(svg, cieloForzado){
   s += `<g class="traffic t1">${coche(0, 566, "#2f3b55", false, true)}</g>`;
   s += `<g class="traffic t2">${coche(0, 528, "#6b2737", true, true)}</g>`;
   s += `<g class="ambwrap">${ambulancia()}</g>`;
-  s += `<g class="heliwrap">${helicoptero()}</g>`;
 
   /* Viñeta y capa de nodos */
   s += `<rect width="1200" height="620" fill="url(#vignette)" pointer-events="none"/>`;
   s += `<path id="route" d="" stroke="#ffffff" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" fill="none" opacity=".55"/>`;
   s += `<g id="nodes"></g>`;
+  s += `<g class="heliwrap">${helicoptero()}</g>`; // encima de las insignias: es el acceso al capítulo «El aire»
   svg.innerHTML = s;
   return { clave: k, nombre: C.n };
 }
