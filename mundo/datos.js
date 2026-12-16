@@ -127,13 +127,16 @@ const CAPITULOS = [
       { id: "vmni_repaso", nombre: "Repaso de VMNI y fisiología", url: VMNI + "repaso.html", desc: "10 lecciones para empezar." },
       { id: "vmni_guia", nombre: "Guía visual de VMNI", url: VMNI + "guia.html", desc: "Flujogramas, casos y glosario." },
       { id: "vmni_vent", nombre: "Ventiladores en VMNI", url: VMNI + "ventiladores.html", desc: "La pantalla de cada equipo." },
-      { id: "vmni_sim", nombre: "Simulador de VMNI", url: VMNI + "index.html", desc: "Pulmón virtual, curvas y 18 casos." }
+      { id: "vmni_sim", nombre: "Simulador de VMNI", url: VMNI + "index.html", desc: "Pulmón virtual, curvas, alto flujo, HACOR y 29 casos con decisión final." },
+      { id: "vmni_ers", nombre: "Libro ERS en flujogramas", url: VMNI + "libro-ers.html", desc: "Handbook de la European Respiratory Society: 49 fichas y 29 flujogramas." },
+      { id: "vmni_manual", nombre: "Manual de VNI interactivo", url: VMNI + "manual-vni.html", desc: "11 capítulos con figuras que se mueven, casos y test final." }
     ],
     misiones: [
       { id: "vmni_m1", txt: "Estudia el repaso de fisiología", xp: 75, auto: s => s.visit("vmni_repaso") },
       { id: "vmni_m2", txt: "Recorre la guía visual", xp: 75, auto: s => s.visit("vmni_guia") },
       { id: "vmni_m3", txt: "Conoce las pantallas de los ventiladores", xp: 75, auto: s => s.visit("vmni_vent") },
       { id: "vmni_m4", txt: "Ventila a un paciente en el simulador", xp: 100, auto: s => s.visit("vmni_sim") },
+      { id: "vmni_m5", txt: "Consulta los dos libros de VMNI", xp: 75, auto: s => s.visit("vmni_ers") && s.visit("vmni_manual") },
       { id: "vmni_pv1", txt: "Paciente virtual: ≥ 75 % en modo examen sin parada", xp: 200, auto: s => s.list("motor_hist").some(h => h.esc === "ira" && h.modo === "examen" && h.pct >= 75 && !h.arrest) },
       { id: "vmni_pv2", txt: "Paciente virtual: resuelve el EAP y el EPOC sin fallos críticos", xp: 250, auto: s => ["eap", "epoc"].every(c => s.list("motor_hist").some(h => h.esc === "ira" && h.caso === c && h.crit === 0)) },
       { id: "vmni_exam", txt: "Supera el examen del capítulo", xp: 0, auto: s => s.stars("vmni") >= 1 }

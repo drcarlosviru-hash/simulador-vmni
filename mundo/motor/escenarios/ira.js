@@ -48,6 +48,14 @@ const CASOS = {
   }
 };
 
+// HACOR: tabla de EPOC (Duan 2019) u original para hipoxemia (Duan 2017). Más de 5 a la 1–2 h de VMNI = riesgo alto de fracaso.
+const hacor = S => {
+  const pf = S.pao2 / S.fio2ef, ph = Math.round(S.ph * 100) / 100, fr = Math.round(S.rr), fc = Math.round(S.hr), g = S.gcs;
+  return S.caso === "epoc"
+    ? (fc >= 140 ? 3 : fc >= 120 ? 2 : fc >= 100 ? 1 : 0) + (ph < 7.2 ? 8 : ph < 7.25 ? 5 : ph < 7.3 ? 3 : ph < 7.35 ? 2 : 0) + (g <= 11 ? 11 : g === 12 ? 6 : g === 13 ? 4 : g === 14 ? 2 : 0) + (pf <= 100 ? 2 : pf < 150 ? 1 : 0) + (fr >= 40 ? 3 : fr >= 35 ? 2 : fr >= 30 ? 1 : 0)
+    : (fc >= 121 ? 1 : 0) + (ph < 7.25 ? 4 : ph < 7.3 ? 3 : ph < 7.35 ? 2 : 0) + (g <= 10 ? 10 : g <= 12 ? 5 : g <= 14 ? 2 : 0) + (pf <= 100 ? 6 : pf <= 125 ? 5 : pf <= 150 ? 4 : pf <= 175 ? 3 : pf <= 200 ? 2 : 0) + (fr >= 46 ? 4 : fr >= 41 ? 3 : fr >= 36 ? 2 : fr >= 31 ? 1 : 0);
+};
+
 const ESC = {
   id: "ira",
   titulo: "Insuficiencia respiratoria aguda",
@@ -268,7 +276,7 @@ const ESC = {
   prueba(S, id){
     const eap = S.caso === "eap", f = (x, d) => x.toFixed(d).replace(".", ",");
     switch (id){
-      case "gaso": return { txt: `pH ${f(S.ph, 2)} · PaCO₂ ${Math.round(S.paco2)} · PaO₂ ${Math.round(S.pao2)} mmHg · HCO₃⁻ ${S.hco3} · láctico ${f(eap ? 1.8 + S.edema * 2 : 1.4, 1)} · FiO₂ ${f(S.fio2ef, 2)}`,
+      case "gaso": return { txt: `pH ${f(S.ph, 2)} · PaCO₂ ${Math.round(S.paco2)} · PaO₂ ${Math.round(S.pao2)} mmHg · HCO₃⁻ ${S.hco3} · láctico ${f(eap ? 1.8 + S.edema * 2 : 1.4, 1)} · FiO₂ ${f(S.fio2ef, 2)} · PaO₂/FiO₂ ${Math.round(S.pao2 / S.fio2ef)}${S.niv ? ` · HACOR ${hacor(S)}` : ""}`,
         alerta: S.ph < 7.35 || S.pao2 < 60, valores: { ph: S.ph, paco2: S.paco2, pao2: S.pao2 } };
       case "ecg": return { txt: eap ? `Taquicardia sinusal a ${Math.round(S.hr)} lpm, criterios de HVI, ondas Q en cara inferior antiguas. Sin elevación aguda del ST.` : `Taquicardia sinusal a ${Math.round(S.hr)} lpm, P pulmonale en II, eje derecho. Sin alteraciones agudas de la repolarización.` };
       case "eco": return { txt: eap ? "Patrón B bilateral (≥ 3 líneas B por campo en ambos hemitórax), pequeño derrame pleural bilateral. VCI dilatada sin colapso." : "Patrón A bilateral con deslizamiento pleural conservado. Sin líneas B ni consolidaciones. VCI de calibre normal." };
@@ -291,6 +299,8 @@ const ESC = {
     { id: "neb", cuando: (S, L) => S.caso === "epoc" && S.t > 6 && !L.hecho("neb") && L.algo(["ausp"]), txt: "Sibilancias y espiración alargada: broncodilatadores nebulizados (β₂ + anticolinérgico), repetibles." },
     { id: "nivEpoc", cuando: (S, L) => S.caso === "epoc" && L.hecho("gaso") && S.ph < 7.35 && !S.niv && !S.iot && S.t > 12, txt: "Acidosis respiratoria (pH < 7,35, PaCO₂ > 45): indicación de BiPAP. Usa presión de soporte (IPAP − EPAP ≥ 8)." },
     { id: "cpapEpoc", cuando: (S, L) => S.caso === "epoc" && S.niv && S.cpap, txt: "La CPAP no aporta presión de soporte: en la hipercapnia necesitas BiPAP para lavar CO₂." },
+    { id: "cpapHiper", cuando: (S, L) => S.caso === "eap" && S.niv && S.cpap && S.paco2 > 50 && S.ph < 7.3, txt: "Edema con hipercapnia y acidosis pese a la CPAP: pasa a doble nivel y mantén la EPAP." },
+    { id: "hacor", cuando: (S, L) => S.niv && L.primero("niv") != null && S.t - L.primero("niv") >= 45 && hacor(S) > 5, txt: "HACOR por encima de 5 tras casi una hora de VMNI: riesgo alto de fracaso. Corrige fuga, presión y sincronía, y ten la intubación preparada." },
     { id: "deterioro", cuando: (S, L) => S.gcs <= 9 && !S.iot, txt: "Glasgow ≤ 9 y empeorando: la VMNI está fracasando. Valora la intubación sin demora." },
     { id: "destino", cuando: (S, L) => S.t > 45 && !L.hecho("destino"), txt: "Decide el destino del paciente y tu diagnóstico principal en la pestaña «Decisión»." }
   ],

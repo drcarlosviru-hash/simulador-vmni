@@ -230,13 +230,14 @@ canvas.wave{width:100%;display:block}
   <button data-t="pasos" aria-selected="false">Puesta en marcha</button>
   <button data-t="alarmas" aria-selected="false">Alarmas</button>
   <button data-t="comparar" aria-selected="false">Comparar equipos</button>
+  <button data-t="libros" aria-selected="false">Cifras de los libros</button>
 </nav>
 <section class="panel" id="info"></section>
 <footer>
   <b>Fuentes</b>
   <span>Manuales aportados: MEDUMAT Standard² Instructions for use (WM 68011a, 11/2013); MONNAL T60 Manual de instrucciones (YL069000 Rev. 6, SW V2.4.x); HAMILTON-T1 Manual del operador (SW 2.2.x).</span>
   <span>Consultados en la web: <a href="https://icdn.tradew.com/file/201606/1569362/pdf/7325015.pdf">SERVO-U User's Manual v4.0</a>; <a href="https://usme.com/wp-content/uploads/2022/06/305.077.000_04-ifu-bellavista-1000-us-english-device.pdf">bellavista 1000 IFU (US)</a>.</span>
-  <span>Las pantallas son recreaciones docentes simplificadas, inspiradas en la interfaz de cada equipo; no reproducen su software. El pulmón es un modelo aproximado. Rangos y valores por defecto según los manuales; objetivos de cada caso orientativos.</span>
+  <span>Las pantallas son recreaciones docentes simplificadas, inspiradas en la interfaz de cada equipo; no reproducen su software. El pulmón es un modelo aproximado. Cifras por enfermedad: resumen propio del ERS Practical Handbook of Noninvasive Ventilation (2.ª ed., 2026) y del Manual de Ventilación no Invasiva en la Insuficiencia Respiratoria Aguda (2017). Rangos y valores por defecto según los manuales de cada equipo; objetivos de cada caso orientativos.</span>
 </footer>
 </main>
 
@@ -263,7 +264,7 @@ const SCEN={
 };
 const SC5=(e,a,i,so,sh)=>({epoc:e,eap:a,icc:i,som:so,soh:sh});
 const REC={
- peep:SC5([5,8],[8,10],[7,10],[5,8],[8,12]), ps:SC5([8,16],[0,10],[8,14],[10,16],[12,18]), cpap:SC5([5,8],[8,10],[7,10],[5,8],[8,12]),
+ peep:SC5([5,8],[8,10],[7,10],[5,8],[8,12]), ps:SC5([8,16],[0,10],[8,14],[10,16],[12,18]), cpap:SC5([5,8],[7,12],[7,10],[5,8],[8,12]),
  riseMs:SC5([50,200],[50,200],[50,200],[50,200],[50,200]), riseS:SC5([.05,.2],[.05,.2],[.05,.2],[.05,.2],[.05,.2]), pend:SC5([100,120],[80,120],[100,120],[100,120],[80,120]),
  exp:SC5([30,50],[20,50],[30,45],[30,50],[20,40]), timax:SC5([.8,1.2],[.8,1.5],[.9,1.3],[.8,1.2],[1,1.4]),
  trig:SC5([.5,2],[.5,2],[.5,2],[.5,2],[.5,2]), trigH:SC5([1,4],[1,4],[1,4],[1,4],[1,4]), trigM:SC5([.5,3],[.5,3],[.5,3],[.5,3],[.5,3]),
@@ -733,6 +734,21 @@ const INFO={
   steps:['Abre la bala: presión ≥ 2,7 bar.','Enciende: en 20 s arranca con el paciente anterior si no eliges.','Nuevo paciente: talla y sexo.','MENÚ → modo CPAP (o CPAP + ASB en tu versión).','Ajusta PEEP y Pmax; 100 % O₂ o Air Mix.','Ventila con mascarilla; no nebulizar.'],
   alarms:[['Presión de suministro < 2,7 bar','Bala vacía o cerrada, fuga en la línea.','Abrir o cambiar la bala.'],['PEEP alta','Espiración corta (PEEP intrínseca).','Alargar la espiración.'],['Fuga con mascarilla','Mal sellado.','Recolocar.']]}
 };
+/* Cifras por enfermedad: resumen propio del ERS Practical Handbook of NIV (2.ª ed., 2026) y del Manual de VNI en la IRA (2017) */
+const LIBROS={
+ epoc:[['IPAP','12–16, de 2 en 2; 20 en su caso (p. 35, 140)','inicio 10–12, habitual 15–25 (p. 39–40)'],['EPAP','4–5 (p. 35)','4, ajustar entre 4 y 8 (p. 39–40)'],['Rampa','corta (p. 35)','rápida al principio (p. 39–40)'],['Ciclado','40–50 % o más (p. 35–36)','adelantarlo (p. 39–40)'],['Respaldo','10 rpm (p. 140–141)','12–15, menor que su FR (p. 39–40)'],['SpO₂','88–92 % (p. 34)','85–89 % o 88–90 % (p. 40, 43)']],
+ eap:[['CPAP','10 (p. 68)','inicio 4–5, de 2 en 2 hasta 7–12; cautela por encima de 12–15 (p. 32–36)'],['Doble nivel','15/5 si no tolera la CPAP (p. 68)','si hay hipercapnia, mucho trabajo o fracasa la CPAP; ideal IPAP 15–20 y EPAP 4–10 (p. 31, 36)'],['Retirar','FR < 25 y SpO₂ > 95 % (p. 66–72)','baja antes la FiO₂ que la presión (p. 32–33)'],['SpO₂','94–98 % (p. 125–138)','en torno al 93 % (p. 32)']],
+ icc:[['Modo','sin tabla propia para la combinación','doble nivel si el edema cursa con hipercapnia (p. 31, 36)'],['IPAP / EPAP','orienta con la de EPOC','inicio 10–12 / 4–5; ideal 15–20 / 4–10 (p. 36)'],['Respaldo','–','12–15 rpm (p. 36)'],['SpO₂','88–92 % si hay hipercapnia','88–90 % (p. 36)']],
+ soh:[['IPAP','12–14, hasta 22–26 (p. 48–49)','habitual 15–25 (p. 39–40)'],['EPAP','6–8, hasta 8–12; súbela si ronca o desatura a rachas (p. 48–49)','más de 8 solo si es grave (p. 39–40)'],['T insp','1,2–1,4 s, I:E 1:1–1:2 (p. 48–49)','largo en restrictivos (p. 39–40)'],['Respaldo','12–14 rpm (p. 48–49)','12–15 rpm (p. 39–40)'],['SpO₂','88–92 % (p. 48–49)','85–89 % o 88–90 % (p. 40, 43)']]
+};
+LIBROS.som=LIBROS.epoc;
+const LIBTAB=()=>`<h2>Cifras de los libros · ${SCEN[scen].t}</h2><div class="tw"><table><thead><tr><th>Parámetro</th><th>Handbook ERS (2026)</th><th>Manual de VNI (2017)</th></tr></thead><tbody>${LIBROS[scen].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+ <p>Presiones en cmH₂O (prácticamente igual en mbar). ${PAT[scen].hyper?'Los libros no coinciden en la SpO₂: aquí se usa 88–92 %. ':''}${scen==='som'?'Con PaCO₂ muy alta y alteración de conciencia, el ensayo se hace con la intubación preparada. ':''}El tutor usa un rango práctico que puede ser algo más amplio o más estrecho.</p>
+ <h3>A la 1–2 h, señales de que está fracasando</h3>
+ <ul><li>HACOR por encima de 5 (ERS, p. 37 y 128).</li><li>${PAT[scen].hyper?'pH < 7,30 que no mejora, FR > 35':'PaO₂/FiO₂ < 150 que no mejora, FR > 30'} o Glasgow < 13 (Manual, p. 54).</li><li>Antes de rendirte, corrige fuga, presión, asincronía y circuito. Después, no retrases la intubación.</li></ul>
+ <h3>Antes de conectar</h3>
+ <ul><li>Doble rama o rama con válvula: mascarilla sin orificios. Rama única con fuga: mascarilla con orificios y EPAP de 4 o más (ERS, p. 21–28).</li><li>Mejor humidificación activa que filtro HME: el filtro añade espacio muerto y resistencia. Nunca los dos (ERS, p. 29–33; Manual, p. 85).</li></ul>
+ <p><a href="libro-ers.html">Resumen del handbook de la ERS</a> · <a href="manual-vni.html">Resumen del manual de VNI</a></p>`;
 let infoTab='ficha';
 function renderInfo(){
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===infoTab));
@@ -741,6 +757,7 @@ function renderInfo(){
   h=`<h2>${d.name}</h2><p>${I.how}</p><div class="tw"><table><thead><tr><th>Modo</th><th>Parámetro</th><th>Rango (manual)</th><th>Por defecto</th><th>EPOC · EAP · ICC · Somnol. · Obeso</th></tr></thead><tbody>${d.modes.flatMap(m=>m.params.map(p=>`<tr><td>${m.label}</td><td><b>${p.label}</b></td><td class="v">${p.onoff?'Enc./Apag.':p.o2?'100 % / Air Mix':p.ie?'1:1–1:4':`${p.off0?'Off, 5':nf(p.min)}–${nf(p.max)} ${p.unit}`}</td><td class="v">${fmtv(p,p.def)}</td><td class="small">${['epoc','eap','icc','som','soh'].map(s=>{ const r=(REC[p.c]||{})[s]; return r?(p.tiOf?`Ti ${nf(r[0])}–${nf(r[1])}`:p.ie?`1:${nf(r[0])}–${nf(r[1])}`:`${nf(r[0])}–${nf(r[1])}`):'—'; }).join(' · ')}</td></tr>`)).join('')}</tbody></table></div><p class="small muted">Fuente: ${I.src}</p>`;
  } else if(infoTab==='pasos'){ h=`<h2>Puesta en marcha · ${d.name}</h2><ol>${I.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`; }
  else if(infoTab==='alarmas'){ h=`<h2>Alarmas · ${d.name}</h2><div class="tw"><table><thead><tr><th>Alarma</th><th>Causa</th><th>Qué hacer</th></tr></thead><tbody>${I.alarms.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td></tr>`).join('')}</tbody></table></div>`; }
+ else if(infoTab==='libros') h=LIBTAB();
  else { const C=[['Ayuda inspiratoria','P soporte','PS sobre PEEP','Psoporte / Pinsp','PS','— (CPAP + ASB en tu versión)'],['Espiratoria','PEEP','PEEP','PEEP/CPAP','PEEP','PEEP'],['Rampa','Rampa (ms)','T. subida (s)','P rampa (ms, máx. 200)','Pend. (cmH₂O/s)','—'],['Trigger','Trig flujo (≤ 1,5–2 L/min)','Fijo en VNI','Disp. flujo','Trig.I','Fijo (−1,3 mbar)'],['Ciclado','Exp Trig','Fin de inspiración','ETS','Trig.E','Fijo 30 %'],['Tope Ti','T insp máx','—','TI máx (≥ 1 s)','TImáx','—'],['Respaldo','Frecu backup','Tras apnea → PC-VNI','Respaldo apnea / NIV-ST','f mín. + apnea','—'],['Cómo se cambia','Tocar + Confirmar','Ventana + Aceptar','Girar + pulsar','Validar','Girar mando']];
   h=`<h2>El mismo concepto en cada equipo</h2><div class="tw"><table><thead><tr><th>Concepto</th>${Object.values(DEV).map(x=>`<th>${x.name}</th>`).join('')}</tr></thead><tbody>${C.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
  $('#info').innerHTML=h;

@@ -10,7 +10,7 @@ Mundo virtual de la emergencia por capítulos, con misiones, XP, rangos, insigni
 4. **Laboratorio** · Gasometría y medio interno (diagrama de Davenport vivo, 4 vídeos narrados, simulador de casos en 4 niveles y analizador)
 5. **Monitores** · Simulador de ECG y corazón (25 escenarios: síndromes coronarios, arritmias y bloqueos, con corazón animado, ECG de 12 derivaciones, ecocardiograma y casos clínicos)
 6. **Parada** · Simulador PCR, algoritmo SVA ERC 2025
-7. **Respira** · VMNI (repaso, guía visual, ventiladores y simulador)
+7. **Respira** · VMNI (repaso, guía visual, ventiladores, simulador y resúmenes de dos libros)
 8. **Box vital** · Hiperpotasemia aguda (taller interactivo con ECG en vivo + simulador con monitor)
 9. **Box de agudos** · CAD/EHH (taller interactivo + simulador hora a hora de 0 a 24 h)
 10. **Fin de guardia** · TurnoValor (demo con datos ficticios)
@@ -36,11 +36,19 @@ Otros módulos:
 - **Repaso de VMNI y fisiología** (10 lecciones): https://drcarlosviru-hash.github.io/simulador-vmni/repaso.html
 - **Guía visual de VMNI** (flujogramas, casos, glosario): https://drcarlosviru-hash.github.io/simulador-vmni/guia.html
 
+Resúmenes interactivos de los dos libros de referencia (redacción y esquemas propios; no sustituyen a los originales):
+- **ERS Practical Handbook of Noninvasive Ventilation**, 2.ª ed., 2026 (49 fichas, 29 flujogramas, parámetros, asincronías, HACOR y casos): https://drcarlosviru-hash.github.io/simulador-vmni/libro-ers.html
+- **Manual de Ventilación no Invasiva en la Insuficiencia Respiratoria Aguda**, coord. J. M. Carratalá Perales, 2017 (11 capítulos, figuras interactivas, test y lectura crítica): https://drcarlosviru-hash.github.io/simulador-vmni/manual-vni.html
+
 ## Qué incluye
 
 - **Aprende:** conceptos básicos (disparo, empuje y ciclado; lectura de curvas; parámetros; equivalencias entre equipos; asincronías) y una autoevaluación.
 - **Simula:** pulmón virtual con curvas de presión, flujo y volumen en tiempo real, programable al estilo bellavista, Servo o Weinmann.
-- 18 casos clínicos por niveles (EPOC, edema agudo de pulmón, ICC + EPOC, A-C con T insp por defecto), fármacos con efecto en el tiempo y eventos del paciente.
+- 29 casos clínicos por niveles (EPOC, edema agudo de pulmón, ICC + EPOC, obesidad-hipoventilación, neumonía hipoxémica y ELA), fármacos con efecto en el tiempo y eventos del paciente.
+- **Presión control** (P-A/C y PCV), **Exp Trig automático**, alarma de presión inspiratoria máxima, fuga y lucha por exceso de presión.
+- **Alto flujo**, interfase (oronasal, facial total, casco), humidificación (activa o HME) y compatibilidad de circuito y mascarilla.
+- **HACOR en directo** (tablas de Duan 2017 para hipoxemia y 2019 para EPOC), **hoja de control** a 0, 1, 2 y 4 h y **decisión razonada**: seguir, alto flujo, retirar o intubar.
+- **Tus ajustes frente a los libros:** la cifra de cada libro con su página. Donde no coinciden se muestran las dos; en la SpO₂ del hipercápnico se usa 88–92 %.
 - Asincronías revisadas con una neumóloga: ante esfuerzos ineficaces, por orden, fuga → trigger → ciclado/soporte → auto-PEEP visible → agotamiento. Trigger del bellavista 0,5–2 L/min.
 
 ## Aviso

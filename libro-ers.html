@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>VMNI en flujogramas</title>
+<meta name="claude:search" content="Guía interactiva en español sobre ventilación mecánica no invasiva, resumida del manual práctico de la European Respiratory Society. Contiene 49 fichas visuales por capítulos con pregunta final, 29 flujogramas de Sí o No, curvas de presión, asincronías dibujadas, calculadora HACOR y casos. Verde petróleo y naranja.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f21);--ink:light-dark(#10292b,#e9f4f2);--mut:light-dark(#48635f,#a6bfbb);--pet:light-dark(#0a5558,#0f6a6d);--pale:light-dark(#e0f0ec,#17383a);--line:light-dark(#0a5558,#5fb3ad);--cor:light-dark(#c23a12,#c9431a);--corb:light-dark(#ffe5dc,#47200f);--scr:#06292b;--aq:#8be3d4;--or:#ff9a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px)}h2{font-size:clamp(28px,6vw,40px)}h3{font-size:21px}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding-inline:16px}.pp{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{position:sticky;top:0;z-index:5;background:var(--pet);color:#fff}
+nav div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:12px 8px 9px;border-bottom:4px solid transparent;min-height:46px}
+nav a[aria-current]{border-color:var(--or);font-weight:600}
+</style></head><body>
+<nav aria-label="Secciones"><div class="w" id="nav"><a href="#libro">Libro</a><a href="#flujos">Flujos</a><a href="#parametros">Parámetros</a><a href="#asincronias">Asincronías</a><a href="#hacor">HACOR</a><a href="#casos">Casos</a></div></nav>
+<main>
+<section id="v-libro">
+<style>
+.hero{background:var(--pet);color:#fff;padding:22px 0 0;overflow:hidden}
+.hero .w{display:grid;gap:8px}.hero h1{margin-bottom:8px}.hero p{max-width:46ch;color:#d6efeb}
+.hero svg{display:block;width:100%;max-width:640px;height:auto;margin:6px auto 0;overflow:visible}
+@media(min-width:800px){.hero .w{grid-template-columns:1fr 1.2fr;align-items:center}.hero{padding-top:30px}}
+.find{display:block;width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px;margin:22px 0 4px;font-size:17px}
+.gr{padding-top:24px}.gr h2{font-size:26px;margin-bottom:10px}
+.ls{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ls a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;color:inherit;text-decoration:none;background:var(--pale);border-radius:10px;padding:12px 14px;min-height:72px}
+.ls a.key{background:var(--pet);color:#fff}.ls b{font:600 19px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}.ls span{grid-column:1;font-size:15px;line-height:1.3;opacity:.92}
+.ls svg{grid-row:1/3;grid-column:2}
+</style>
+<style>
+.gr.ca h2{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline}.ca h2 i{font-style:normal;font-size:40px;line-height:1;color:var(--line)}.ca h2 small{font:500 15px Barlow,sans-serif;color:var(--mut)}
+.tl a{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;min-height:50px;padding:6px 2px;border-bottom:1.5px solid color-mix(in srgb,var(--line) 35%,transparent);color:inherit;text-decoration:none;font-weight:500;font-size:17px;line-height:1.25}
+.tl a u{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line)}.tl a.ok u{background:var(--line);box-shadow:inset 0 0 0 3px var(--bg)}.tl a span{font-size:14px;color:var(--mut);font-weight:400}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:28px}
+.pg{height:10px;border-radius:5px;background:var(--pale);overflow:hidden;margin:8px 0 0}.pg i{display:block;height:100%;background:var(--or)}
+</style>
+<div class="hero"><div class="w"><div><h1>VMNI en flujogramas</h1><p>El manual práctico de la European Respiratory Society entero: sus 11 capítulos en 49 fichas visuales y 29 flujogramas para decidir junto al paciente.</p></div>
+<svg viewBox="0 0 648 300" role="img" aria-label="Ventilador con curva de presión, tubuladura y mascarilla oronasal">
+<defs><linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4fbf9"/><stop offset="1" stop-color="#b9d8d2"/></linearGradient><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9fff6" stop-opacity=".95"/><stop offset="1" stop-color="#6cc5b8" stop-opacity=".85"/></linearGradient></defs>
+<rect x="-3000" y="262" width="6000" height="40" fill="#073f42"/><ellipse cx="190" cy="266" rx="180" ry="9" fill="#052f31"/>
+<path d="M342 214C430 290 440 60 520 150" fill="none" stroke="#063638" stroke-width="30" stroke-linecap="round"/><path d="M342 210C430 286 440 56 520 146" fill="none" stroke="#cfe9e4" stroke-width="24" stroke-linecap="round"/><path d="M342 210C430 286 440 56 520 146" fill="none" stroke="#7fb5ad" stroke-width="24" stroke-dasharray="3 7"/>
+<rect x="24" y="36" width="324" height="228" rx="20" fill="url(#bx)"/><path d="M24 220h324v24a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20z" fill="#8fbab3"/>
+<rect x="42" y="54" width="288" height="152" rx="8" fill="#06292b"/><g stroke="#134649"><path d="M42 92h288M42 130h288M42 168h288"/></g>
+<text x="54" y="76" fill="#8be3d4" font-size="15" font-family="Barlow">IPAP 14</text><text x="128" y="76" fill="#ff9a6b" font-size="15" font-family="Barlow">EPAP 5</text><path id="hw" fill="none" stroke="#8be3d4" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="76" cy="236" r="14" fill="#0a5558"/><path d="M76 236v-11" stroke="#fff" stroke-width="3"/><rect x="104" y="227" width="50" height="18" rx="9" fill="#e9f7f4"/><rect x="164" y="227" width="50" height="18" rx="9" fill="#e9f7f4"/><circle cx="316" cy="236" r="10" fill="#ff7a45"/>
+<path d="M548 46c34 0 64 70 64 130s-28 72-64 72-62-14-62-72 28-130 62-130z" fill="#0a4547" transform="translate(5 8)"/>
+<path d="M548 46c34 0 64 70 64 130s-28 72-64 72-62-14-62-72 28-130 62-130z" fill="#eefcf8"/>
+<path d="M548 64c24 0 47 62 47 112s-20 56-47 56-46-8-46-56 22-112 46-112z" fill="url(#mk)"/><path d="M536 84c-14 22-22 56-22 84" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+<rect x="534" y="26" width="28" height="26" rx="6" fill="#cfe9e4"/><path d="M486 96l-30-16M610 96l28-16M490 214l-30 20M607 214l30 20" stroke="#ff9a6b" stroke-width="11" stroke-linecap="round"/>
+<circle cx="540" cy="168" r="27" fill="#0a5558"/><circle cx="540" cy="168" r="17" fill="#cfe9e4"/><path d="M531 168h18M540 159v18" stroke="#0a5558" stroke-width="3"/>
+</svg></div></div>
+<div class="w"><input class="find" id="fl2" type="search" placeholder="Busca un tema: ELA, coste, fugas" aria-label="Buscar en los capítulos"><p id="pgt" style="margin-top:14px;font-weight:500"></p><div class="pg"><i id="pgb"></i></div><div id="caps"></div></div>
+</section>
+
+<section id="v-tema" hidden>
+<style>
+.tp{max-width:760px;margin:auto;padding:20px 16px 8px;display:grid;gap:20px}.idea{font:600 clamp(23px,5.6vw,30px)/1.2 "Barlow Semi Condensed",Barlow,sans-serif;text-wrap:pretty}
+.keys{margin:0;padding:0;list-style:none;display:grid;gap:10px}.keys li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:17px;line-height:1.4}.keys li:before{content:"";width:10px;height:10px;margin-top:7px;background:var(--line);transform:rotate(45deg)}
+.ojo{background:var(--corb);border-radius:10px;padding:12px 14px;font-size:16.5px}.ojo b{color:light-dark(#9c2c0a,#ffb08d)}
+.ask2{border:2.5px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}.ask2>b{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}.ask2 .o{display:grid;gap:8px}.ask2 .o button{min-height:48px;text-align:left;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 13px;font-weight:500}.ask2 .y{background:var(--pet)!important;color:#fff}.ask2 .z{background:var(--corb)!important;border-color:var(--cor)!important}
+.fls{display:flex;flex-wrap:wrap;gap:0 10px}.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:auto;padding:8px 16px}.pn a{min-height:56px;border-radius:10px;background:var(--pale);color:inherit;text-decoration:none;font-weight:600;padding:9px 13px;line-height:1.2;display:grid;align-content:center}.pn a small{font-weight:400;font-size:14px}.pn a:last-child{text-align:right;background:var(--pet);color:#fff;grid-column:2}
+/* visuales */
+.vz{background:var(--pet);color:#fff;border-radius:14px;padding:16px;overflow:hidden}.vz>b.h{display:block;font:600 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:12px}
+.st{display:grid;gap:0}.st div{position:relative;display:grid;grid-template-columns:minmax(112px,36%) 1fr;background:#ffffff1c;border-radius:8px;overflow:hidden;min-height:50px;align-items:stretch}.st div+div{margin-top:16px}.st div+div:before{content:"";position:absolute}.st b{background:var(--aq);color:#06292b;padding:9px 11px;font-weight:600;line-height:1.15;display:grid;align-content:center;hyphens:auto}.st span{padding:8px 12px;line-height:1.25;display:grid;align-content:center}
+.st{counter-reset:a}.st .ar{all:unset;display:block;height:16px;margin:0;background:none;position:relative}.st .ar:after{content:"";position:absolute;left:34px;top:3px;border:8px solid transparent;border-top:10px solid var(--or);border-bottom:0}.st div:not(.ar){margin:0}
+.vs2{display:grid;gap:2px;margin:-16px}.vs2>div{display:grid;grid-template-columns:1fr 1fr;gap:2px}.vs2 .hd{font:600 19px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}.vs2 .hd span{background:var(--aq);color:#06292b;padding:10px 14px}.vs2 .hd span+span{background:var(--or)}.vs2 em{grid-column:1/3;font-style:normal;font-size:14px;color:#cdebe6;padding:9px 14px 0}.vs2 .ce{padding:1px 14px 9px;font-weight:500;line-height:1.25}.vs2>div:not(.hd){border-bottom:1px solid #ffffff38}
+.tr2{display:grid;gap:8px}.tr2 div{display:grid;grid-template-columns:1fr 26px 1.25fr;align-items:center}.tr2 b{hyphens:auto;overflow-wrap:anywhere;border:2px solid var(--aq);border-radius:8px;padding:9px 11px;font-weight:600;line-height:1.18}.tr2 i{height:3px;background:var(--or);position:relative}.tr2 i:after{content:"";position:absolute;right:0;top:-5px;border:6.5px solid transparent;border-left:9px solid var(--or);border-right:0}.tr2 span{background:#ffffff1c;border-radius:8px;padding:10px 11px;line-height:1.22}
+.ho{display:grid;gap:12px}.ho div{display:grid;gap:4px}.ho span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ho span b{font:700 26px/1 "Barlow Semi Condensed",Barlow,sans-serif}.ho i{display:block;height:26px;border-radius:5px;background:var(--aq)}.ho div:nth-child(2) i{background:var(--or)}
+.tml{display:grid;gap:0;border-left:4px solid var(--aq);margin-left:6px}.tml div{position:relative;padding:0 0 14px 18px}.tml div:last-child{padding-bottom:0}.tml div:before{content:"";position:absolute;left:-10px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--or)}.tml b{display:block;font:700 22px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--aq)}
+.dts{display:grid;gap:16px}.dts p{font-size:17px}.dts p b{font:700 34px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--or)}.dts div div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.dts svg{width:18px;height:34px;fill:#ffffff4d}.dts svg.on{fill:var(--or)}
+.esc .bar{position:relative;height:38px;background:#ffffff1c;border-radius:8px;overflow:hidden}.esc .bar i{position:absolute;top:0;bottom:0;border-right:2px solid var(--pet)}.esc .act{background:#bfe6de}.esc .ask{background:#ffc9a8}.esc .end{background:var(--aq)}.esc .stop{background:#ff6f3d}.esc .bar i.act,.esc .bar i.ask,.esc .bar i.end,.esc .bar i.stop{padding:0;border-top:0;border-left:0;border-bottom:0;border-radius:0}
+.esc input{width:100%;height:44px;margin:0;accent-color:var(--or);background:transparent;display:block}.esc .ax{display:flex;justify-content:space-between;font-size:14px}.esc output{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;min-height:56px;font-size:18px;font-weight:500;line-height:1.2}.esc output b{font:700 40px/1 "Barlow Semi Condensed",Barlow,sans-serif;min-width:88px}
+.zl{display:grid;gap:5px;margin-top:8px;font-size:15.5px}.zl span{display:grid;grid-template-columns:14px 1fr;gap:9px;align-items:center}.zl i{height:14px;border-radius:3px}.zl i.act,.zl i.ask,.zl i.end,.zl i.stop{padding:0;border:0;border-radius:3px}
+.bal svg{display:block;width:100%;max-width:440px;margin:auto;height:auto}.bal #bm,.bal .pan{transition:transform .25s}.bal input{width:100%;height:44px;accent-color:var(--or);margin:0}.bal .d{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15.5px;line-height:1.25}.bal .d b{display:block;font-size:17px}.bal p{font-weight:600;font-size:18px;margin-top:8px}
+</style>
+<div class="fh"><div class="w"><a href="#libro">‹ Índice del libro</a><p id="tc" style="font-size:16px"></p><h2 id="tt"></h2></div></div>
+<div class="tp" id="tp"></div><div class="pn" id="pn2"></div>
+</section>
+
+<section id="v-flujos" hidden>
+
+<div class="w pt" style="padding-bottom:0"><h2>Flujogramas</h2><p>Toca Sí o No y sigue el camino.</p></div><div class="w"><input class="find" id="find" type="search" placeholder="Busca: EPOC, ELA, helmet, secreciones" aria-label="Buscar flujograma"><div id="list"></div></div>
+</section>
+
+<section id="v-flujo" hidden>
+<style>
+.fh{background:var(--pale);padding:16px 0 18px}.fh a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px}.fh p{font-size:18px}
+.fl{max-width:720px;margin:auto;padding:20px 16px 10px}
+.n{border-radius:10px;padding:12px 14px;transition:opacity .2s}.n{hyphens:auto;overflow-wrap:anywhere}.n b{display:block;font:600 19px/1.18 "Barlow Semi Condensed",Barlow,sans-serif}.n p,.n li{font-size:15.5px;line-height:1.4}.n p{margin-top:3px}.n ul{margin:6px 0 0;padding-left:20px}
+.start{background:var(--pet);color:#fff;border-radius:28px;padding-inline:22px}.act{background:var(--pale)}.ask{background:var(--bg);border:2.5px solid var(--line)}
+.stop{background:var(--cor);color:#fff}.end{background:var(--pet);color:#fff;border-radius:28px;padding-inline:22px}
+.note{background:var(--corb);margin-top:18px}.note p{margin:0}
+.dn{height:26px;display:flex;align-items:stretch;padding-left:32px}.dn i{width:3px;background:var(--line);position:relative}.dn i:after{content:"";position:absolute;left:-5px;bottom:0;border:6.5px solid transparent;border-top:9px solid var(--line);border-bottom:0}.dn em{font:600 15px/22px Barlow;margin-left:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) 24px minmax(0,1fr);align-items:center}.rt{height:3px;background:var(--line);position:relative}.rt:after{content:"";position:absolute;right:0;top:-5px;border:6.5px solid transparent;border-left:9px solid var(--line);border-right:0}
+.row .ask{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.row .n{padding:11px}.row .n b{font-size:18px}
+.yn{display:flex;gap:6px;margin-top:10px}.yn button{flex:1;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;padding:0 4px}.yn button[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
+.go{display:flex;width:fit-content;align-items:center;min-height:44px;margin-top:8px;padding:4px 12px;border:2px solid currentColor;border-radius:8px;color:inherit;text-decoration:none;font-weight:600;font-size:15px;line-height:1.15}
+.sp{border:2.5px solid var(--line);border-radius:10px;overflow:hidden}.sp>b{display:block;padding:9px 14px;background:var(--pet);color:#fff;font:600 19px/1.18 "Barlow Semi Condensed",Barlow,sans-serif}
+.sp>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:2px;background:var(--line)}.sp .n{border-radius:0;background:var(--bg)}
+.set{display:flex;flex-wrap:wrap;gap:2px;background:#1d5d5e;border-radius:10px;overflow:hidden;border:6px solid var(--scr)}.set div{flex:1 1 128px;background:var(--scr);color:#e6fbf7;padding:9px 10px}.set span{display:block;font-size:14px;color:#b4d8d2}.set b{display:block;font:700 23px/1.15 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--aq)}
+.dim{opacity:.3}.hot{box-shadow:0 0 0 4px var(--or)}
+.fb{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;max-width:720px;margin:auto;padding:12px 16px}
+.bt{min-height:46px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;padding:8px 16px}
+</style>
+<div class="fh"><div class="w"><a href="#flujos">‹ Todos los flujos</a><h2 id="ft"></h2><p id="fs"></p></div></div>
+<div class="fl" id="fl"></div><div class="fb"><button class="bt" id="rs">Reiniciar camino</button><span class="pp" id="fp"></span></div>
+</section>
+
+<section id="v-parametros" hidden>
+<style>
+.pt{padding-top:20px}.ch{display:flex;gap:8px;overflow-x:auto;padding:12px 2px}.ch button{flex:none;min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:4px 15px;font-weight:500}.ch button[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}
+.mon{background:var(--scr);color:#e6fbf7;border-radius:14px;padding:12px;margin-top:6px}.mon svg{display:block;width:100%;height:250px}.mon h3{font-size:24px;margin:2px 4px 0}
+.ky{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;padding:4px}.ky i{display:inline-block;width:22px;border-top:4px solid var(--aq);vertical-align:4px;margin-right:6px}.ky .o{border-top-style:dashed;border-color:var(--or)}
+.br{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;padding:7px 4px}.br .tr{position:relative;height:34px;background:#0e3f41;border-radius:6px}.br .tr i{position:absolute;top:5px;bottom:5px;background:var(--aq);border-radius:4px;min-width:8px}.br .tr i.o{background:none;border:3px solid var(--or);top:0;bottom:0}.br b{font-size:17px}
+.br small{display:block;font-size:14.5px;grid-column:2;margin-top:-6px;color:#c6e5df}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.vs div{border-top:2px solid #1d5d5e;padding:6px 4px}.vs span{display:block;font-size:14px;color:#b4d8d2}.vs b{font:600 20px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}
+.cap{padding:12px 0;max-width:65ch}
+</style>
+<div class="w pt"><h2>Parámetros por enfermedad</h2><div class="ch" id="pa" aria-label="Agudo o domicilio"></div><div class="ch" id="pc" aria-label="Enfermedad" style="padding-top:0"></div>
+<div class="mon"><h3 id="pn"></h3><svg id="ps" role="img" aria-label="Curva esquemática de presión"></svg><div class="ky"><span><i></i>Inicial</span><span id="ko"><i class="o"></i>Objetivo o rango alto</span></div><div id="pb"></div><div class="vs" id="pv"></div></div>
+<p class="cap" id="pk"></p><p class="pp" id="pp"></p></div>
+</section>
+
+<section id="v-asincronias" hidden>
+<style>
+.as{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px;margin-top:16px}.as article{background:var(--pale);border-radius:12px;overflow:hidden}.as svg{display:block;width:100%;height:auto;background:var(--scr)}.as .b{padding:12px 14px 14px}.as .b>p{margin:3px 0 8px}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cf b{font-weight:600}.cf ul{margin:2px 0 0;padding-left:18px;font-size:15px;line-height:1.35}.cf li{margin-bottom:3px}
+</style>
+<div class="w pt"><h2>Reconoce la asincronía en la curva</h2><p class="cap">Arriba, lo que hace el ventilador. Abajo, lo que hace el paciente. La banda naranja marca el desajuste. Antes de tocar nada, corrige la fuga.</p><div class="as" id="as"></div></div>
+</section>
+
+<section id="v-hacor" hidden>
+<style>
+.hc{display:grid;gap:18px}.hc fieldset{border:0;padding:0;margin:0}.hc legend{font-weight:600;padding:0;margin-bottom:6px}.op{display:flex;flex-wrap:wrap;gap:6px}.op button{min-height:46px;min-width:74px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:4px 11px;font-weight:500}.op button[aria-pressed=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.hr{position:sticky;bottom:0;background:var(--scr);color:#e6fbf7;border-radius:12px 12px 0 0;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:20px}.hr>b{font:700 50px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--aq);min-width:58px;text-align:center}.hr.x{background:var(--cor);color:#fff}.hr.x>b{color:#fff}.hr p{font-size:15px;line-height:1.35}
+</style>
+<div class="w pt"><h2>HACOR: ¿va a fracasar?</h2><p class="cap">Calcúlalo tras 1–2 horas de VMNI. Hay dos tablas publicadas con cortes distintos; elige la de tu paciente.</p><div class="ch" id="hv"></div><div class="hc" id="hc"></div><div class="hr" id="hr" aria-live="polite"></div><p class="pp" style="padding:12px 0" id="hs"></p></div>
+</section>
+
+<section id="v-casos" hidden>
+<style>
+.qz{display:grid;gap:22px;margin-top:16px}.qz article{border-top:3px solid var(--line);padding-top:14px;display:grid;gap:10px}.qz p{max-width:65ch}.qz b{font-weight:600}.qz .o{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.qz .o button{min-height:50px;text-align:left;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 13px}.qz .o .y{background:var(--pet);color:#fff;border-color:var(--pet)}.qz .o .z{background:var(--corb);border-color:var(--cor)}.ex{background:var(--pale);border-radius:10px;padding:12px 14px}
+#sc{position:sticky;top:46px;background:var(--bg);padding:8px 0;font-weight:600;z-index:2}
+</style>
+<div class="w pt"><h2>Ocho casos para comprobarte</h2><div id="sc" aria-live="polite"></div><div class="qz" id="qz"></div><button class="bt" id="qr" style="margin-top:20px">Empezar de nuevo</button></div>
+</section>
+</main>
+<footer style="background:var(--pale);margin-top:36px;padding:20px 0 28px"><div class="w" style="font-size:15px"><p style="margin-bottom:12px"><a href="./#simula" style="color:inherit;font-weight:600">Practicar en el simulador</a> · <a href="manual-vni.html" style="color:inherit;font-weight:600">Manual de VNI (2017)</a></p><p style="max-width:75ch">Presiones en cmH₂O y gases en mmHg. VT sobre peso ideal o predicho. Material docente para profesionales: contrástalo con tu protocolo local y con el paciente.</p>
+<details style="margin-top:10px"><summary style="font-weight:600;min-height:44px;padding-top:8px">Siglas y fuentes</summary><p style="max-width:75ch">PS, presión de soporte. EPAP e IPAP, presión espiratoria e inspiratoria. FR, frecuencia respiratoria. Ti, tiempo inspiratorio. VT, volumen corriente. PtcCO₂, CO₂ transcutáneo. IAH, índice de apneas-hipopneas. SOH, síndrome de obesidad-hipoventilación. EPID, enfermedad intersticial. FQ, fibrosis quística. MI-E, insuflador-exuflador. HME, intercambiador de calor y humedad. PAP, presión positiva. AME, atrofia muscular espinal.</p><p style="max-width:75ch;margin-top:10px">Resumen independiente, con redacción y esquemas propios, de: Simonds AK, Duiverman ML, Patout M, Pisani L (eds.), <i>ERS Practical Handbook of Noninvasive Ventilation</i>, 2.ª ed., European Respiratory Society, 2026. Las páginas citadas son las impresas en el libro. Las tablas de puntos del HACOR no vienen en el manual: proceden de Duan et al. 2017 y 2019.</p></details></div></footer>
+<script>{
+// k: start | act | q | split | set | note | end | stop     go: id de otro flujo o vista
+const G=['Agudo','UCI y quirófano','Pediatría','Técnica','Domicilio','Final de vida'];
+const F=[
+{id:'inicio',g:0,t:'¿VMNI, CPAP o alto flujo?',s:'La primera decisión ante un fallo respiratorio agudo',pp:'132–137',key:1,n:[
+ {k:'start',x:'Insuficiencia respiratoria aguda',d:'Exploración y gasometría arterial'},
+ {k:'q',x:'¿Hay contraindicación?',d:'Parada, vía aérea sin proteger, shock grave, vómito masivo, trauma o cirugía facial reciente, neumotórax sin tratar, agitación extrema',r:'Sí',w:'No',o:{k:'stop',x:'Valora intubación',d:'El coma por hipercapnia es la excepción: admite un ensayo muy vigilado'}},
+ {k:'act',x:'Decide antes de poner la mascarilla',li:['¿Hay techo de cuidados?','Plan si fracasa, escrito','Lugar con monitor, personal formado e intubación cerca']},
+ {k:'split',x:'¿Qué domina?',c:[{x:'Hipercapnia con acidosis',d:'VMNI de primera línea',go:'epoc'},{x:'Edema agudo de pulmón',d:'CPAP de primera línea',go:'eap'},{x:'Hipoxemia de novo',d:'Alto flujo primero; VMNI solo si está bien seleccionado',go:'hipox'}]},
+ {k:'end',x:'Reevalúa antes de 2 horas',d:'Es el punto que decide si sigues o escalas',go:'monitor'}]},
+
+{id:'epoc',g:0,t:'EPOC agudizada',s:'La indicación con más evidencia',pp:'34–38, 139–141',key:1,n:[
+ {k:'start',x:'EPOC agudizada con tratamiento médico en marcha'},
+ {k:'q',x:'¿pH < 7,35 con PaCO₂ > 45?',d:'Suele acompañarse de FR > 20–24',r:'No',w:'Sí',o:{k:'act',x:'Sin acidosis, sin VMNI',d:'O₂ controlado a 88–92 %. El alto flujo puede ayudar'}},
+ {k:'split',x:'¿Cuánta acidosis?',c:[{x:'pH 7,25–7,35',d:'Recomendación fuerte: menos intubación y más supervivencia'},{x:'pH < 7,25',d:'Intenta VMNI en UCI con la intubación preparada. Cuanto menor el pH, más fracaso'}]},
+ {k:'set',v:[['IPAP','12–16','sube de 2 en 2'],['EPAP','4–5','compensa la auto-PEEP'],['SpO₂','88–92 %','también en las pausas']]},
+ {k:'act',x:'Dale tiempo para espirar',li:['Rampa corta','Ciclado espiratorio alto: 40–50 % o más','Quita el filtro HME si hay esfuerzos perdidos']},
+ {k:'q',x:'A las 1–2 h, ¿mejoran pH, PaCO₂ y FR?',d:'HACOR > 5 avisa de fracaso',r:'No',w:'Sí',o:{k:'stop',x:'Corrige fugas, presión y sincronía',d:'Si no responde o empeora: intubación',go:'asincronias'}},
+ {k:'end',x:'Reduce el soporte y alarga las pausas',go:'retirada'},
+ {k:'note',x:'El manual da dos objetivos de saturación: 88–92 % (p. 34) y 88–95 % (p. 140). Aquí figura el más estricto.'}]},
+
+{id:'eap',g:0,t:'Edema agudo de pulmón',s:'CPAP primero; BPAP no es superior',pp:'66–72',key:1,n:[
+ {k:'start',x:'Edema agudo de pulmón cardiogénico',d:'Con diurético intravenoso desde el inicio'},
+ {k:'q',x:'¿Shock cardiogénico?',r:'Sí',w:'No',o:{k:'stop',x:'Plantea intubación directa'}},
+ {k:'q',x:'¿Distrés o hipoxemia?',d:'FR > 25, SpO₂ < 90 %, PaO₂/FiO₂ < 200',r:'No',w:'Sí',o:{k:'act',x:'O₂ convencional',d:'Si hay que escalar, alto flujo'}},
+ {k:'set',v:[['CPAP','10','cmH₂O'],['Interfaz','Oronasal',''],['Beneficio','1 h','máximo esperado']]},
+ {k:'q',x:'¿Tolera la CPAP y mejora?',r:'No',w:'Sí',o:{k:'act',x:'Cambia de soporte',d:'BPAP 15/5, o alto flujo a 60 L/min y 37 °C si el problema es la tolerancia'}},
+ {k:'q',x:'¿Criterios de fracaso?',d:'Glasgow < 13, FR > 40, PaO₂ < 60 o PaCO₂ +5 mmHg',r:'Sí',w:'No',o:{k:'stop',x:'Intubación'}},
+ {k:'end',x:'Retira con FR < 25 y SpO₂ > 95 %',d:'De golpe si mejoró rápido, o bajando 2 cmH₂O o un 10 % de FiO₂ por paso. Suele durar 2–24 h'},
+ {k:'note',x:'En prehospitalaria, la CPAP redujo intubación y mortalidad frente a BPAP en un metaanálisis. Una válvula tipo Boussignac rindió como un equipo estándar (p. 70).'}]},
+
+{id:'hipox',g:0,t:'Hipoxemia de novo',s:'Neumonía, SDRA, sepsis: el riesgo es intubar tarde',pp:'59–65, 116–117',key:1,n:[
+ {k:'start',x:'PaO₂/FiO₂ ≤ 300',d:'Sin enfermedad respiratoria crónica ni edema cardiogénico'},
+ {k:'act',x:'Empieza con alto flujo',d:'Es la primera línea en las guías europeas'},
+ {k:'q',x:'¿Buen candidato a VMNI?',d:'PaO₂/FiO₂ > 150, consciente, estable, sin fallo multiorgánico y con esfuerzo alto',r:'No',w:'Sí',o:{k:'stop',x:'No fuerces la VMNI',d:'Sigue con alto flujo o intuba, según gravedad'}},
+ {k:'split',x:'Elige interfaz',c:[{x:'Mascarilla',d:'EPAP 5–8. Presión de soporte para un VT de 6–8 mL/kg'},{x:'Helmet',d:'EPAP 10–15. Presión de soporte 10–16. El VT medido no es fiable'}]},
+ {k:'act',x:'Vigila el esfuerzo, no solo la saturación',li:['FR objetivo ≤ 25–30','VT: alarma por encima de 9–9,5 mL/kg','Disnea y músculos accesorios','HACOR desde la primera hora']},
+ {k:'q',x:'A las 1–2 h, ¿sigue mal?',d:'FR > 30–35, VT alto o sin mejoría',r:'Sí',w:'No',o:{k:'stop',x:'Intuba sin demora',d:'Retrasarlo aumenta la mortalidad'}},
+ {k:'end',x:'Continúa y alterna con alto flujo',d:'El prono despierto puede sumar'}]},
+
+{id:'soh',g:0,t:'Obesidad-hipoventilación aguda',s:'Presiones altas y oxígeno solo con VMNI',pp:'46–51',key:1,n:[
+ {k:'start',x:'SOH con acidosis hipercápnica',d:'La mitad tiene un desencadenante: infección, fallo derecho, TEP o sepsis'},
+ {k:'act',x:'Trata la causa y controla el oxígeno',d:'Nunca O₂ convencional sin control. SpO₂ 88–92 % junto a la VMNI'},
+ {k:'q',x:'¿Contraindicación absoluta?',d:'Vómitos, vía aérea sin proteger, agitación grave. Relativas: Glasgow < 8, confusión, quemadura o deformidad facial',r:'Sí',w:'No',o:{k:'stop',x:'Ventilación invasiva',d:'Prevé vía aérea difícil y extuba a VMNI'}},
+ {k:'set',v:[['IPAP','12–14 → 22–26','cmH₂O'],['EPAP','6–8 → 8–12','cmH₂O'],['FR respaldo','12–14','rpm'],['Ti','1,2–1,4 s','I:E 1:1–1:2']]},
+ {k:'split',x:'Sube de 2 en 2 según lo que veas',c:[{x:'Sube IPAP',d:'Si el tórax apenas se mueve, el VT no llega a 8–10 mL/kg ideal o la PaCO₂ no baja'},{x:'Sube EPAP',d:'Si ronca, hay paradoja toracoabdominal o desatura en dientes de sierra'}]},
+ {k:'q',x:'A las 1–2 h, ¿mejora?',d:'pH, PaCO₂, trabajo respiratorio y conciencia. Peor pronóstico con IMC > 60 o mala adherencia previa',r:'No',w:'Sí',o:{k:'stop',x:'Escala según su techo de cuidados'}},
+ {k:'act',x:'Máximo de horas durante 24–48 h',d:'Después, reduce a lo largo de 48–72 h hasta dejar solo la noche'},
+ {k:'q',x:'¿Cumple todo para irse sin PAP?',d:'Causa reversible clara, normocapnia diurna sin O₂, noche sin hipoxemia relevante y seguimiento rápido garantizado',r:'Sí',w:'No',o:{k:'act',x:'Alta con estudio de sueño preferente'}},
+ {k:'end',x:'Alta con VMNI domiciliaria',d:'Revisión a los 3 meses: ¿puede pasar a CPAP?',go:'sohcron'}]},
+
+{id:'nmagudo',g:0,t:'Neuromuscular y caja torácica',s:'Ventilar y sacar las secreciones, a la vez',pp:'39–45, 141–143',n:[
+ {k:'start',x:'Enfermedad neuromuscular con descompensación',d:'A menudo por una infección banal y con pocos síntomas'},
+ {k:'q',x:'¿Cumple al menos uno?',d:'Disnea o taquipnea, letargia, o pH < 7,35 con PaCO₂ > 45',r:'No',w:'Sí',o:{k:'act',x:'Vigila de cerca',d:'Repite gasometría y valora la tos'}},
+ {k:'q',x:'¿Bulbar grave o secreciones incontrolables?',r:'Sí',w:'No',o:{k:'stop',x:'La VMNI suele fallar',d:'Decide vía invasiva según sus voluntades'}},
+ {k:'set',v:[['Modo','PS + respaldo',''],['FR respaldo','≥ 12–14','rpm'],['Rampa','200–400','ms'],['Ciclado','50 %','']]},
+ {k:'act',x:'Mascarilla facial, no nasal',d:'Respiran por la boca y el masetero débil deja fugas'},
+ {k:'q',x:'¿Tose con eficacia?',d:'Flujo pico < 160 L/min tras reclutar = no',r:'No',w:'Sí',o:{k:'act',x:'Tos asistida manual o mecánica',d:'MI-E en torno a +30/−40 cmH₂O',go:'tos'}},
+ {k:'end',x:'Contacta con un centro experto',d:'Y plantea VMNI domiciliaria',go:'ela'},
+ {k:'note',x:'En cifoescoliosis la VMNI suele funcionar (76 % en la serie mayor). Van peor quienes llegan con pH más bajo o sepsis. El oxígeno liberal puede empeorar la hipercapnia.'}]},
+
+{id:'otros',g:0,t:'Asma, FQ, bronquiolitis y EPID',s:'Poca evidencia: el alto flujo suele ir primero',pp:'52–58',n:[
+ {k:'start',x:'Fallo agudo sobre crónico sin EPOC'},
+ {k:'split',x:'¿Qué enfermedad?',c:[{x:'Asma grave',d:'Alto flujo o ensayo de VMNI muy vigilado. No esperes al agotamiento'},{x:'Fibrosis quística',d:'Alto flujo o VMNI para evitar intubar; ayuda a drenar'},{x:'Bronquiolitis',d:'Alto flujo primero; en niños, CPAP si no basta'},{x:'EPID agudizada',d:'Alto flujo. Si usas VMNI, EPAP baja: pulmón muy vulnerable'}]},
+ {k:'q',x:'¿Hipoventila mucho y trabaja mucho?',r:'Sí',w:'No',o:{k:'act',x:'La VMNI puede rendir más',d:'Ajusta al esfuerzo y al atrapamiento'}},
+ {k:'act',x:'Mantén alto flujo y monitoriza'},
+ {k:'end',x:'En fibrosis avanzada, habla pronto de objetivos',d:'La mortalidad fue ≥ 70 % incluso en quienes respondieron a la VMNI',go:'paliativa'}]},
+
+{id:'monitor',g:0,t:'Las primeras 2 horas',s:'Qué mirar y cuándo rendirse',pp:'125–138',key:1,n:[
+ {k:'start',x:'VMNI en marcha',d:'Gasometría basal hecha'},
+ {k:'act',x:'A pie de cama',li:['Conciencia y confort','FR, musculatura accesoria, paradoja','Fugas, piel y sincronía en las curvas','Capacidad para toser','ECG, tensión y SpO₂ continua']},
+ {k:'set',v:[['Gasometría','0 · 1 · 4 h',''],['SpO₂ hipercápnico','88–92 %',''],['SpO₂ hipoxémico','94–98 %','']]},
+ {k:'q',x:'Antes de 2 h, ¿va mejor?',d:'Disnea, FR, FC, pH, PaCO₂ y oxigenación',r:'No',w:'Sí',o:{k:'act',x:'Busca algo corregible ya',d:'Fuga, presión corta, secreciones, asincronía',go:'asincronias'}},
+ {k:'q',x:'¿Señales de fracaso?',d:'HACOR > 5, o disnea ≥ 4/10 tras la primera sesión',r:'Sí',w:'No',o:{k:'stop',x:'Aplica el plan pactado',d:'Sin techo: intubación. Con techo: sigue solo si alivia; si no, alto flujo y paliativos',go:'hacor'}},
+ {k:'end',x:'Continúa y prepara la retirada',go:'retirada'}]},
+
+{id:'retirada',g:0,t:'Retirar la VMNI',s:'Se puede quitar de golpe si aguanta 4 horas',pp:'135–138',n:[
+ {k:'start',x:'Paciente que ha mejorado'},
+ {k:'q',x:'¿Causa tratada, pH > 7,35 y sin distrés?',r:'No',w:'Sí',o:{k:'act',x:'Todavía no',d:'Sigue con VMNI y trata la causa'}},
+ {k:'act',x:'Usa las pausas como prueba',d:'Al comer, hablar o asear la boca: mira FR, profundidad y saturación'},
+ {k:'q',x:'¿Aguanta 4 h sin soporte?',d:'Sin distrés ni acidosis',r:'No',w:'Sí',o:{k:'act',x:'Reanuda y reintenta'}},
+ {k:'act',x:'Retirada completa',d:'Tan eficaz como la gradual y puede acortar la estancia. Si tenía apnea del sueño, reinicia su PAP'},
+ {k:'q',x:'¿Necesita VMNI en casa?',d:'No mantiene el pH, tiene SOH o ya tenía indicación crónica',r:'Sí',w:'No',o:{k:'act',x:'Organiza el alta con equipo',go:'alta'}},
+ {k:'end',x:'Alta con cita',d:'Función pulmonar y estudio de sueño en 2 meses'}]},
+
+{id:'extub',g:1,t:'Tras la extubación',s:'Prevenir sí; rescatar, casi nunca',pp:'144–158',key:1,n:[
+ {k:'start',x:'Intubado y en destete'},
+ {k:'q',x:'¿Supera la prueba de respiración espontánea?',r:'No',w:'Sí',o:{k:'act',x:'VMNI facilitadora',d:'Extubar a VMNI si hay hipercapnia o enfermedad respiratoria o neuromuscular crónica'}},
+ {k:'q',x:'¿Riesgo alto de fracaso?',d:'> 65 años, cardiopatía, neumopatía crónica, > 7 días de ventilación, IMC > 30',r:'No',w:'Sí',o:{k:'act',x:'Alto flujo si hay hipoxemia'}},
+ {k:'act',x:'VMNI preventiva inmediata',d:'Alternada con alto flujo entre sesiones'},
+ {k:'q',x:'¿Aparece fallo respiratorio?',r:'No',w:'Sí',o:{k:'act',x:'Retira el soporte poco a poco'}},
+ {k:'q',x:'¿Es un postoperado?',d:'Sobre todo abdominal o de resección pulmonar',r:'Sí',w:'No',o:{k:'act',x:'VMNI terapéutica precoz',d:'Reduce la reintubación',go:'periop'}},
+ {k:'stop',x:'No retrases la reintubación',d:'En UCI médica no seleccionada, la VMNI de rescate no ayuda y puede aumentar la mortalidad'}]},
+
+{id:'periop',g:1,t:'Antes, durante y después de operar',s:'Presiones para cada momento quirúrgico',pp:'159–165',n:[
+ {k:'start',x:'Paciente quirúrgico de riesgo',d:'Obesidad, SAOS, EPOC, restrictivo o neuromuscular. Si ya usa VMNI en casa, no la suspendas'},
+ {k:'split',x:'¿En qué momento estás?',c:[{x:'Antes',d:'IPAP 10–15, EPAP 5–8 y VT < 10 mL/kg, varias horas'},{x:'Preoxigenación',d:'PS 8–10 y EPAP 5–8 con la máquina de anestesia'},{x:'Sedación sin intubar',d:'PS 5–10 y EPAP 4–6, con capnografía'}]},
+ {k:'q',x:'Después, ¿hay fallo respiratorio?',d:'FR > 25, PaO₂/FiO₂ < 250, hipercapnia o pH < 7,30',r:'No',w:'Sí',o:{k:'act',x:'Sin profilaxis rutinaria',d:'Resérvala para alto riesgo seleccionado o cirugía cardiaca'}},
+ {k:'q',x:'¿Contraindicación?',d:'Conciencia alterada, inestabilidad, secreciones, cirugía facial o anastomosis digestiva alta reciente',r:'Sí',w:'No',o:{k:'stop',x:'Alto flujo o intubación',d:'En cirugía digestiva alta solo se contempla con EPAP ≤ 10 y vigilancia estrecha'}},
+ {k:'set',v:[['PS','8–12','cmH₂O'],['EPAP','5–8','cmH₂O'],['SpO₂','> 92 %','']]},
+ {k:'q',x:'¿Mejora en 1–2 h?',r:'No',w:'Sí',o:{k:'stop',x:'Intubación precoz',d:'Sobre todo con acidosis persistente o agitación'}},
+ {k:'end',x:'Varias horas y retirada gradual',d:'Empieza cuando esté estable con FiO₂ ≤ 0,4'}]},
+
+{id:'bronco',g:1,t:'Broncoscopia con VMNI',s:'Para el hipoxémico que necesita un lavado',pp:'166–171',n:[
+ {k:'start',x:'Hipoxémico con indicación de broncoscopia'},
+ {k:'q',x:'¿PaO₂/FiO₂ < 200 o distrés?',r:'No',w:'Sí',o:{k:'act',x:'El alto flujo puede bastar'}},
+ {k:'q',x:'¿Alcanza SpO₂ ≥ 90 % con VMNI?',d:'Con EPAP adecuada y FiO₂ alta',r:'No',w:'Sí',o:{k:'stop',x:'Sin lavado si no se intuba',d:'Si la causa es una atelectasia, puede mejorar al desobstruir'}},
+ {k:'act',x:'15–20 min de adaptación',d:'Codo con diafragma hermético, sala con intubación inmediata y operador experto'},
+ {k:'set',v:[['EPAP','5–8','cmH₂O'],['PS','10–15','cmH₂O'],['FiO₂','1,0','y titula a > 95 %']]},
+ {k:'q',x:'¿Desatura durante la técnica?',r:'Sí',w:'No',o:{k:'stop',x:'Sube EPAP y FiO₂; si sigue, para',d:'Intuba si la hipoxemia es grave o persiste'}},
+ {k:'end',x:'Mantén VMNI ≥ 30 min después',d:'Tras un lavado, el intercambio puede tardar 12–24 h en recuperarse'}]},
+
+{id:'traqueo',g:1,t:'De la traqueostomía a la VMNI',s:'Decanular por pasos, sin protocolo universal',pp:'178–183',n:[
+ {k:'start',x:'Traqueostomizado que se desteta'},
+ {k:'q',x:'¿Requisitos completos?',d:'Consciente, vía aérea permeable, glotis y fonación, tos eficaz, traslada bien la saliva',r:'No',w:'Sí',o:{k:'act',x:'Rehabilita y revisa',d:'Endoscopia si sospechas lesión traqueal'}},
+ {k:'act',x:'Avanza paso a paso',li:['Desinfla el balón, vigilando aspiración','Reduce el calibre','Tapona cada vez más tiempo','Controla confort y CO₂']},
+ {k:'q',x:'¿Hipercapnia o no tolera estar sin soporte?',r:'Sí',w:'No',o:{k:'act',x:'VMNI con la cánula tapada',d:'Adapta primero por la noche'}},
+ {k:'end',x:'Decanula, cierra el estoma y vigila'}]},
+
+{id:'pandemia',g:1,t:'Pandemia respiratoria',s:'CPAP con oxígeno, a gran escala',pp:'172–177',n:[
+ {k:'start',x:'Neumonía viral hipoxémica masiva'},
+ {k:'act',x:'1. Oxígeno convencional'},
+ {k:'q',x:'¿Suficiente?',r:'Sí',w:'No',o:{k:'act',x:'Sigue y vigila'}},
+ {k:'act',x:'2. CPAP 10 cmH₂O más oxígeno',d:'Fácil de desplegar por no expertos. Si hipoventila, BPAP'},
+ {k:'act',x:'Seguridad',li:['Filtro en la rama espiratoria','Mascarilla oronasal sin orificios o helmet','SpO₂ para cada paciente','Un medidor de FiO₂ por cada 10']},
+ {k:'q',x:'¿Responde?',r:'No',w:'Sí',o:{k:'stop',x:'Alto flujo y UCI',d:'Con el intensivista implicado desde el principio'}},
+ {k:'end',x:'Continúa en unidad intermedia'}]},
+
+{id:'pedagudo',g:2,t:'Niño con fallo agudo',s:'Las 2 primeras horas son la ventana de oro',pp:'73–79',n:[
+ {k:'start',x:'Fallo respiratorio en un niño'},
+ {k:'q',x:'¿Contraindicación absoluta?',d:'Parada, coma, vía aérea sin proteger, obstrucción alta grave, neumotórax sin drenar',r:'Sí',w:'No',o:{k:'stop',x:'Vía aérea avanzada'}},
+ {k:'split',x:'¿Qué tipo?',c:[{x:'Hipoxémico leve o moderado',d:'Alto flujo: 2 L/kg/min hasta 10 kg, más 0,5 L/min por cada kg extra'},{x:'Bronquiolitis u obstrucción alta',d:'CPAP 5–8, hasta 10–12'},{x:'Hipercápnico o neuromuscular',d:'BPAP 8/4, con IPAP hasta 24 si hace falta'}]},
+ {k:'set',v:[['SpO₂','> 94 %',''],['VT','6–10','mL/kg ideal'],['FiO₂ inicial','0,5','en alto flujo']]},
+ {k:'q',x:'A las 2 h, ¿bajan FR, FC y trabajo?',d:'SpO₂/FiO₂ < 190–200 = riesgo. Atención a < 6 meses, SDRA e inmunodeprimidos',r:'No',w:'Sí',o:{k:'stop',x:'Escala de inmediato'}},
+ {k:'end',x:'Continúa y rota interfaces',d:'Protege la piel y vigila la distensión gástrica'},
+ {k:'note',x:'El límite superior de alto flujo aparece impreso en L/kg/min (50–60). Por contexto parece errata de L/min: confírmalo con tu protocolo.'}]},
+
+{id:'pedcron',g:2,t:'Niño con soporte en casa',s:'CPAP abre la vía aérea; VMNI sustituye a la bomba',pp:'80–102, 237–241',n:[
+ {k:'start',x:'Niño con riesgo de apnea o hipoventilación del sueño'},
+ {k:'q',x:'¿Estudio de sueño alterado?',d:'SpO₂ < 90 % o PtcCO₂ > 50 durante ≥ 2 % del tiempo, o IAH > 10/h',r:'No',w:'Sí',o:{k:'act',x:'Repite según la evolución',d:'En AME, trata al lactante con síntomas aunque no haya estudio'}},
+ {k:'split',x:'¿Dónde está el problema?',c:[{x:'Vía aérea alta',d:'CPAP, tras agotar cirugía y otras opciones'},{x:'Músculo, pulmón o impulso central',d:'VMNI. Habitual: IPAP 10–14, EPAP 4–6'}]},
+ {k:'q',x:'¿Hipoventilación central congénita?',r:'Sí',w:'No',o:{k:'act',x:'Presión controlada y dos ventiladores',d:'PaCO₂ objetivo 35–45. Muchos necesitan traqueostomía'}},
+ {k:'act',x:'Equipo pediátrico multidisciplinar',d:'Cuida la cara: alternar mascarillas reduce el aplanamiento medio-facial'},
+ {k:'end',x:'Revisa si puede retirarse',d:'Y planifica con tiempo el paso a adultos'}]},
+
+{id:'interfaz',g:3,t:'Elegir mascarilla y circuito',s:'La combinación equivocada puede asfixiar',pp:'21–28',key:1,n:[
+ {k:'start',x:'Comprueba la compatibilidad',d:'Ventilador, circuito y mascarilla'},
+ {k:'split',x:'¿Por dónde sale el CO₂?',c:[{x:'Rama única con fuga',d:'Mascarilla con orificios y EPAP ≥ 4'},{x:'Rama única con válvula',d:'Mascarilla sin orificios'},{x:'Doble rama',d:'Mascarilla sin orificios. Mejor lectura del VT'}]},
+ {k:'stop',x:'Peligro: mascarilla sin orificios en un circuito de fuga',d:'No hay salida para el CO₂',inline:1},
+ {k:'split',x:'¿Agudo o crónico?',c:[{x:'Agudo',d:'Empieza con oronasal'},{x:'Crónico',d:'Empieza con nasal o la que prefiera. Oronasal si la nariz está obstruida o no cierra la boca'}]},
+ {k:'q',x:'¿Se adapta?',d:'Mira fugas, marcas y molestias',r:'No',w:'Sí',o:{k:'act',x:'Cambia interfaz o ajusta parámetros',d:'Si ya no es candidato, considéralo fracaso'}},
+ {k:'end',x:'Revisa piel, fugas y sincronía con frecuencia',d:'Debe poder quitársela solo, pedir ayuda o estar vigilado'}]},
+
+{id:'humo2',g:3,t:'Oxígeno y humidificación',s:'Dónde conectar y qué no combinar',pp:'29–33',n:[
+ {k:'start',x:'VMNI establecida'},
+ {k:'q',x:'¿Necesita oxígeno?',r:'No',w:'Sí',o:{k:'act',x:'No lo añadas por rutina'}},
+ {k:'act',x:'Cuanto más cerca de la mascarilla, más FiO₂',li:['Más presión inspiratoria diluye el O₂','La fuga intencionada pide más flujo','Nunca un sistema a demanda']},
+ {k:'q',x:'¿Sequedad, moco espeso o mala tolerancia?',r:'No',w:'Sí',o:{k:'act',x:'La humidificación no es obligatoria'}},
+ {k:'split',x:'Elige sistema',c:[{x:'Activa (calentada)',d:'Funciona con fugas y es más cómoda. Exige limpieza'},{x:'Pasiva (HME)',d:'Falla con fugas, añade espacio muerto y trabajo'}]},
+ {k:'stop',x:'Nunca las dos juntas',d:'El HME se satura y dispara la resistencia'}]},
+
+{id:'tos',g:3,t:'Secreciones y tos',s:'Abrir, despegar, mover y expulsar',pp:'103–108, 242–248',n:[
+ {k:'start',x:'Secreciones retenidas con VMNI'},
+ {k:'act',x:'Humidifica, nebuliza y cambia de postura',d:'Cabecero ≥ 30°. Con un pulmón enfermo, ese lado arriba'},
+ {k:'split',x:'¿Dónde está el moco?',c:[{x:'Periférico',d:'Sube la IPAP un rato, ciclo activo, percusión intrapulmonar o chaleco'},{x:'Central',d:'Tos dirigida, asistida o mecánica'}]},
+ {k:'q',x:'¿Flujo pico de tos < 270 L/min?',d:'Por debajo de 160–180 ya no es eficaz',r:'No',w:'Sí',o:{k:'act',x:'Tos espontánea y espiración forzada'}},
+ {k:'split',x:'¿Qué fase falla?',c:[{x:'Inspirar',d:'Apilar aire: 3–4 insuflaciones sin soltar'},{x:'Espirar',d:'Tos asistida manual'},{x:'Ambas',d:'MI-E: empieza en 10–15 cmH₂O y 1,5–2,5 s; individualiza'}]},
+ {k:'end',x:'Enseña al cuidador',d:'Con MI-E nuevo, llama a las 2–4 semanas'}]},
+
+{id:'boquilla',g:3,t:'Boquilla durante el día',s:'Aquí la fuga es normal',pp:'109–113, 248–249',n:[
+ {k:'start',x:'VMNI nocturna que ya no basta de día'},
+ {k:'q',x:'¿Bulbar puro o babeo intenso?',r:'Sí',w:'No',o:{k:'stop',x:'Mal candidato',d:'La debilidad oral aislada no lo impide'}},
+ {k:'set',v:[['Modo','Volumen','no compensa fugas'],['VT','hasta ≥ 1 L','adultos'],['EPAP','0–1',''],['Alarma apnea','Off','modo boquilla']]},
+ {k:'q',x:'¿Respira solo más de 4–6 h?',r:'Sí',w:'No',o:{k:'act',x:'FR de respaldo 0',d:'Dispara cuando quiere aire'}},
+ {k:'act',x:'FR de respaldo: la nocturna menos 2'},
+ {k:'end',x:'Prueba brazos y boquillas en unas 2 h',d:'Sirve también para comer, hablar y apilar aire'}]},
+
+{id:'epoccron',g:4,t:'EPOC: VMNI en casa',s:'Espera, confirma y baja el CO₂ de verdad',pp:'209–215',key:1,n:[
+ {k:'start',x:'EPOC con tratamiento óptimo'},
+ {k:'split',x:'¿En qué momento?',c:[{x:'Estable',d:'PaCO₂ > 45 con síntomas de hipoventilación o peor calidad de vida'},{x:'Tras agudización ventilada',d:'PaCO₂ > 53 más de 14 días después, o hipercapnia ya previa'}]},
+ {k:'q',x:'¿Lo cumple?',r:'No',w:'Sí',o:{k:'act',x:'Reevalúa a las 2–4 semanas',d:'Muchas hipercapnias se resuelven solas'}},
+ {k:'set',v:[['IPAP','12–18','cmH₂O'],['EPAP','4–6','cmH₂O'],['FR respaldo','10','rpm'],['Ti','< 1,0 s','I:E ≥ 1:3']]},
+ {k:'split',x:'Titula',c:[{x:'Sube IPAP',d:'Hasta el objetivo de CO₂ o la máxima tolerada'},{x:'Sube EPAP',d:'Si hay apneas o esfuerzos que no disparan'}]},
+ {k:'q',x:'¿Normocapnia o PaCO₂ −20 %?',d:'Y más de 4 h por noche, buena mascarilla y cuidador formado',r:'No',w:'Sí',o:{k:'act',x:'Busca la causa',go:'fallo'}},
+ {k:'end',x:'Seguimiento y objetivos revisados',d:'Deja de fumar y rehabilitación: suman'},
+ {k:'note',x:'Ahogo al quitarse la mascarilla: baja la FR de respaldo, acorta el Ti o reduce la presión para vaciar mejor.'}]},
+
+{id:'sohcron',g:4,t:'Obesidad: ¿CPAP o VMNI?',s:'El bicarbonato abre la puerta',pp:'216–223',key:1,n:[
+ {k:'start',x:'IMC ≥ 30 con síntomas de sueño'},
+ {k:'q',x:'¿Bicarbonato ≥ 27?',r:'No',w:'Sí',o:{k:'act',x:'SOH poco probable',d:'Estudio de apnea. Fiable sobre todo con IMC < 40'}},
+ {k:'q',x:'¿PaCO₂ > 45 despierto?',r:'No',w:'Sí',o:{k:'act',x:'Vía de apnea del sueño',d:'Puede ser hipoventilación inicial'}},
+ {k:'act',x:'Descarta otras causas',d:'Pulmonar, neuromuscular, metabólica, fármacos'},
+ {k:'split',x:'Poligrafía o polisomnografía',c:[{x:'IAH ≥ 30',d:'CPAP 10–16. También orienta a CPAP: PaCO₂ < 53 o CO₂ nocturno que sube < 10'},{x:'IAH < 30',d:'VMNI. También orienta a VMNI: PaCO₂ ≥ 53 o CO₂ nocturno que sube > 10'}]},
+ {k:'q',x:'Con CPAP optimizada, ¿persiste el problema?',d:'Hipercapnia, eventos o hipoxemia nocturna',r:'No',w:'Sí',o:{k:'act',x:'Sigue con CPAP'}},
+ {k:'set',v:[['IPAP','18–24','cmH₂O'],['EPAP','5–7 u 8–12','8–12 si hay SAOS'],['FR respaldo','12–16','rpm'],['Ti','1,2–1,5 s','']]},
+ {k:'end',x:'Peso y 6–7 h por noche',d:'Perder un 25–30 % de peso cambia la enfermedad'}]},
+
+{id:'pared',g:4,t:'Caja torácica: titular',s:'Tórax rígido, presiones más altas',pp:'201–208',n:[
+ {k:'start',x:'PaCO₂ > 45 o hipoventilación nocturna',d:'Cifoescoliosis, toracoplastia, fibrotórax'},
+ {k:'set',v:[['IPAP / EPAP','18 / 4','cmH₂O'],['FR respaldo','14','rpm'],['Ti','1,2 s','1,2–1,4']]},
+ {k:'q',x:'¿Baja la PtcCO₂ o está < 52,5?',d:'Meta: bajar 3,8–7,5 mmHg en la noche',r:'No',w:'Sí',o:{k:'act',x:'Orden: fuga, disparo, presión',d:'Corrige la mascarilla, sensibiliza el trigger y sube IPAP 2. Revisa en 1 h'}},
+ {k:'q',x:'¿SpO₂ > 92 %?',r:'Sí',w:'No',o:{k:'act',x:'Titulación lograda'}},
+ {k:'q',x:'¿Ronquido, paradoja o desaturaciones?',r:'Sí',w:'No',o:{k:'act',x:'Sube EPAP e IPAP 2',d:'Revisa en 30 min. EPAP máxima 8'}},
+ {k:'end',x:'Añade O₂ 1–4 L/min para > 88 %',d:'Que lo necesite es inusual: desconfía y busca otra causa'}]},
+
+{id:'ela',g:4,t:'ELA y neuromusculares',s:'Los síntomas mandan; no esperes a la hipercapnia diurna',pp:'184–198',n:[
+ {k:'start',x:'Control cada 3 meses en ELA',d:'Capacidad vital, SNIP o PIM, flujo de tos y oximetría nocturna'},
+ {k:'q',x:'¿PaCO₂ > 45 de día?',r:'Sí',w:'No',o:{k:'stop',x:'Derivación urgente para VMNI'}},
+ {k:'q',x:'¿Síntomas o hipoventilación nocturna?',d:'Ortopnea, mal sueño, somnolencia; SpO₂ < 90 % más del 5 % de la noche; PtcCO₂ alta',r:'No',w:'Sí',o:{k:'act',x:'Sigue con el control',d:'Con hipoventilación nocturna, el 70 % se descompensó en 12 meses'}},
+ {k:'set',v:[['PS','4–6 → ≥ 7–10','cmH₂O'],['EPAP','4','6–10 si bulbar'],['FR respaldo','14 → 14–20','rpm'],['Rampa','200','ms']]},
+ {k:'q',x:'¿Obstrucciones con la VMNI?',r:'Sí',w:'No',o:{k:'act',x:'Sube EPAP',d:'Prueba mascarilla nasal. Si cae el impulso, ajusta la FR'}},
+ {k:'act',x:'Añade lo que no es ventilar',li:['Tos asistida si flujo < 270 L/min','Boquilla de día si no hay bulbar grave','Nutrición','Paliativos y voluntades desde el inicio']},
+ {k:'end',x:'Revisa al mes y cada 3 meses',d:'Iniciar en casa con telemonitorización es válido'}]},
+
+{id:'fqbqepid',g:4,t:'FQ, bronquiectasias y EPID',s:'Con el alto flujo como escalón intermedio',pp:'224–229',n:[
+ {k:'start',x:'Disnea, mal sueño o fatiga en enfermedad avanzada'},
+ {k:'q',x:'¿Riesgo con presión positiva?',d:'Hemoptisis activa, epistaxis, neumotórax reciente, bullas sin tratar',r:'Sí',w:'No',o:{k:'stop',x:'Para y resuélvelo antes'}},
+ {k:'q',x:'¿PaCO₂ ≥ 50?',d:'En FQ: ≥ 55, o 50–54 con desaturación nocturna o ≥ 2 ingresos al año',r:'No',w:'Sí',o:{k:'act',x:'Valora alto flujo en casa',d:'Sobre todo con secreciones o desaturación'}},
+ {k:'set',v:[['EPAP','4–5','límite 10 si fibrosis o quistes'],['IPAP','a tolerancia','límite 20 si fibrosis o quistes'],['Humedad','Obligada','FQ y bronquiectasias']]},
+ {k:'split',x:'Ajusta al pulmón',c:[{x:'FQ',d:'Rampa más lenta y Ti algo más largo'},{x:'EPID',d:'Rampa rápida, Ti corto y ciclado precoz'}]},
+ {k:'end',x:'Define la meta',d:'¿Puente a trasplante, menos ingresos o alivio?',go:'paliativa'}]},
+
+{id:'ic',g:4,t:'Corazón y apnea central',s:'CPAP, servoventilación y la FEVI',pp:'230–236',n:[
+ {k:'start',x:'Insuficiencia cardiaca con apnea central sintomática'},
+ {k:'act',x:'Optimiza primero el tratamiento cardiaco'},
+ {k:'act',x:'Prueba CPAP',d:'Sobre todo si también hay apnea obstructiva'},
+ {k:'q',x:'¿Suprime los eventos?',d:'Referencia: < 15/h. Lo logra en menos de la mitad',r:'Sí',w:'No',o:{k:'act',x:'Continúa CPAP'}},
+ {k:'split',x:'Servoventilación según FEVI',c:[{x:'Preservada',d:'Opción adecuada'},{x:'30–45 %',d:'En centro experto, tras fallar la CPAP'},{x:'< 30 %',d:'Solo con intención paliativa'}]},
+ {k:'end',x:'Titula en laboratorio y elimina fugas'},
+ {k:'note',x:'SERVE-HF generó la alarma con FEVI ≤ 45 %. ADVENT-HF y los metaanálisis posteriores no confirmaron daño. La BPAP espontánea sin respaldo está desaconsejada.'}]},
+
+{id:'fallo',g:4,t:'La VMNI en casa no funciona',s:'Cinco preguntas, siempre en este orden',pp:'251–260, 287–290',key:1,n:[
+ {k:'start',x:'Descarga el ventilador y habla con el paciente',d:'Metas: PaCO₂ normal o −20 %, > 4 h/noche, IAH < 10, SpO₂ < 90 % menos del 10 % del tiempo'},
+ {k:'q',x:'1. ¿La usa más de 4 h?',r:'No',w:'Sí',o:{k:'act',x:'Educa y entrena',d:'Trata ansiedad (TCC, hipnosis) y revisa ajustes'}},
+ {k:'q',x:'2. ¿Se corrige la hipoventilación?',r:'No',w:'Sí',o:{k:'act',x:'En este orden',d:'Fugas → VT ≥ 8 mL/kg → FR < 20 → subir respaldo si dispara < 50 % → EPAP si obstruye'}},
+ {k:'q',x:'3. ¿Efectos adversos?',r:'Sí',w:'No',o:{k:'act',x:'Mascarilla primero',d:'Después sequedad (humidificar) y asincronía',go:'asincronias'}},
+ {k:'q',x:'4. ¿Mejora su calidad de vida?',r:'No',w:'Sí',o:{k:'act',x:'Céntrate en el síntoma que más pesa',d:'Busca depresión. Valora paliativos o alternativas'}},
+ {k:'q',x:'5. ¿Duerme bien?',r:'No',w:'Sí',o:{k:'act',x:'Fugas, capnografía, hábitos e insomnio',d:'Polisomnografía si sigue con sueño'}},
+ {k:'end',x:'Primera revisión antes de 3 meses',d:'Luego, al menos una al año'}]},
+
+{id:'alta',g:4,t:'Alta con ventilador',s:'Qué equipo y cuántos cuidadores',pp:'280–286, 302–310',n:[
+ {k:'start',x:'Ingresado que puede necesitar VMNI en casa'},
+ {k:'q',x:'¿SOH o neuromuscular?',r:'Sí',w:'No',o:{k:'act',x:'Alta ya con VMNI',d:'En SOH se asocia a menos mortalidad. Excepción: debilidad leve, estable y sin síntomas'}},
+ {k:'q',x:'EPOC ya sin soporte y estable, ¿es frágil?',d:'Ingresos repetidos, hipercapnia que persiste o fragilidad',r:'No',w:'Sí',o:{k:'act',x:'Revisa a las 2–4 semanas',go:'epoccron'}},
+ {k:'split',x:'¿Cuánto la necesita?',c:[{x:'Solo de noche',d:'Equipo binivel sencillo'},{x:'Noche y ratos de día',d:'Un ventilador con batería'},{x:'Continua',d:'Dos ventiladores y al menos dos cuidadores formados'}]},
+ {k:'act',x:'Ensaya antes de salir',d:'Dependientes: 24 h de prueba con el cuidador en el hospital'},
+ {k:'end',x:'Plan escrito, teléfono y cita temprana'}]},
+
+{id:'paliativa',g:5,t:'VMNI para aliviar',s:'El éxito se mide en disnea, no en gases',pp:'268–279',n:[
+ {k:'start',x:'Disnea con techo de cuidados',d:'Paciente y familia entienden para qué es'},
+ {k:'q',x:'¿La quiere y puede avisar?',d:'FR > 25, Borg > 4 u «hambre de aire» apoyan probarla',r:'No',w:'Sí',o:{k:'act',x:'Alto flujo, opioides y cuidados',d:'Permite hablar y acompañar'}},
+ {k:'set',v:[['PS','5','sube de 2 en 2'],['CPAP','2','cmH₂O'],['SaO₂','> 90 %','']]},
+ {k:'act',x:'Con calma',li:['Que toque la mascarilla','No la aprietes al principio','Sin gasometrías de rutina']},
+ {k:'q',x:'A los 10–15 min, ¿alivia?',r:'No',w:'Sí',o:{k:'stop',x:'Retírala',d:'Inicia opioides o sedantes de inmediato'}},
+ {k:'end',x:'Continua o a ratos, como prefiera',d:'Detente si la rechaza, no la tolera o Kelly > 3'}]}
+];
+// Parámetros: i = inicial [bajo, alto]; o = objetivo
+const P=[
+ {n:'EPOC agudizada',a:1,ii:[12,16],io:[20,20],ei:[4,5],fr:10,ti:.9,r:.08,v:[['FR respaldo','10 rpm'],['Rampa','mínima'],['Ciclado','40–50 % o más'],['SpO₂','88–92 %']],c:'La línea discontinua es el caso del manual, que llegó a 20/5 y corrigió el pH en una hora.',p:'35, 140–141',go:'epoc'},
+ {n:'Edema agudo',a:1,cp:1,ii:[10,10],ei:[10,10],fr:24,ti:.9,r:.1,v:[['Modo','CPAP'],['Si no tolera','BPAP 15/5'],['Efecto','1 h']],c:'CPAP: la misma presión al inspirar y al espirar.',p:'68',go:'eap'},
+ {n:'Obesidad aguda',a:1,ii:[12,14],io:[22,26],ei:[6,8],eo:[8,12],fr:14,ti:1.3,r:.2,v:[['FR respaldo','12–14 rpm'],['Ti','1,2–1,4 s'],['I:E','1:1–1:2'],['SpO₂','88–92 %']],c:'Las presiones más altas del manual. Sube ambas de 2 en 2.',p:'48–49',go:'soh'},
+ {n:'Hipoxemia, helmet',a:1,ii:[20,31],ei:[10,15],fr:22,ti:1,r:.08,v:[['PS','10–16 cmH₂O'],['Rampa','rápida'],['Ciclado','10–30 %'],['FR meta','≤ 25–30']],c:'La presión alta compensa la que se pierde en el casco. La IPAP dibujada es EPAP más soporte.',p:'62',go:'hipox'},
+ {n:'Postoperatorio',a:1,ii:[13,20],ei:[5,8],fr:18,ti:1,r:.15,v:[['PS','8–12 cmH₂O'],['SpO₂','> 92 %'],['Retirar','FiO₂ ≤ 0,4']],c:'La IPAP dibujada es EPAP más soporte.',p:'164',go:'periop'},
+ {n:'Niño, BPAP',a:1,ii:[8,8],io:[24,24],ei:[4,4],fr:30,ti:.7,r:.1,v:[['Soporte','4–8 cmH₂O'],['VT','6–10 mL/kg'],['SpO₂','> 94 %']],c:'La línea discontinua marca el máximo de IPAP, no un objetivo.',p:'76',go:'pedagudo'},
+ {n:'EPOC en casa',a:0,ii:[12,18],ei:[4,6],fr:10,ti:.9,r:.08,v:[['FR respaldo','10 rpm'],['Ti','< 1,0 s'],['I:E','≥ 1:3'],['Meta','PaCO₂ −20 %']],c:'Sube la IPAP hasta el objetivo de CO₂ o la máxima tolerada.',p:'214',go:'epoccron'},
+ {n:'Obesidad en casa',a:0,ii:[18,24],ei:[5,7],eo:[8,12],io:[18,24],fr:14,ti:1.35,r:.2,v:[['FR respaldo','12–16 rpm'],['Ti','1,2–1,5 s'],['CPAP si IAH ≥ 30','10–16']],c:'La línea discontinua muestra la EPAP 8–12 cuando además hay apnea obstructiva.',p:'220–221',go:'sohcron'},
+ {n:'Caja torácica',a:0,ii:[18,18],ei:[4,4],eo:[4,8],fr:14,ti:1.2,r:.25,v:[['FR respaldo','14 rpm'],['Ti','1,2–1,4 s'],['EPAP máx.','8']],c:'El tórax rígido pide más presión desde el primer día.',p:'206',go:'pared'},
+ {n:'ELA en casa',a:0,ii:[8,10],io:[11,14],ei:[4,4],eo:[4,4],fr:14,ti:1.2,r:.2,v:[['PS','4–6 → ≥ 7–10'],['FR respaldo','14 → 14–20'],['Rampa','200 ms'],['EPAP bulbar','6–10']],c:'Empieza suave para que tolere la mascarilla. La IPAP dibujada es EPAP más soporte.',p:'198',go:'ela'}
+];
+// Asincronías: v=[inicio,duración,rampa] del ventilador; e=[inicio,duración] del esfuerzo
+const A=[
+ {n:'Esfuerzo ineficaz',d:'El paciente tira y el ventilador no responde.',v:[[.5,1,.1],[6.1,1,.1]],e:[[.4,1],[3.2,1],[6,1]],m:[3.2,4.2],ca:['Auto-PEEP sin compensar','Presión o VT excesivos','Trigger duro, fugas o HME'],fx:['Corrige fugas','Haz más sensible el trigger','Ajusta EPAP a la auto-PEEP','Quita el HME'],nt:'Ojo con la presión de soporte: en la EPOC aguda se baja (p. 36); en VMNI crónica infrasoportada se sube (p. 258).',p:'36, 258'},
+ {n:'Autodisparo',d:'El ventilador entrega aire sin que nadie lo pida.',v:[[.5,1,.1],[2.6,.9,.1],[4.5,.9,.1],[6.5,1,.1]],e:[[.4,1],[6.4,1]],m:[2.5,5.5],ca:['Fuga no intencionada','Agua en el circuito','Trigger demasiado sensible'],fx:['Corrige la fuga','Vacía el circuito','Baja la sensibilidad'],p:'36, 258'},
+ {n:'Ciclado precoz',d:'El ventilador corta y el paciente sigue inspirando.',v:[[.5,.5,.1],[3.5,.5,.1],[6.5,.5,.1]],e:[[.4,1.4],[3.4,1.4],[6.4,1.4]],m:[4,4.9],ca:['Pulmón o tórax rígidos','Ciclado demasiado sensible','Soporte corto'],fx:['Corrige fugas','Baja el umbral de ciclado','Alarga el Ti mínimo','Sube el soporte'],p:'36, 258'},
+ {n:'Ciclado tardío',d:'El paciente ya espira y el ventilador sigue empujando.',v:[[.5,1.9,.1],[3.5,1.9,.1],[6.5,1.9,.1]],e:[[.4,.9],[3.4,.9],[6.4,.9]],m:[4.35,5.45],ca:['Obstrucción: EPOC','Fuga que mantiene el flujo','Umbral de ciclado bajo'],fx:['Corrige fugas','Sube el umbral de ciclado','Acorta el Ti máximo','Baja el soporte'],p:'17, 36, 258'},
+ {n:'Presurización lenta',d:'El aire llega tarde: sensación de ahogo.',v:[[.5,1.2,1],[3.5,1.2,1],[6.5,1.2,1]],e:[[.4,1],[3.4,1],[6.4,1]],m:[3.4,4.5],ca:['Rampa demasiado larga','Fugas grandes','Interfaz muy elástica'],fx:['Acorta la rampa','Reduce la fuga','Cambia la interfaz'],p:'36'},
+ {n:'Doble disparo',d:'Dos insuflaciones seguidas para un solo esfuerzo.',v:[[.5,.5,.06],[3.5,.5,.06],[4.2,.5,.06],[6.8,.5,.06]],e:[[.4,.9],[3.4,1.4],[6.7,.9]],m:[3.4,4.8],ca:['Flujo pico excesivo','El ciclo acaba antes que el esfuerzo'],fx:['Suaviza la rampa','Alarga la inspiración'],nt:'El manual cita el flujo pico excesivo como causa; el resto se deduce del mecanismo del ciclado precoz.',p:'17, 265'}
+];
+// HACOR: dos versiones publicadas
+const H={
+ h:{n:'Hipoxemia',max:25,src:'Duan, Intensive Care Med 2017',v:[['Frecuencia cardiaca',[['≤ 120',0],['≥ 121',1]]],['pH',[['≥ 7,35',0],['7,30–7,34',2],['7,25–7,29',3],['< 7,25',4]]],['Glasgow',[['15',0],['13–14',2],['11–12',5],['≤ 10',10]]],['PaO₂/FiO₂',[['≥ 201',0],['176–200',2],['151–175',3],['126–150',4],['101–125',5],['≤ 100',6]]],['Frecuencia respiratoria',[['≤ 30',0],['31–35',1],['36–40',2],['41–45',3],['≥ 46',4]]]],hi:'Más del 80 % de riesgo de fracaso según el manual (p. 128). No retrases la intubación si está indicada.',lo:'Riesgo menor en este momento. Repítelo: un valor aislado no cierra la decisión.'},
+ c:{n:'EPOC',max:27,src:'Duan, Ann Intensive Care 2019',v:[['Frecuencia cardiaca',[['< 100',0],['100–119',1],['120–139',2],['≥ 140',3]]],['pH',[['≥ 7,35',0],['7,30–7,34',2],['7,25–7,29',3],['7,20–7,24',5],['< 7,20',8]]],['Glasgow',[['15',0],['14',2],['13',4],['12',6],['≤ 11',11]]],['PaO₂/FiO₂',[['≥ 150',0],['101–149',1],['≤ 100',2]]],['Frecuencia respiratoria',[['< 30',0],['30–34',1],['35–39',2],['≥ 40',3]]]],hi:'En el estudio original fracasó el 50 %. Vigila en UCI con la intubación preparada.',lo:'En el estudio original fracasó cerca del 6 %. Repítelo si cambia la clínica.'}
+};
+const Q=[
+ {c:'EPOC agudizada, pH 7,37, PaCO₂ 58, FR 24, SpO₂ 86 % sin oxígeno.',q:'¿Qué haces primero?',o:['VMNI 14/5','O₂ controlado a 88–92 %','Intubar'],a:1,e:'Sin acidosis la VMNI aporta poco. Controla el oxígeno y trata la agudización.',p:'35',go:'epoc'},
+ {c:'EPOC, pH 7,25. Tras 30 min con 12/4 sigue a 32 rpm, usa accesorios y se quita la mascarilla.',q:'¿Cuál es el siguiente paso?',o:['Retirar la VMNI','Subir IPAP, acortar rampa y adelantar el ciclado','Sedar y esperar 4 h'],a:1,e:'Está infrasoportado. En el caso del manual, subir a 20/5 con rampa mínima llevó el pH a 7,32 en una hora.',p:'139–141',go:'epoc'},
+ {c:'Edema agudo de pulmón, FR 34, SpO₂ 84 %, PaCO₂ 52, sin shock.',q:'¿Con qué empiezas?',o:['CPAP 10 cmH₂O','BPAP obligada por la hipercapnia','Alto flujo hasta tener gasometría'],a:0,e:'La CPAP es válida también con hipercapnia: BPAP no demostró reducir más la intubación ni la mortalidad.',p:'66–68',go:'eap'},
+ {c:'Neumonía bilateral con VMNI. A los 90 min: FR 36, VT 10 mL/kg, PaO₂/FiO₂ 130, SpO₂ 94 %.',q:'¿Qué indica esto?',o:['Va bien: satura 94 %','Bajar la FiO₂','Fracaso: intubar sin demora'],a:2,e:'La saturación engaña. FR alta y VT > 9–9,5 mL/kg predicen fracaso, y retrasar la intubación aumenta la mortalidad.',p:'62–63',go:'hipox'},
+ {c:'SOH aguda con IPAP 22 y EPAP 6. Ronca, hace paradoja y desatura a rachas.',q:'¿Qué ajustas?',o:['Subir solo la IPAP','Subir la EPAP de 2 en 2','Añadir oxígeno y esperar'],a:1,e:'Es obstrucción de la vía aérea alta: la abre la EPAP. Suelen hacer falta 8–12 cmH₂O.',p:'48–49',go:'soh'},
+ {c:'Paciente médico que entra en distrés 20 h después de extubarlo. No es EPOC ni postoperado.',q:'¿Papel de la VMNI?',o:['Rescate durante 12 h','No debe retrasar la reintubación','Primera línea'],a:1,e:'En población médica general, la VMNI de rescate retrasó la reintubación y se asoció a más mortalidad.',p:'150, 155–156',go:'extub'},
+ {c:'Circuito de rama única con fuga intencionada. Solo quedan mascarillas sin orificios.',q:'¿La usas?',o:['Sí, subiendo la EPAP','Sí, con más oxígeno','No: no hay salida para el CO₂'],a:2,e:'Esa combinación reinhala el CO₂ y puede ser muy peligrosa. Hace falta un puerto o válvula espiratoria.',p:'23–25',go:'interfaz'},
+ {c:'EPOC que acaba de resolver una agudización. Se va de alta con PaCO₂ 50. Primer ingreso.',q:'¿VMNI domiciliaria hoy?',o:['Sí, siempre','Reevaluar a las 2–4 semanas','Nunca en EPOC'],a:1,e:'Muchas hipercapnias se resuelven solas. Se adelanta si hay ingresos repetidos o hipercapnia previa.',p:'211–212, 281',go:'epoccron'}
+];
+// topic: c capítulo · id · t título · p páginas · i idea · v visual · k claves · r ojo · q [pregunta,[opciones],correcta,explicación] · f flujos
+const C=[
+{n:1,t:'Pasado, presente y futuro'},{n:2,t:'Equipo: lo básico bien hecho'},{n:3,t:'VMNI en el fallo agudo'},{n:4,t:'Pediatría'},{n:5,t:'Terapias que acompañan'},{n:6,t:'Vigilar la VMNI aguda'},{n:7,t:'VMNI en la UCI'},{n:8,t:'VMNI domiciliaria'},{n:9,t:'Paliativos y final de vida'},{n:10,t:'Alta y vida en casa'},{n:11,t:'Montar una unidad'}];
+const S=[
+{c:1,id:'historia',t:'De los pulmones de acero al móvil',p:'1–6',i:'La presión negativa dominó hasta la polio; desde los 90 manda la presión positiva con mascarilla.',
+v:['tl',[['1928','Pulmón de acero con motor'],['1952','Polio en Dinamarca: nace la UCI con presión positiva'],['1981','CPAP para la apnea del sueño'],['Años 90','Ensayos de VMNI en EPOC'],['2019','COVID-19: CPAP y alto flujo a gran escala'],['Hoy','Inicio y control desde casa']]],
+k:['En la EPOC agudizada reduce a la mitad mortalidad y complicaciones.','El gran crecimiento está en uso crónico: obesidad, ELA, EPOC que sigue hipercápnica.','Siguen sin resolverse las lesiones por presión y el aplanamiento facial en niños.'],
+q:['¿Por qué fracasó el pulmón de acero en la epidemia danesa?',['Daba poca presión','No protegía a pacientes con afectación bulbar','Era caro'],1,'Obstruía la vía aérea alta en los bulbares, y además faltaban equipos.']},
+
+{c:2,id:'ventiladores',t:'Cómo funciona el ventilador',p:'7–12',i:'Todo ciclo responde a cuatro preguntas: cómo empieza, cómo sube, qué mantiene y cómo termina.',
+v:['st',[['Disparo','Lo más sensible posible sin autodisparo'],['Rampa','Rápida si hay obstrucción o mucha demanda; lenta si es restrictivo'],['Límite','Presión: compensa fugas. Volumen: no las compensa'],['Ciclado','Umbral alto acorta la inspiración; bajo la alarga']]],
+k:['Presión de soporte = IPAP menos EPAP.','Rama única con fuga: EPAP mínima en torno a 4 cmH₂O para barrer el CO₂.','Ti máximo: útil en EPOC y con fugas grandes.','Modos híbridos: mueven la IPAP sola para perseguir un volumen.'],
+r:'El mismo número de rampa no rinde igual en dos ventiladores: depende del algoritmo.',
+q:['EPOC con inspiración demasiado larga. ¿Qué cambias?',['Subir el umbral de ciclado','Bajar el umbral de ciclado','Rampa más lenta'],0,'Cortar a un porcentaje mayor del flujo pico acorta la inspiración y deja más tiempo para espirar.'],f:['interfaz']},
+
+{c:2,id:'modos',t:'Elegir modo y ajustes',p:'13–20',i:'Dos bombas trabajan a la vez: la del ventilador y la del paciente. Ajustar es ponerlas de acuerdo.',
+v:['vs',['Presión','Volumen'],[['Garantiza','La presión','El volumen'],['Si hay fuga','Compensa','Pierde volumen'],['Si cambia el pulmón','Cambia el volumen','Se mantiene'],['Uso típico','Casi toda la VMNI','Boquilla diurna']]],
+k:['ST es el modo de partida habitual: soporte más frecuencia de respaldo.','En casa, el soporte objetivo ronda 10–12 en neuromusculares, 14–20 en caja torácica y 16–20 en EPOC y obesidad.','La fuga estropea las tres fases: disparo, presión y ciclado.'],
+r:'Más presión no siempre es mejor: provoca fugas, apneas centrales y cierre de glotis.',
+q:['¿Primera medida ante casi cualquier asincronía?',['Sedar','Controlar la fuga','Cambiar de ventilador'],1,'La fuga aparece como causa en disparo, presurización y ciclado.'],f:['fallo']},
+
+{c:2,id:'mascarillas',t:'Mascarilla y circuito',p:'21–28',i:'La mascarilla decide el éxito, y siempre se elige junto al circuito.',
+v:['vs',['Nasal','Oronasal'],[['Primera opción en','Crónico','Agudo'],['Fuga por la boca','Posible','No'],['Espacio muerto','Menor','Mayor'],['Hablar y comer','Sí','No'],['Claustrofobia','Menos','Más'],['Nariz tapada','No sirve','Sirve']]],
+k:['En crónicos, la oronasal no es más eficaz y puede empujar la mandíbula y obstruir.','Pruébala en la postura de dormir, con o sin dentadura.','Rotar modelos y proteger el puente nasal evita lesiones.'],
+r:'Mascarilla sin orificios en circuito de fuga: el CO₂ no tiene salida.',
+q:['Circuito de doble rama. ¿Qué mascarilla?',['Con orificios','Sin orificios','Da igual'],1,'La espiración sale por la otra rama; los orificios serían una fuga.'],f:['interfaz']},
+
+{c:2,id:'oxigeno',t:'Oxígeno y humedad',p:'29–33',i:'Primero ventila; añade oxígeno solo si la hipoxemia persiste.',
+v:['vs',['Humidificador activo','Filtro HME'],[['Con fugas','Funciona','Pierde eficacia'],['Comodidad','Alta','Media'],['Limpieza','Frecuente','Desechable'],['Trabajo extra','No','Sí, y espacio muerto']]],
+k:['El O₂ en la mascarilla da más FiO₂ que en el ventilador.','Más presión inspiratoria diluye el oxígeno.','Objetivo habitual con VMNI crónica: SpO₂ ≥ 92 %.','La humedad no es obligatoria: piensa en ella si hay sequedad o mala tolerancia.'],
+r:'Nunca activo y HME a la vez: el filtro se empapa y sube la resistencia.',
+q:['¿Sirve un sistema de oxígeno a demanda con VMNI?',['Sí','Solo de noche','No'],2,'No da flujo continuo y no es apto para enriquecer la VMNI.'],f:['humo2']},
+
+{c:3,id:'a-epoc',t:'EPOC agudizada',p:'34–38',i:'La VMNI se indica por la acidosis, no por la cifra de CO₂.',
+v:['sc',{a:7.1,b:7.45,u:'pH',z:[[7.1,7.25,'VMNI en UCI, intubación lista','stop'],[7.25,7.35,'VMNI: recomendación fuerte','end'],[7.35,7.45,'No aporta: O₂ controlado','act']]}],
+k:['La EPAP contrarresta la auto-PEEP y facilita el disparo.','Aquí, prolongar la VMNI antes de intubar no parece subir la mortalidad; en el hipoxémico sí.','HACOR > 5 a la 1–2 h avisa de fracaso.'],
+r:'En las pausas también: SaO₂ 88–92 %.',
+q:['pH 7,38 y PaCO₂ 60. ¿VMNI?',['Sí','No de entrada'],1,'Sin acidosis no mejora intubación ni mortalidad.'],f:['epoc']},
+
+{c:3,id:'a-nm',t:'Neuromuscular y caja torácica',p:'39–45',i:'Un catarro banal basta para descompensar: ventila y ayuda a toser desde el primer minuto.',
+v:['ba',['Carga','Tórax rígido, moco, atelectasia'],['Fuerza','Músculo débil, tos ineficaz'],'Si la carga supera a la fuerza, sube el CO₂'],
+k:['Puede ser silencioso: mal sueño, cefalea matutina, paradoja abdominal.','Mascarilla facial: el masetero débil deja fugas con la nasal.','Alto flujo de día más VMNI nocturna si tolera mal; alto flujo continuo suele fracasar.','En cifoescoliosis funcionó en el 76 % de la serie mayor.'],
+r:'Bulbar grave: la excepción en la que la VMNI no suele servir.',
+q:['¿Cuándo pasar a tos mecánica?',['Flujo de tos < 160 L/min tras reclutar','Siempre','Solo con fiebre'],0,'También si el tórax es muy rígido o está agotado.'],f:['nmagudo','tos']},
+
+{c:3,id:'a-soh',t:'Obesidad-hipoventilación',p:'46–51',i:'Oxigenar, ventilar y deshidratar, con presiones más altas de lo habitual.',
+v:['sc',{a:0,b:30,u:'cmH₂O',z:[[8,12,'EPAP objetivo','act'],[22,26,'IPAP objetivo','end']]}],
+k:['La mala adherencia previa a su CPAP o VMNI es el predictor de fracaso más potente.','Vía arterial las primeras 24–48 h: evita pinchazos y acelera el ajuste.','La obesidad por sí sola no es criterio de mal pronóstico.','Lo ideal es irse a casa ya con presión positiva.'],
+r:'El volumen que muestra el equipo es estimado: guíate por el CO₂.',
+q:['¿El alto flujo sustituye a la VMNI aquí?',['Sí','No'],1,'Da poca presión: no vence la obstrucción ni barre bien el CO₂.'],f:['soh']},
+
+{c:3,id:'a-otros',t:'Asma, FQ, bronquiolitis y EPID',p:'52–58',i:'El obstructivo retiene CO₂ pronto; el intersticial primero se queda sin oxígeno.',
+v:['tr','¿Qué falla?',[['El pulmón','Hipoxemia: alto flujo primero'],['La bomba','Hipercapnia: la VMNI descarga el músculo'],['Las dos','Alto flujo o VMNI con vigilancia estrecha']]],
+k:['Asma: actúa antes de que se canse y empiece a retener.','Bronquiolitis infantil: alto flujo, después CPAP.','EPID: EPAP baja. Aun respondiendo, la mortalidad fue ≥ 70 %.'],
+r:'La evidencia es baja para todo el grupo.',
+q:['Asmático agotado cuya PaCO₂ «se normaliza». ¿Qué significa?',['Mejora','Está llegando al límite'],1,'El asmático hiperventila; si deja de hacerlo en plena crisis, se agota.'],f:['otros']},
+
+{c:3,id:'a-hipox',t:'Hipoxemia de novo',p:'59–65',i:'La VMNI ayuda si reduce el esfuerzo; si no lo consigue, daña y retrasa el tubo.',
+v:['sc',{a:4,b:12,u:'VT en mL/kg',z:[[6,8,'Objetivo','end'],[9,12,'Se asocia a fracaso','stop']]}],
+k:['Candidato: PaO₂/FiO₂ > 150, consciente, estable, un solo órgano.','CPAP oxigena; hace falta soporte para bajar el esfuerzo.','El helmet admite más EPAP, pero el volumen que marca no es fiable.','Prono despierto: con ≥ 8–12 h al día bajó la intubación en COVID-19.'],
+r:'Una FR normal no descarta un impulso respiratorio alto: la taquipnea llega tarde.',
+q:['¿Cuándo decides si funciona?',['1–2 h','12 h','24 h'],0,'Reconocer tarde el fracaso aumenta la mortalidad.'],f:['hipox']},
+
+{c:3,id:'a-eap',t:'Edema agudo de pulmón',p:'66–72',i:'CPAP a 10 cmH₂O con mascarilla oronasal: simple, rápida y difícil de superar.',
+v:['do',[[13,'tratados para evitar una intubación'],[17,'tratados para salvar una vida']],'Revisión Cochrane 2019, citada en p. 69'],
+k:['BPAP no es superior, tampoco con hipercapnia.','No se ha visto más infarto con ninguna de las dos.','Alto flujo: si no tolera CPAP o como primer escalón tras el O₂.','Fracasa más con Killip IV, FEVI baja o hipocapnia.'],
+r:'Shock cardiogénico: plantea intubar directamente.',
+q:['Edema agudo con PaCO₂ 55. ¿Empiezas con?',['CPAP','BPAP obligada'],0,'El subgrupo hipercápnico no mejoró más con BPAP.'],f:['eap']},
+
+{c:4,id:'p-agudo',t:'El niño agudo',p:'73–79',i:'Elige por el mecanismo y decide en dos horas.',
+v:['tr','¿Qué tiene?',[['Hipoxemia sin CO₂ alto','Alto flujo: 2 L/kg/min hasta 10 kg'],['Bronquiolitis, vía aérea alta','CPAP 5–8 cmH₂O'],['CO₂ alto o neuromuscular','BPAP desde 8/4']]],
+k:['S/T es el modo más usado; S no sirve si hay apneas centrales.','Riesgo: < 6 meses, SDRA, inmunodeprimido, sepsis.','SpO₂/FiO₂ < 190–200 a las 2 h predice fracaso.'],
+r:'El alto flujo solo no es adecuado en la mayoría de hipercápnicos.',
+q:['A las 2 h siguen igual FR y FC. ¿Qué haces?',['Esperar 6 h','Escalar ya'],1,'Las dos primeras horas son la ventana de decisión.'],f:['pedagudo']},
+
+{c:4,id:'p-cronico',t:'VMNI crónica y nuevos fármacos',p:'80–89',i:'Los tratamientos modificadores retrasan la VMNI, pero rara vez permiten quitarla.',
+v:['st',[['Vigila','Estudio de sueño al menos anual'],['Detecta','CO₂ siempre en neuromusculares: el IAH puede ser normal'],['Inicia','Ni tan pronto que la rechace ni tan tarde que se descompense'],['Reevalúa','Interfaz y ajustes cambian con el crecimiento']]],
+k:['AME: cuanto antes el fármaco, mejor; ideal antes de los síntomas.','Duchenne: VMNI si FVC < 50 % con signos, o alteración nocturna. Los corticoides la retrasan.','Fibrosis quística: los moduladores han reducido la necesidad de VMNI.'],
+r:'En AME 1 la descompensación puede llegar sin hipoventilación nocturna previa.',
+q:['¿Qué añadir a la oximetría nocturna en un neuromuscular?',['CO₂ transcutáneo','ECG','Nada'],0,'La hipoventilación se puede escapar si solo miras apneas.'],f:['pedcron']},
+
+{c:4,id:'p-central',t:'Hipoventilación central',p:'90–96',i:'Al dormirse dejan de respirar lo suficiente: la ventilación nocturna es soporte vital.',
+v:['tr','¿Cuánto ventilador necesita?',[['Solo al dormir','VMNI posible, en centro experto'],['También despierto','Traqueostomía, o marcapasos diafragmático de día'],['Decanular','Camino de unos 12 meses']]],
+k:['Presión controlada, con FR ajustada a la edad.','PaCO₂ objetivo 35–45 mmHg.','Regla útil: subir un 10 % la FR baja cerca de un 10 % la PaCO₂.','Dos ventiladores y batería externa en casa.'],
+r:'El marcapasos no vale para dormir: no tiene alarmas.',
+q:['¿Sirve el modo S puro?',['Sí','No'],1,'Depende de que el paciente dispare, y justo eso falla.'],f:['pedcron']},
+
+{c:4,id:'p-transicion',t:'Pasar a adultos y volver a casa',p:'97–102',i:'La transición es un proceso de años, no un informe de alta.',
+v:['st',[['Política','Explicarla pronto'],['Seguimiento','Registrar quién está en camino'],['Preparación','Medir si está listo'],['Plan','Resumen y habilidades'],['Traspaso','Visita conjunta si se puede'],['Cierre','Confirmar que le han visto']]],
+k:['Barreras: equipos de adultos con poca experiencia y cuidados fragmentados.','El traspaso brusco se asocia a abandono e ingresos.','Cambia al equipo de casa en fase estable, no al salir.'],
+q:['¿Último paso de una buena transición?',['Enviar el informe','Confirmar que el equipo nuevo le ha atendido'],1,'Sin confirmación, muchos se pierden por el camino.'],f:['alta']},
+
+{c:5,id:'t-moco',t:'Limpiar la vía aérea',p:'103–108',i:'Para sacar el moco, primero hay que meter aire por detrás.',
+v:['st',[['Abrir','IPAP más alta, postura'],['Despegar','Humedad, percusión, chaleco'],['Mover','Flujo espiratorio, compresión'],['Expulsar','Tos, asistida o mecánica']]],
+k:['Si depende de la VMNI, la técnica se hace con la VMNI puesta.','Pulmón enfermo arriba; cabecero ≥ 30°.','Suele hacer falta combinar técnicas.'],
+r:'La retención de moco es causa de fracaso de la VMNI.',
+q:['¿Qué falta tras movilizar moco periférico?',['Nada','Asistir la tos'],1,'Si llega a vía central y no sale, la obstruye.'],f:['tos']},
+
+{c:5,id:'t-boquilla',t:'Ventilar con boquilla',p:'109–113',i:'De día, la fuga deja de ser un error: el paciente decide cuánto aire toma.',
+v:['vs',['Mascarilla','Boquilla'],[['Fuga','Se evita','Es normal'],['Modo','Presión','Volumen'],['EPAP','Sí','0–1'],['Hablar y comer','Difícil','Fácil'],['Alarma de apnea','Activa','Se puede apagar']]],
+k:['Unas 2 horas bastan para iniciarla en consulta.','Volumen alto, hasta 1 L o más: permite apilar aire.','La debilidad oral aislada no la impide.'],
+r:'Limita: afectación bulbar pura o babeo intenso.',
+q:['¿Por qué volumen y no presión?',['Porque no compensa la fuga','Porque da más FiO₂'],0,'En presión, el equipo soplaría cada vez que el paciente se separa.'],f:['boquilla']},
+
+{c:5,id:'t-hfagudo',t:'Alto flujo en el agudo',p:'114–119',i:'Primera línea en la hipoxemia; segunda en la hipercapnia.',
+v:['tr','¿Para quién?',[['Hipoxémico','De entrada'],['EPOC con acidosis','VMNI antes; alto flujo si no tolera o en pausas'],['EPOC sin acidosis','Tiene papel']]],
+k:['Lava el espacio muerto, calienta, humidifica y da algo de presión.','Permite comer y hablar.','En EPOC leve-moderada, el 32 % de los que empezaron con él necesitó VMNI en 6 h.'],
+r:'También puede retrasar la intubación. El índice ROX ayuda a detectar el fracaso.',
+q:['¿Cuánta presión da?',['Como una CPAP de 10','Poca y variable'],1,'Depende del flujo y de que la boca esté cerrada.'],f:['hipox','epoc']},
+
+{c:5,id:'t-hfcron',t:'Alto flujo en casa',p:'120–124',i:'Una alternativa para quien no tolera la mascarilla o vive con moco.',
+v:['sc',{a:0,b:70,u:'L/min',z:[[20,40,'Ajuste domiciliario','end']]}],
+k:['Al menos 6–8 h al día, mejor incluyendo la noche.','31–37 °C: a 37 °C se mueve mejor el moco.','EPOC hipercápnica: baja la PaCO₂. Bronquiectasias: menos agudizaciones.','Cánula grande, sin sellar la nariz.'],
+r:'Coste y financiación son la barrera real.',
+q:['Candidato ideal:',['ELA con hipercapnia grave','Bronquiectasias con moco y agudizaciones'],1,'Humedad y aclaramiento son su punto fuerte.'],f:['fqbqepid']},
+
+{c:6,id:'m-vigilar',t:'Qué monitorizar',p:'125–131',i:'Monitorizar es responder tres cosas: ¿funciona?, ¿qué ajusto?, ¿va a fracasar?',
+v:['st',[['Inicio','Gasometría, conciencia, lugar'],['1 h','Gasometría, HACOR'],['4 h','Gasometría, tendencia'],['Después','Según evolución y en la retirada']]],
+k:['Kelly-Matthay valora mejor la encefalopatía hipercápnica que el Glasgow.','FR/VT espirado ≥ 105 predice fracaso.','Diafragma que engrosa < 20 % en ecografía: más riesgo.','El CO₂ transcutáneo solo es fiable si está estable y la PaCO₂ es < 70.'],
+r:'Con fugas grandes, el volumen espirado deja de ser creíble.',
+q:['¿Qué circuito mide mejor el VT?',['Doble rama','Rama única con válvula'],0,'Mide de forma directa lo que vuelve.'],f:['monitor']},
+
+{c:6,id:'m-parar',t:'Empezar y parar',p:'132–138',i:'Se empieza pronto, se reevalúa en 2 horas y se quita sin miedo.',
+v:['st',[['Indica','Y busca contraindicaciones'],['Pacta','Techo y plan de escalada'],['Reevalúa','Antes de 2 h'],['Prueba','4 h sin soporte'],['Revisa','Pulmón y sueño en 2 meses']]],
+k:['Disnea ≥ 4/10 tras la primera sesión predice fracaso.','Con techo de cuidados, sigue solo si alivia.','Una hipercapnia que queda tras el alta puede tardar hasta 3 meses en irse.'],
+r:'No mantengas VMNI por una PaCO₂ alta aislada; la obesidad-hipoventilación es la excepción.',
+q:['¿Retirada gradual o directa?',['Gradual siempre','Directa si aguanta 4 h'],1,'Resultó igual de eficaz y puede acortar la estancia.'],f:['monitor','retirada']},
+
+{c:6,id:'m-casos',t:'Dos casos que enseñan',p:'139–143',i:'Antes de decir «la VMNI ha fracasado», revisa paciente, ajustes y mascarilla.',
+v:['vs',['EPOC, pH 7,25','ELA, pH 7,28'],[['Problema','Soporte corto','Debilidad y moco'],['Ajuste','12/4 → 20/5','PS con FR 12–14'],['Además','Rampa mínima, ciclado 70 %','Asistir la tos'],['Resultado','pH 7,32 en 1 h','Mejora en 2 h y VMNI en casa']]],
+k:['Empieza suave para adaptar, pero sube en minutos.','ELA sin seguimiento respiratorio: la descompensación era evitable.','Obstrucción con VMNI: más EPAP o menos soporte.'],
+q:['El paciente se arranca la mascarilla. ¿Primero?',['Sedar','Buscar si está infrasoportado o la mascarilla no encaja'],1,'La agitación suele ser disnea sin resolver.'],f:['epoc','ela']},
+{c:7,id:'u-destete',t:'VMNI y destete',p:'144–153',i:'Tres usos tras el tubo con tres respuestas distintas: prevenir, facilitar y rescatar.',
+v:['vs',['Cuándo','Veredicto'],[['Preventiva','Extubado con riesgo alto, sin fallo','Sí, alternada con alto flujo'],['Facilitadora','Falla la prueba y es hipercápnico','Sí, en casos elegidos'],['Curativa','Ya en fallo respiratorio','No de rutina']]],
+k:['La preventiva funciona si se usa mucho: al menos 12 h en las primeras 24.','EPAP 5 (más en obesidad) y soporte para 6–8 mL/kg.','VMNI más alto flujo frente a alto flujo solo: reintubación 12 % frente a 18 %.'],
+r:'Excepción razonable: el edema pulmonar que aparece al destetar.',
+q:['Extubado, riesgo bajo, algo hipoxémico. ¿Qué eliges?',['Alto flujo','VMNI preventiva','VMNI de rescate'],0,'Las guías reservan la preventiva para el riesgo alto.'],f:['extub']},
+
+{c:7,id:'u-reintubar',t:'Evitar la reintubación',p:'154–158',i:'El peligro de la VMNI de rescate es que retrase un tubo necesario.',
+v:['ho','Reintubación a los 7 días tras cirugía abdominal',[['VMNI',33,'33 %'],['O₂ convencional',46,'46 %']]],
+k:['En UCI médica, la VMNI curativa retrasó la reintubación (12 h frente a 4 h) y hubo más mortalidad; los autores lo atribuyen al retraso.','En postoperados el problema suele ser atelectasia, y eso sí lo abre la presión.','La reintubación puede rondar el 50 % de mortalidad.'],
+r:'Más de 12 h tras extubar: ahí se concentró el daño.',
+q:['¿Por qué el postoperado responde mejor?',['Es más joven','Su causa suele ser atelectasia reversible'],1,'En UCI médica las causas son mucho más diversas.'],f:['extub','periop']},
+
+{c:7,id:'u-periop',t:'Periodo perioperatorio',p:'159–165',i:'Tratar el fallo postoperatorio funciona; prevenirlo en todos, no.',
+v:['st',[['Antes','Optimiza al de riesgo, varias horas'],['Inducción','Preoxigena con presión: más margen de apnea'],['Sedación','Evita intubar en endoscopias'],['Después','Trata pronto el fallo']]],
+k:['Más beneficio en obesos e hipercápnicos.','Cirugía cardiaca: combinar antes y después redujo el fallo cardiopulmonar.','Quien usa CPAP o VMNI en casa, la mantiene.'],
+r:'La profilaxis intermitente fracasa sobre todo por mala tolerancia.',
+q:['¿CPAP rutinaria tras cirugía abdominal mayor?',['Sí','No'],1,'No redujo neumonía, reintubación ni mortalidad.'],f:['periop']},
+
+{c:7,id:'u-endoscopia',t:'VMNI para endoscopias',p:'166–171',i:'Permite lavar un pulmón hipoxémico sin pasar por el tubo.',
+v:['ho','Caída media de la PaO₂',[['Broncoscopia',7.5,'7,5 mmHg'],['Con lavado',22.5,'22,5 mmHg']]],
+k:['Úsala en torno a PaO₂/FiO₂ < 200.','Sala con intubación inmediata y operador experto.','ERCP, ecografía transesofágica y PEG: hay mascarillas con orificio grande.'],
+r:'El pulmón tarda 12–24 h en recuperarse tras un lavado: no retires el soporte enseguida.',
+q:['SpO₂ 87 % pese a FiO₂ 1,0 y EPAP adecuada. ¿Lavado?',['Sí, rápido','No sin intubar'],1,'Por debajo del 90 % el margen es insuficiente.'],f:['bronco']},
+
+{c:7,id:'u-pandemia',t:'Pandemias',p:'172–177',i:'En masa gana lo simple: CPAP a 10 cmH₂O, oxígeno, filtro y pulsioxímetro.',
+v:['st',[['O₂','Para todos'],['CPAP + O₂','Desplegable por no expertos'],['Alto flujo','Siguiente escalón'],['UCI','Con el intensivista avisado']]],
+k:['Intubar multiplicó por seis el contagio; lo no invasivo fue de bajo riesgo.','Un filtro por paciente y día.','El cuello de botella es el oxígeno: refuerza la reserva.'],
+r:'CPAP no es ventilación: si hipoventila, BPAP de entrada.',
+q:['¿Dónde va el filtro?',['Rama espiratoria','En la toma de O₂'],0,'Retiene lo que exhala el paciente.'],f:['pandemia']},
+
+{c:7,id:'u-traqueo',t:'Subir y bajar de la traqueostomía',p:'178–183',i:'La VMNI puede empezar con la cánula puesta y servir de puente para quitarla.',
+v:['st',[['Balón','Desinflar'],['Calibre','Reducir'],['Tapón','Cada vez más horas'],['VMNI','De noche, con cánula tapada'],['Fuera','Cerrar estoma y vigilar']]],
+k:['Hipercapnia basal: predice que necesitará VMNI para destetar.','Con VMNI en casa tras decanular, el 82 % vivía al año en una serie.','De VMNI a traqueostomía: aspiración, dependencia total, mal control o elección propia.'],
+r:'Antes, descarta lesión traqueal.',
+q:['¿Existe un protocolo universal de decanulación?',['Sí','No'],1,'Hay consenso en ir por pasos, no en los detalles.'],f:['traqueo']},
+
+{c:8,id:'d-nm',t:'Neuromusculares hereditarias',p:'184–193',i:'Empieza cuando aparecen síntomas y la noche falla, no cuando el día ya falla.',
+v:['ho','Se descompensan tras detectar hipoventilación solo nocturna',[['A los 12 meses',70,'70 %'],['A los 24 meses',90,'90 %']]],
+k:['Duchenne: la mediana de vida pasó de unos 22 a 28–29 años.','VC < 70 %, síntomas o infecciones de repetición: estudio nocturno con CO₂.','AME: la tos puede fallar antes que la ventilación.','Corazón: ECG y ecocardiograma al menos anuales en Duchenne.'],
+r:'Distrofia miotónica: la somnolencia puede ser de la enfermedad, no del CO₂.',
+q:['Duchenne asintomático con noche normal. ¿VMNI profiláctica?',['Sí','No'],1,'Un ensayo no encontró beneficio preventivo.'],f:['ela','nmagudo']},
+
+{c:8,id:'d-ela',t:'ELA',p:'194–200',i:'Los síntomas abren la puerta; la hipercapnia ya es una urgencia.',
+v:['st',[['Cada 3 meses','VC, SNIP o PIM, oximetría'],['Síntomas','Ortopnea, mal sueño, somnolencia'],['Inicio','Soporte bajo, 3–5 días de ajuste'],['Revisión','Al mes y cada 3 meses']]],
+k:['La VMNI suma más de 13 meses de mediana de vida.','Ayuda también a bulbares, aunque toleran peor.','VC que cae > 15 % al tumbarse apunta al diafragma.','La nasal obstruye menos; la oronasal fuga menos.'],
+r:'Oxígeno liberal sin ventilar: riesgo alto de descompensar.',
+q:['Desatura en dientes de sierra con la VMNI. ¿Qué sospechas?',['Obstrucción alta','Falta de O₂'],0,'Persistir así acorta la supervivencia: sube EPAP y revisa la mascarilla.'],f:['ela']},
+
+{c:8,id:'d-pared',t:'Caja torácica',p:'201–208',i:'El tórax no cede: hace falta más presión desde el principio.',
+v:['sc',{a:60,b:150,u:'ángulo de Cobb, grados',z:[[60,100,'Suele tolerarse','act'],[100,120,'Síntomas','ask'],[120,150,'Riesgo de fallo','stop']]}],
+k:['Punto de partida: 18/4, FR 14, Ti 1,2 s.','Primero adherencia, después perseguir la gasometría perfecta.','Si corta antes de tiempo, presión controlada.','Usarla ≥ 4 h al día mejora la supervivencia.'],
+r:'Que necesite oxígeno además de ventilar es raro: busca otra causa.',
+q:['¿Qué corriges antes de subir presión?',['Fuga y disparo','Nada'],0,'Sin sellado ni sincronía, la presión extra no llega.'],f:['pared']},
+
+{c:8,id:'d-epoc',t:'EPOC',p:'209–215',i:'Solo funciona en el paciente adecuado y si baja el CO₂ de verdad.',
+v:['tr','¿En qué momento está?',[['Alta reciente','Espera 2–4 semanas y repite gasometría'],['PaCO₂ > 53 a los 14 días','Candidato'],['Estable, > 45 y con síntomas','Candidato']]],
+k:['Meta: normocapnia o bajar ≥ 20 % la PaCO₂.','Empezar en casa es igual de eficaz y cuesta cerca de la mitad.','Con rehabilitación, los beneficios se suman.','Poca obstrucción y mucho CO₂: busca SAOS, obesidad o sedantes.'],
+r:'Ahogo al quitársela: hiperinsuflación. Baja FR, Ti o presión.',
+q:['¿Iniciar en las 48 h tras la agudización?',['Sí','No: no mostró beneficio'],1,'Parte de esos pacientes se normaliza sola.'],f:['epoccron']},
+
+{c:8,id:'d-soh',t:'Obesidad-hipoventilación',p:'216–223',i:'La apnea grave decide: si la hay, CPAP; si no, VMNI.',
+v:['do',[[10,'de cada 10 con SOH: más de 7 tienen además apnea grave',7]],'Por eso la CPAP basta en la mayoría de los estables (p. 217)'],
+k:['Bicarbonato < 27 descarta casi siempre, si el IMC es < 40.','Tras un ingreso agudo se sale con VMNI; más tarde puede bajar a CPAP.','6–7 h por noche rinden más que 4.','Siguen muriendo por causa cardiovascular: trátala.'],
+r:'Oxígeno nocturno aislado: contraproducente.',
+q:['SOH estable, IAH 60. ¿Primera opción?',['CPAP','VMNI'],0,'Resultados clínicos similares y más sencilla.'],f:['sohcron']},
+
+{c:8,id:'d-fq',t:'Bronquiectasias, FQ y EPID',p:'224–229',i:'Aquí la VMNI busca aliviar, ayudar a drenar o llegar al trasplante.',
+v:['vs',['FQ y bronquiectasias','EPID'],[['Rampa','Más lenta','Rápida'],['Ti','Más largo','Corto'],['Humedad','Obligada','Opcional, ayuda'],['Mascarilla','Oronasal o híbrida','Nasal, más cómoda']]],
+k:['Alto flujo: puente entre oxígeno y VMNI.','Con quistes o fibrosis: EPAP ≤ 10 e IPAP ≤ 20 si se puede.','También sirve durante el ejercicio y la fisioterapia.'],
+r:'Hemoptisis moderada o grave activa: suspéndela.',
+q:['Dolor torácico súbito en FQ con VMNI. ¿Qué descartas?',['Neumotórax','Aerofagia'],0,'El barotrauma es el riesgo serio de este grupo.'],f:['fqbqepid']},
+
+{c:8,id:'d-corazon',t:'Corazón y sueño',p:'230–236',i:'Primero el corazón, luego CPAP, y servoventilación si no basta.',
+v:['sc',{a:15,b:65,u:'FEVI %',z:[[15,30,'Solo paliativa','stop'],[30,45,'Centro experto','ask'],[45,65,'Adecuada','end']]}],
+k:['Más de la mitad de los pacientes con insuficiencia cardiaca tiene apnea del sueño.','La CPAP controla la apnea central en menos de la mitad: si no la suprime, no la mantengas.','La servoventilación da más soporte cuando respira poco y ninguno cuando respira de más.'],
+r:'SERVE-HF alarmó; ADVENT-HF y los metaanálisis no confirmaron el daño.',
+q:['¿BPAP sin frecuencia de respaldo para Cheyne-Stokes?',['Sí','No'],1,'Puede empeorar la hiperventilación y la inestabilidad.'],f:['ic']},
+
+{c:8,id:'d-ninos',t:'Niños en casa',p:'237–241',i:'CPAP si solo falla la vía aérea; VMNI si fallan carga, músculo o impulso.',
+v:['ba',['Carga','Vía aérea estrecha, pulmón enfermo'],['Fuerza e impulso','Músculo débil, control central alterado'],'El desequilibrio se ve primero durmiendo'],
+k:['CPAP, después de agotar cirugía y otras opciones.','Muchos niños con CPAP pueden dejarla al crecer o tras operarse.','Entre el 10 y el 40 % de adolescentes con VMNI pasará a adultos.'],
+r:'Antes del estudio de retirada, días o semanas sin equipo para ver la situación real.',
+q:['¿Indicación principal de CPAP infantil?',['SAOS grave que persiste tras amigdalectomía','Asma'],0,'Basta con mantener abierta la vía aérea.'],f:['pedcron']},
+{c:8,id:'d-tos',t:'Ayudar a toser y hablar',p:'242–250',i:'Toser es inspirar, cerrar y expulsar: averigua qué fase falla y refuerza esa.',
+v:['sc',{a:80,b:400,u:'L/min de flujo pico de tos',z:[[80,160,'Tos ineficaz: asistencia mecánica','stop'],[160,270,'Inicia un plan de tos','ask'],[270,400,'Suficiente: vigila en infecciones','end']]}],
+k:['Falla inspirar: apila 3–4 insuflaciones sin soltar aire.','Falla expulsar: compresión manual coordinada.','Fallan ambas: MI-E, desde 10–15 cmH₂O y 1,5–2,5 s.','Comer con boquilla: bocado pequeño y tragar entre ciclos.'],
+r:'En bulbares y cifoescoliosis grave rinde menos: ajusta con mucho detalle.',
+q:['¿Cuándo revisas a quien estrena MI-E?',['A las 2–4 semanas','Al año'],0,'Comprueba uso, eficacia y destreza del cuidador; mejor por teléfono.'],f:['tos','boquilla']},
+
+{c:8,id:'d-fallo',t:'Cuando la VMNI crónica falla',p:'251–260',i:'Para el médico es el CO₂; para el paciente es dormir y vivir mejor. Revisa las dos cosas.',
+v:['st',[['Uso','> 4 h al día'],['CO₂','Normal, o −20 % en EPOC'],['Efectos','Mascarilla primero'],['Vida','El síntoma que más pesa'],['Sueño','Fugas, hábitos, insomnio']]],
+k:['El 47 % tiene molestias de moderadas a muy graves con la mascarilla.','La mitad duerme mal con la VMNI.','Muchos empezaron en una urgencia: puede haber miedo o estrés postraumático.','VT ≥ 8 mL/kg y FR < 20 son buenas metas.'],
+r:'El deterioro cognitivo leve es frecuente: no des por hecho que lo ha entendido.',
+q:['PaCO₂ alta con 6 h de uso. ¿Qué miras primero?',['Fugas','Polisomnografía'],0,'Es lo más frecuente y lo más fácil de corregir.'],f:['fallo','asincronias']},
+
+{c:8,id:'d-casos',t:'Tres historias clínicas',p:'261–267',i:'Obesidad, ELA y EPOC: el equipo cambia con la vida del paciente.',
+v:['vs',['Giro del caso','Lección'],[['Obesidad','Pierde peso: IMC de 45 a 34','Valora bajar a CPAP'],['ELA','Debuta con pH 7,21','MI-E, gastrostomía y voluntades'],['EPOC','Usa < 1 h por fuga','Mascarilla nueva: 6 h por noche']]],
+k:['Sibilancias y obesidad no siempre son asma.','La asincronía afecta al 58–77 % de usuarios domiciliarios.','Retirar la VMNI es un derecho: exige un plan de síntomas antes.'],
+r:'En SOH con apnea, este capítulo propone VMNI (p. 262) y el de obesidad, CPAP (p. 217). Decide la PaCO₂: por encima de 53, VMNI.',
+q:['EPOC que no la usa: ruido, ahogo, fuga de 90 L/min. ¿Primero?',['Retirarla','Revisar la mascarilla'],1,'Con mascarilla y ajustes nuevos pasó a 6 h por noche.'],f:['fallo']},
+
+{c:9,id:'v-paliar',t:'VMNI para aliviar',p:'268–272',i:'Si no alivia la disnea, no está cumpliendo su función.',
+v:['st',[['Explica','Para qué es y que puede parar'],['Acerca','Que toque la mascarilla'],['Suave','PS 5, CPAP 2; sube de 2 en 2'],['Pregunta','A los 10–15 min'],['Decide','Seguir, a ratos o retirar']]],
+k:['En cáncer redujo disnea y opioides, y conservó la conciencia.','Sin gasometrías de rutina si puede avisar.','El alto flujo compite bien: deja hablar y comer.'],
+r:'Puede prolongar la agonía: revisa a menudo si sigue teniendo sentido.',
+q:['Le alivia poco y quiere quitársela.',['Insistir una hora','Retirar e iniciar opioides'],1,'La decisión es suya, y el alivio farmacológico empieza de inmediato.'],f:['paliativa']},
+
+{c:9,id:'v-final',t:'El final con ventilador en casa',p:'273–279',i:'Hablar pronto evita decidir en la ambulancia.',
+v:['ho','¿Dónde mueren los pacientes con EPOC y ventilador?',[['Hospital',55,'55 %'],['Casa',23,'23 %']]],
+k:['Acordar: UCI, tubo, traqueostomía, RCP, sedación y lugar de muerte.','Nombrar un representante.','Repetir la conversación: en 24 h se retiene menos de la mitad.','Paliativos desde el inicio en ELA mejora supervivencia y calidad de vida.'],
+r:'El cuidador también enferma: agotamiento, culpa y un duelo más difícil.',
+q:['¿Cuándo empezar a planificar en ELA?',['Cuando deje de hablar','Desde el principio'],1,'La afectación bulbar y cognitiva cierra la ventana para decidir.'],f:['paliativa']},
+
+{c:10,id:'h-alta',t:'Dar de alta con ventilador',p:'280–286',i:'La enfermedad dice si sale con equipo; la dependencia dice con cuántos.',
+v:['tr','¿Cuántas horas lo necesita?',[['Solo de noche','Equipo binivel'],['Noche y ratos de día','Un ventilador con batería'],['Siempre','Dos ventiladores y dos cuidadores']]],
+k:['Obesidad-hipoventilación: salir con VMNI redujo la mortalidad a 3 meses.','EPOC: reevaluar a las 2–4 semanas, salvo frágiles o reingresos.','ELA: ventilador completo ya, porque pronto lo usará de día.'],
+r:'Cuidadores de dependientes: 24 h de ensayo en el hospital antes de salir.',
+q:['¿Titulación perfecta antes del alta?',['Imprescindible','Basta con estabilizar; se afina después'],1,'Síntomas, constantes y gases estables es una meta razonable.'],f:['alta']},
+
+{c:10,id:'h-seguir',t:'Seguimiento en casa',p:'287–294',i:'Clínica, fugas y curvas, en ese orden: casi todo se resuelve en los dos primeros pasos.',
+v:['st',[['1. Clínica y noche','Síntomas, gasometría, SpO₂, CO₂ transcutáneo'],['2. Fugas','Ajusta interfaz'],['3. Curvas','Obstrucción o asincronía'],['Si persiste','Poligrafía con VMNI']]],
+k:['Primera revisión antes de 3 meses; después, al menos anual.','Metas: > 4 h, IAH < 10, SpO₂ < 90 % menos del 10 % de la noche.','Con fugas, VT e IAH del equipo pierden fiabilidad.','Evento con esfuerzo: más EPAP. Sin esfuerzo: menos soporte.'],
+r:'Una PaCO₂ diurna normal no excluye hipoventilación nocturna.',
+q:['Apneas sin esfuerzo con la VMNI. ¿Qué suele ayudar?',['Bajar el soporte','Subir el soporte'],0,'Suelen deberse a hiperventilación provocada por el equipo.'],f:['fallo']},
+
+{c:10,id:'h-calidad',t:'Medir la calidad de vida',p:'295–301',i:'Los gases apenas predicen cómo se siente: hay que preguntarlo.',
+v:['vs',['Mide','Cambio que importa (EPOC)'],[['SRI','49 ítems, hecho para VMNI','Unos 5 puntos'],['SGRQ','50 ítems, EPOC y asma','4–7 unidades'],['SF-36','General, poco específico','Variable'],['MRF-28','28 ítems, validado en EPOC','5–7 puntos']]],
+k:['SRI: 0 a 100, más es mejor. SGRQ va al revés.','S3-NIV: 11 preguntas, la opción rápida para consulta.','En Duchenne el ánimo se conserva pese a la discapacidad grave.'],
+q:['Consulta de 15 minutos. ¿Cuál usas?',['S3-NIV','SF-36'],0,'Es corta y pregunta por la mascarilla.'],f:['fallo']},
+
+{c:10,id:'h-iniciar',t:'Empezar en casa',p:'302–310',i:'Igual de eficaz que en el hospital, si alguien acompaña de cerca los primeros días.',
+v:['ho','Coste de iniciar, EPOC, ensayo holandés',[['En casa',3768,'3.768 €'],['Hospital',8537,'8.537 €']]],
+k:['Solo inicio programado, no en plena descompensación.','Primera sesión siempre supervisada.','Revisión diaria: uso, fugas y obstrucción.','Debe poder quitarse la mascarilla, o tener quien lo haga.'],
+r:'Tarda más días (15,9 frente a 4,9), pero a su ritmo.',
+q:['¿Los modos automáticos evitan el acompañamiento?',['Sí','No'],1,'Son sensibles a las fugas, típicas del comienzo.'],f:['epoccron','ela']},
+
+{c:10,id:'h-tele',t:'Telemonitorización',p:'311–316',i:'Ve bien uso y fugas; todavía ve mal obstrucción y sincronía.',
+v:['vs',['Tarjeta SD','A distancia'],[['Frecuencia','En consulta','A diario'],['Curvas','Sí','No'],['Cambiar ajustes','Presencial','Remoto, según equipo'],['Detalle','Alto','Resumen']]],
+k:['Mayor beneficio en quien empieza.','EPOC: más FR y más variación de uso pueden anunciar una agudización.','Francia la financia de forma permanente desde 2023.'],
+r:'No hay algoritmo ni umbrales acordados para las alertas.',
+q:['¿Puedes diagnosticar asincronía por telemonitorización?',['Sí','No con fiabilidad'],1,'No transmite las curvas de flujo y presión.'],f:['fallo']},
+
+{c:10,id:'h-educar',t:'Enseñar y prevenir riesgos',p:'317–323',i:'La seguridad en casa es una competencia que se demuestra, no un folleto.',
+v:['st',[['Punto de partida','¿Qué sabe ya?'],['Demostrar','Con su propio equipo'],['Comprobar','Que lo haga solo'],['Escrito','Guía y teléfonos'],['Repasar','Cada 6–12 meses, según el servicio']]],
+k:['Debe saber: alarmas, batería, filtro, piel, moco e infección.','Más de 14 h al día: equipo de repuesto y batería suficiente.','Registrar a los dependientes para priorizarlos en cortes de luz.'],
+r:'Si el oxígeno que necesita cambia sin parar, puede no ser seguro en casa.',
+q:['Usuario de 16 h al día. ¿Qué no puede faltar?',['Plan de respaldo','Segundo mando'],0,'Un fallo eléctrico o mecánico le deja sin soporte vital.'],f:['alta']},
+
+{c:11,id:'o-unidad',t:'Organizar una unidad',p:'324–329',i:'No hay plantilla única: importan la competencia, el acceso y seguir al paciente hasta el final.',
+v:['st',[['Decidir','En equipo, con el paciente'],['Iniciar','Hospital, consulta o casa'],['Optimizar','Noche, gases, síntomas'],['Acompañar','Tos, movilidad, viajes'],['Cerrar','Retirada y duelo']]],
+k:['Base: médico experto, enfermería, fisioterapia respiratoria y soporte técnico.','Medir: mortalidad, incidencias y auditorías.','Los datos crecen más rápido que los equipos: hará falta análisis.'],
+r:'Ningún estudio aclara qué profesional debe hacer cada tarea.',
+q:['¿Qué dato del ventilador se asocia mejor a resultados?',['Horas de uso','VT medio'],0,'Es de los pocos con relación consistente.'],f:[]},
+
+{c:11,id:'o-coste',t:'¿Sale rentable?',p:'330–334',i:'En EPOC hipercápnica, sí: lo que cuesta el equipo se recupera evitando ingresos.',
+v:['ho','Coste por año de vida ajustado por calidad (Reino Unido)',[['Tras ingreso',13468,'13.468 €'],['Estable',32582,'32.582 €']]],
+k:['Rinde más si se inicia tras un ingreso que precisó VMNI aguda.','Contar también lo indirecto: bajas, traslados, familia.','Modos avanzados: poca ventaja económica añadida.','Dejar de fumar, vacunar y rehabilitar siguen saliendo mejor.'],
+r:'Los números no se trasladan sin más de un país a otro.',
+q:['¿En quién es más rentable?',['EPOC estable','EPOC tras ingreso con VMNI aguda'],1,'Es el grupo que más reingresa.'],f:['epoccron']}
+];
+const KEEP={eap:[4],epoc:[],nmagudo:[5],otros:[2],monitor:[3],retirada:[],extub:[],pedcron:[3],interfaz:[4],humo2:[1],boquilla:[],pared:[2,4],ela:[4],fqbqepid:[],ic:[],fallo:[1,2,3,4,5],epoccron:[5]};
+const $=i=>document.getElementById(i),by=Object.fromEntries(F.map(f=>[f.id,f]));
+const T=(x)=>by[x]?by[x].t:{asincronias:'Asincronías',hacor:'Calcular HACOR'}[x];
+const go=x=>x?`<a class="go" href="#${by[x]?'f-'+x:x}">${T(x)} ›</a>`:'';
+// curva de presión
+const wave=(ip,ep,fr,ti,r,w,h,max,sec,y0=0)=>{const N=360,per=60/fr,out=[];for(let i=0;i<=N;i++){const t=i/N*sec,q=(t-.4+per*9)%per;let p=ep;if(ip>ep){if(q<ti)p=ep+(ip-ep)*(1-Math.exp(-q/(r*.45)));else p=ep+(ip-ep)*Math.exp(-(q-ti)/.07)}else p=ep+(q<ti?-.7:.7)*Math.sin(Math.PI*(q<ti?q/ti:Math.min(1,(q-ti)/(per-ti))));out.push((i?'L':'M')+(i/N*w).toFixed(1)+' '+(y0+h-p/max*h).toFixed(1))}return out.join('')};
+$('hw').setAttribute('d',wave(14,5,16,1,.15,280,100,16,10,94));$('hw').setAttribute('transform','translate(46 0)');
+// lista
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ic='<svg width="30" height="40" viewBox="0 0 30 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="2" width="14" height="8" rx="4"/><path d="M10 10v6M10 26v5M17 21h4"/><path d="M10 16l7 5-7 5-7-5z"/><rect x="21" y="17" width="8" height="8" rx="2"/><rect x="3" y="31" width="14" height="7" rx="3.5"/></svg>';
+const list=()=>{const q=nz($('find').value.trim());let h='';G.forEach((g,i)=>{const m=F.filter(f=>f.g===i&&(!q||nz(JSON.stringify(f)).includes(q)));if(m.length)h+=`<div class="gr"><h2>${g}</h2><div class="ls">${m.map(f=>`<a href="#f-${f.id}"${f.key?' class="key"':''}><b>${f.t}</b><span>${f.s}</span>${ic}</a>`).join('')}</div></div>`});$('list').innerHTML=h||'<p style="padding:24px 0">Nada coincide. Prueba con una palabra más corta, como «fuga» o «sueño».</p>'};
+$('find').oninput=list;list();
+// flujo
+let cur,pick={};
+const li=n=>(n.d?`<p>${n.d}</p>`:'')+(n.li?`<ul>${n.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+go(n.go);
+const draw=()=>{const f=by[cur];let dead=false,h='';f.n.forEach((n,i)=>{if(i&&n.k!=='note'){const pq=f.n[i-1];h+=`<div class="dn${dead?' dim':''}"><i></i>${pq.k==='q'?`<em>${pq.w}</em>`:''}</div>`}
+const dm=dead?' dim':'';
+if(n.k==='q'){const p=pick[i];h+=`<div class="row${dm}"><div class="n ask${!dead&&p==null&&Object.keys(pick).length&&first(f,i)?' hot':''}"><b>${n.x}</b>${n.d?`<p>${n.d}</p>`:''}<div class="yn">${['Sí','No'].map(a=>`<button data-i="${i}" data-a="${a}" id="q${i}${a==='Sí'?'s':'n'}" aria-pressed="${p===a}">${a}</button>`).join('')}</div></div><div class="rt${p===n.w?' dim':''}"></div><div class="n ${n.o.k}${p===n.w?' dim':''}${p===n.r&&!dead?' hot':''}"><span style="font-size:14px;font-weight:600">${n.r}</span><b>${n.o.x}</b>${li(n.o)}</div></div>`;if(p===n.r)dead=dead||cont(f,n,i)}
+else if(n.k==='split')h+=`<div class="sp${dm}"><b>${n.x}</b><div>${n.c.map(c=>`<div class="n"><b>${c.x}</b><p>${c.d}</p>${go(c.go)}</div>`).join('')}</div></div>`;
+else if(n.k==='set')h+=`<div class="set${dm}">${n.v.map(v=>`<div><span>${v[0]}</span><b>${v[1]}</b><span>${v[2]}</span></div>`).join('')}</div>`;
+else if(n.k==='note')h+=`<div class="n note"><p>${n.x}</p></div>`;
+else h+=`<div class="n ${n.k}${dm}"><b>${n.x}</b>${li(n)}</div>`});$('fl').innerHTML=h};
+// salidas que resuelven algo y permiten seguir bajando
+const cont=(f,n,i)=>!(KEEP[f.id]||[]).includes(i);
+const first=(f,i)=>{for(let k=0;k<f.n.length;k++)if(f.n[k].k==='q'&&pick[k]==null)return k===i};
+$('fl').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a,id=b.id;pick[i]===a?delete pick[i]:pick[i]=a;draw();$(id).focus({preventScroll:true});const x=document.querySelector('.hot');if(x&&pick[i]){const r=x.getBoundingClientRect();if(r.bottom>innerHeight-10)x.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('rs').onclick=()=>{pick={};draw();scrollTo(0,0)};
+const open=id=>{cur=id;pick={};const f=by[id];$('ft').textContent=f.t;$('fs').textContent=f.s;$('fp').textContent='Manual ERS, p. '+f.pp;draw()};
+// parámetros
+let pi=0;const rg=a=>a[0]===a[1]?a[0]:a[0]+'–'+a[1];
+const par=()=>{const p=P[pi],m=a=>(a[0]+a[1])/2;$('pa').innerHTML=['Agudo','En casa'].map((t,k)=>`<button id="pa${k}" data-k="${k}" aria-pressed="${p.a===1-k}">${t}</button>`).join('');$('pc').innerHTML=P.map((q,i)=>q.a===p.a?`<button id="p${i}" data-p="${i}" aria-pressed="${i===pi}">${q.n}</button>`:'').join('');
+$('pn').textContent=p.n;const w=$('ps').clientWidth||330,h=250,L=30,ma=32,y=v=>8+(h-30)*(1-v/ma);
+const i1=p.io||p.eo?m(p.ii):p.ii[0],e1=p.io||p.eo?m(p.ei):p.ei[0];
+const has=p.io||p.eo||p.ii[0]!==p.ii[1],i2=m(p.io||[p.ii[1],p.ii[1]]),e2=m(p.eo||[p.ei[1],p.ei[1]]);
+let s='';for(let v=0;v<=30;v+=10)s+=`<path d="M${L} ${y(v)}H${w}" stroke="#1d5d5e"/><text x="${L-6}" y="${y(v)+5}" text-anchor="end" fill="#b4d8d2" font-size="14">${v}</text>`;
+s+=`<g transform="translate(${L} 8)">`+(has?`<path d="${wave(i2,e2,p.fr,p.ti,p.r,w-L,h-30,ma,9)}" fill="none" stroke="#ff9a6b" stroke-width="3" stroke-dasharray="7 5"/>`:'')+`<path d="${wave(i1,e1,p.fr,p.ti,p.r,w-L,h-30,ma,9)}" fill="none" stroke="#8be3d4" stroke-width="4" stroke-linejoin="round"/></g><text x="${w-2}" y="${h-3}" text-anchor="end" fill="#b4d8d2" font-size="14">cmH₂O · 9 segundos · esquema</text>`;
+$('ps').setAttribute('viewBox',`0 0 ${w} ${h}`);$('ps').innerHTML=s;$('ko').hidden=!has;
+const bar=(n,a,o)=>{if(o&&o+''===a+'')o=0;return`<div class="br"><b>${n}</b><div class="tr"><i style="left:${a[0]/ma*100}%;width:${(a[1]-a[0])/ma*100}%"></i>${o?`<i class="o" style="left:${o[0]/ma*100}%;width:${(o[1]-o[0])/ma*100}%"></i>`:''}</div><small>${rg(a)}${o?' → '+rg(o):''} cmH₂O</small></div>`};
+$('pb').innerHTML=p.cp?bar('CPAP',p.ei):bar('IPAP',p.ii,p.io)+bar('EPAP',p.ei,p.eo);$('pv').innerHTML=p.v.map(v=>`<div><span>${v[0]}</span><b>${v[1]}</b></div>`).join('');$('pk').innerHTML=p.c+go(p.go);$('pp').textContent='Manual ERS, p. '+p.p};
+$('v-parametros').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)pi=+b.dataset.p;else pi=P.findIndex(q=>q.a===1-b.dataset.k);const x=$('pc').scrollLeft;par();$('pc').scrollLeft=b.dataset.p?x:0;$(b.id).focus({preventScroll:true})};
+const ro=new ResizeObserver(()=>{if(!$('v-parametros').hidden)par()});ro.observe($('v-parametros'));
+// asincronías
+$('as').innerHTML=A.map(a=>{const W=420,s=W/8,vp=t=>{let p=0;for(const[x,d,r]of a.v){if(t>=x&&t<x+d)p=1-Math.exp(-(t-x)/(r*.45));else if(t>=x+d)p=Math.max(p,(1-Math.exp(-d/(r*.45)))*Math.exp(-(t-x-d)/.07))}return p},ep=t=>{for(const[x,d]of a.e)if(t>=x&&t<x+d)return Math.sin(Math.PI*(t-x)/d);return 0};let v='',e='';for(let i=0;i<=420;i++){const t=i/s;v+=(i?'L':'M')+i+' '+(92-vp(t)*52).toFixed(1);e+=(i?'L':'M')+i+' '+(132+ep(t)*32).toFixed(1)}
+return`<article><svg viewBox="0 0 420 176" role="img" aria-label="${a.n}: ${a.d}"><rect x="${a.m[0]*s}" y="28" width="${(a.m[1]-a.m[0])*s}" height="142" fill="#ff7a45" opacity=".38"/><path d="${v}" fill="none" stroke="#8be3d4" stroke-width="3.5" stroke-linejoin="round"/><path d="${e}" fill="none" stroke="#fff" stroke-width="3"/><text x="10" y="21" fill="#8be3d4" font-size="16">Ventilador</text><text x="10" y="122" fill="#fff" font-size="16">Esfuerzo del paciente</text></svg><div class="b"><h3>${a.n}</h3><p>${a.d}</p><div class="cf"><div><b>Por qué</b><ul>${a.ca.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b>Qué hacer</b><ul>${a.fx.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>${a.nt?`<p style="font-size:15px;margin:10px 0 0">${a.nt}</p>`:''}<p class="pp" style="margin:8px 0 0">Manual ERS, p. ${a.p}</p></div></article>`}).join('');
+// HACOR
+let hv='h',hs={};const hac=()=>{const t=H[hv];$('hv').innerHTML=Object.keys(H).map(k=>`<button id="h-${k}" data-v="${k}" aria-pressed="${k===hv}">${H[k].n}</button>`).join('');$('hc').innerHTML=t.v.map((v,i)=>`<fieldset><legend>${v[0]}</legend><div class="op">${v[1].map((o,j)=>`<button id="h${i}-${j}" data-i="${i}" data-j="${j}" aria-pressed="${hs[i]===j}">${o[0]}</button>`).join('')}</div></fieldset>`).join('');
+const n=Object.keys(hs).length,s=t.v.reduce((a,v,i)=>a+(hs[i]==null?0:v[1][hs[i]][1]),0),hi=s>5;$('hr').className='hr'+(hi?' x':'');$('hr').innerHTML=`<b>${s}</b><p>${hi?t.hi:n<5?`Faltan ${5-n} de 5 datos. Por encima de 5 puntos, riesgo alto.`:t.lo}</p>`;$('hs').textContent=`Puntuación de 0 a ${t.max}. Tabla: ${t.src}. El manual recoge el corte > 5 (p. 37 y 128).`};
+$('v-hacor').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){if(b.dataset.v!==hv){hv=b.dataset.v;hs={}}}else{const i=b.dataset.i,j=+b.dataset.j;hs[i]===j?delete hs[i]:hs[i]=j}hac();$(b.id).focus({preventScroll:true})};
+// casos
+let qa={};const quiz=()=>{const n=Object.keys(qa).length,ok=Object.keys(qa).filter(i=>Q[i].a===qa[i]).length;$('sc').textContent=n?`${ok} aciertos de ${n} respondidos`:'Elige una respuesta en cada caso';$('qz').innerHTML=Q.map((q,i)=>{const r=qa[i];return`<article><p>${q.c}</p><b>${q.q}</b><div class="o">${q.o.map((o,j)=>`<button id="c${i}-${j}" data-i="${i}" data-j="${j}"${r!=null?` aria-disabled="true" class="${j===q.a?'y':j===r?'z':''}"`:''}>${o}</button>`).join('')}</div>${r!=null?`<div class="ex"><b>${r===q.a?'Correcto.':'La mejor opción es: '+q.o[q.a]+'.'}</b> ${q.e} <span class="pp">(p. ${q.p})</span>${go(q.go)}</div>`:''}</article>`}).join('')};
+$('qz').onclick=e=>{const b=e.target.closest('button');if(!b||qa[b.dataset.i]!=null)return;qa[b.dataset.i]=+b.dataset.j;quiz();$(b.id).focus({preventScroll:true})};$('qr').onclick=()=>{qa={};quiz();scrollTo(0,0)};
+
+const sb=Object.fromEntries(S.map(x=>[x.id,x]));let seen={};try{seen=JSON.parse(localStorage.getItem('vmni-fichas')||'{}')||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem('vmni-fichas',JSON.stringify(seen))}catch(e){}};
+const caps=()=>{const q=nz($('fl2').value.trim()),n=S.filter(x=>seen[x.id]!=null).length;$('pgt').textContent=n?`${n} de ${S.length} fichas con la pregunta respondida`:'Cada ficha acaba con una pregunta. Al responderla, queda marcada.';$('pgb').style.width=n/S.length*100+'%';
+let h='';for(const c of C){const m=S.filter(x=>x.c===c.n&&(!q||nz(JSON.stringify(x)).includes(q)));if(m.length)h+=`<div class="gr ca"><h2><i>${c.n}</i>${c.t}<small>${m.length===1?'1 ficha':m.length+' fichas'}</small></h2><div class="tl">${m.map(x=>`<a href="#t-${x.id}"${seen[x.id]!=null?' class="ok"':''}><u></u>${x.t}<span>p. ${x.p}</span></a>`).join('')}</div></div>`}$('caps').innerHTML=h||'<p style="padding:24px 0">Nada coincide. Prueba con una palabra más corta.</p>'};$('fl2').oninput=caps;
+const fmt=(x,s)=>x.toFixed(s<.1?2:s<1?1:0).replace('.',',');
+const zn=(v,x)=>v.z.find(z=>x>=z[0]&&x<z[1])||(x===v.b&&v.z[v.z.length-1][1]===x?v.z[v.z.length-1]:v.z.find(z=>x===z[1]));
+const per='<path d="M9 1a5 5 0 1 1 0 10A5 5 0 0 1 9 1zM2 16q0-3 3-3h8q3 0 3 3v8h-3v9H5v-9H2z"/>';
+const R={st:v=>`<div class="st">${v.map((x,i)=>(i?'<div class="ar"></div>':'')+`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`,
+tl:v=>`<div class="tml">${v.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`,
+vs:(h,r)=>`<div class="vs2"><div class="hd">${h.map(x=>`<span>${x}</span>`).join('')}</div>${r.map(x=>`<div><em>${x[0]}</em><span class="ce">${x[1]}</span><span class="ce">${x[2]}</span></div>`).join('')}</div>`,
+tr:(q,r)=>`<b class="h">${q}</b><div class="tr2">${r.map(x=>`<div><b>${x[0]}</b><i></i><span>${x[1]}</span></div>`).join('')}</div>`,
+ho:(t,r)=>{const m=Math.max(...r.map(x=>x[1]));const pc=r.every(x=>x[2].includes('%'));return`<b class="h">${t}</b><div class="ho">${r.map(x=>`<div><span>${x[0]}<b>${x[2]}</b></span><i style="width:${x[1]/(pc?100:m)*100}%"></i></div>`).join('')}</div>`},
+do:(r,n)=>`<div class="dts">${r.map(x=>`<div><p><b>${x[0]}</b> ${x[1]}</p><div>${Array.from({length:x[0]},(_,i)=>`<svg viewBox="0 0 18 34"${i<(x[2]||1)?' class="on"':''} aria-hidden="true">${per}</svg>`).join('')}</div></div>`).join('')}</div><p style="font-size:14.5px;margin-top:12px;color:#cdebe6">${n}</p>`,
+sc:v=>{const st=v.b-v.a<1?.01:v.b-v.a<10?.5:1,w=x=>(x-v.a)/(v.b-v.a)*100,x0=(v.z[0][0]+v.z[0][1])/2;return`<div class="esc"><output id="so" for="sr"></output><div class="bar">${v.z.map(z=>`<i class="${z[3]}" style="left:${w(z[0])}%;width:${w(z[1])-w(z[0])}%"></i>`).join('')}</div><input type="range" id="sr" min="${v.a}" max="${v.b}" step="${st}" value="${x0}" aria-label="${v.u}"><div class="ax"><span>${fmt(v.a,st)}</span><span>${v.u}</span><span>${fmt(v.b,st)}</span></div><div class="zl">${v.z.map(z=>`<span><i class="${z[3]}"></i><span style="display:block">${fmt(z[0],st)}–${fmt(z[1],st)}: ${z[2]}</span></span>`).join('')}</div></div>`},
+ba:(a,b,c)=>`<div class="bal"><svg viewBox="0 0 440 190" aria-hidden="true"><path d="M220 46l-26 128h52z" fill="#8be3d4"/><rect x="160" y="172" width="120" height="12" rx="4" fill="#8be3d4"/><g id="bm" style="transform-origin:220px 46px"><rect x="60" y="40" width="320" height="12" rx="6" fill="#fff"/><g id="pa1" class="pan" style="transform-origin:78px 46px"><path d="M78 46l-34 54h68z" fill="none" stroke="#fff" stroke-width="3"/><path d="M34 100h88q-8 26-44 26t-44-26z" fill="#ff9a6b"/></g><g id="pa2" class="pan" style="transform-origin:362px 46px"><path d="M362 46l-34 54h68z" fill="none" stroke="#fff" stroke-width="3"/><path d="M318 100h88q-8 26-44 26t-44-26z" fill="#cdf5ec"/></g></g><circle cx="220" cy="46" r="11" fill="#ff9a6b"/></svg><div class="d"><span><b>${a[0]}</b>${a[1]}</span><span style="text-align:right"><b>${b[0]}</b>${b[1]}</span></div><label for="sr" style="display:block;margin-top:12px">Mueve la carga respiratoria</label><input type="range" id="sr" min="0" max="100" value="78"><p id="so"></p><p style="font-weight:400;font-size:15.5px;margin-top:2px">${c}</p></div>`};
+const live=x=>{const r=$('sr');if(!r)return;const f=()=>{const n=+r.value;if(x.v[0]==='sc'){const v=x.v[1],st=+r.step,z=zn(v,n);$('so').innerHTML=`<b>${fmt(n,st)}</b><span>${z?z[2]:'Fuera de los rangos que marca el manual'}</span>`}else{const g=(50-n)*.3;$('bm').style.transform=`rotate(${g}deg)`;$('pa1').style.transform=$('pa2').style.transform=`rotate(${-g}deg)`;$('so').textContent=n>58?'Hipoventila: sube el CO₂. La VMNI descarga este lado.':n>42?'En el límite: una infección lo rompe.':'Compensado: ventila sin ayuda.'}};r.oninput=f;f()};
+let ct;const tema=id=>{ct=id;const x=sb[id],i=S.indexOf(x),c=C[x.c-1],a=seen[id],u=S[i-1],d=S[i+1];$('tc').textContent=`Capítulo ${c.n}. ${c.t}`;$('tt').textContent=x.t;
+$('tp').innerHTML=`<p class="idea">${x.i}</p><div class="vz">${R[x.v[0]](...x.v.slice(1))}</div><ul class="keys">${x.k.map(y=>`<li><span>${y}</span></li>`).join('')}</ul>${x.r?`<div class="ojo"><b>Ojo.</b> ${x.r}</div>`:''}<div class="ask2" id="aq"></div>${(x.f||[]).length?`<div><b style="font-weight:600">Llévalo a la práctica</b><div class="fls">${x.f.map(go).join('')}</div></div>`:''}<p class="pp">Manual ERS, p. ${x.p}</p>`;preg();live(x);
+$('pn2').innerHTML=(u?`<a href="#t-${u.id}"><small>‹ Anterior</small>${u.t}</a>`:'')+(d?`<a href="#t-${d.id}"><small>Siguiente ›</small>${d.t}</a>`:'<a href="#libro"><small>Fin del libro</small>Volver al índice</a>')};
+const preg=()=>{const x=sb[ct],a=seen[ct],q=x.q;$('aq').innerHTML=`<b>${q[0]}</b><div class="o">${q[1].map((o,j)=>`<button id="r${j}" data-j="${j}"${a!=null?` class="${j===q[2]?'y':j===a?'z':''}"`:''}>${o}</button>`).join('')}</div>${a!=null?`<p aria-live="polite"><b style="font-weight:600">${a===q[2]?'Correcto.':'No es la mejor opción.'}</b> ${q[3]}</p>`:''}`};
+$('tp').onclick=e=>{const b=e.target.closest('#aq button');if(!b)return;seen[ct]=+b.dataset.j;keep();preg();$(b.id).focus({preventScroll:true})};
+// rutas
+const V=['libro','flujos','parametros','asincronias','hacor','casos'];
+const route=()=>{let h=location.hash.slice(1),f=h.startsWith('f-')&&by[h.slice(2)];const tm=h.startsWith('t-')&&sb[h.slice(2)];if(!f&&!tm&&!V.includes(h))h='libro';if(f)open(f.id);if(tm)tema(tm.id);if(h==='libro')caps();$('v-tema').hidden=!tm;for(const v of V)$('v-'+v).hidden=!!(f||tm)||v!==h;$('v-flujo').hidden=!f;for(const a of $('nav').children){const on=a.hash==='#'+(f?'flujos':tm?'libro':h);if(on)a.parentNode.scrollLeft=a.offsetLeft-60;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}if(h==='parametros')par();scrollTo(0,0)};
+addEventListener('hashchange',route);hac();quiz();route();
+}</script><script data-goatcounter="https://mundoemergencia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
