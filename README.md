@@ -38,7 +38,7 @@ Otros módulos:
 
 Resúmenes interactivos de los dos libros de referencia (redacción y esquemas propios; no sustituyen a los originales):
 - **ERS Practical Handbook of Noninvasive Ventilation**, 2.ª ed., 2026 (49 fichas, 29 flujogramas, parámetros, asincronías, HACOR y casos): https://drcarlosviru-hash.github.io/simulador-vmni/libro-ers.html
-- **Manual de Ventilación no Invasiva en la Insuficiencia Respiratoria Aguda**, coord. J. M. Carratalá Perales, 2017 (11 capítulos, figuras interactivas, test y lectura crítica): https://drcarlosviru-hash.github.io/simulador-vmni/manual-vni.html
+- **Manual de Ventilación no Invasiva en la Insuficiencia Respiratoria Aguda**, coord. J. M. Carratalá Perales, 2017 (11 capítulos, 12 resúmenes visuales en láminas, figuras interactivas, test y lectura crítica): https://drcarlosviru-hash.github.io/simulador-vmni/manual-vni.html
 
 ## Qué incluye
 
