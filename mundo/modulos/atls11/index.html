@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLS 11.ª edición: libro interactivo</title>
+<meta name="claude:search" content="Libro de estudio interactivo en español del curso ATLS 11.ª edición de soporte vital avanzado en trauma. Tiene resúmenes de los 24 capítulos, modo podcast que lee los capítulos y hace preguntas en voz alta, el algoritmo xABCDE paso a paso, animaciones de mecanismos, casos clínicos con decisiones, calculadoras, examen tipo test y fichas de repaso. Diseño rojo y blanco tipo sala de trauma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f2,#121417);--card:light-dark(#fff,#1c1f24);--ink:light-dark(#16181c,#eceae7);--mute:light-dark(#5d6168,#a3a7ad);--line:light-dark(#e2ddd8,#2d3138);--red:#b3122d;--red2:light-dark(#fbe7ea,#3a1219);--cy:light-dark(#05849e,#3fc8e4);--cy2:light-dark(#e2f5f9,#0e2c33);--ok:light-dark(#1d7a3e,#58c98a);--ko:light-dark(#b3122d,#ff6b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,5vw,40px)}h3{font-size:22px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
+.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:6px}
+.top a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:600;flex:none}
+.top a.on{background:#fff;color:var(--red)}
+.brand{font-family:"Barlow Condensed";font-size:22px;margin-right:6px;flex:none}
+</style>
+<nav class="top"><div class="wrap" id="nav">
+<span class="brand">ATLS 11</span>
+<a href="#inicio">Inicio</a><a href="#libro">Libro</a><a href="#podcast">Podcast</a><a href="#xabcde">xABCDE</a><a href="#videos">Animaciones</a><a href="#casos">Casos</a><a href="#examen">Examen</a><a href="#fichas">Fichas</a><a href="#calc">Calculadoras</a><a href="#tablas">Tablas</a><a href="#claves">Claves para aprobar</a><a href="#curso">Día del curso</a>
+</div></nav>
+
+<style>
+.view{display:none;padding:24px 0 60px}.view.on{display:block}
+.hero{background:var(--red);color:#fff;padding:28px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{max-width:60ch;font-size:18px}
+.mon{background:#0c0f12;border-radius:16px;padding:14px;color:#9ff0a8;font-family:"Barlow Condensed";box-shadow:0 10px 30px #0006}
+.mon svg{width:100%;height:auto;display:block}
+.vit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.vit div{background:#151a1f;border-radius:10px;padding:8px}.vit b{display:block;font-size:30px;line-height:1}.vit small{color:#8a9299;font-family:Barlow}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;display:block}
+.tile h3{color:var(--red)}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--cy);width:0}
+.plan{display:grid;gap:8px}
+.plan div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.plan b{color:var(--red);font-family:"Barlow Condensed";font-size:20px}
+</style>
+<section class="view" id="v-inicio">
+<div class="hero" style="margin-top:-24px"><div class="wrap">
+<div>
+<h1>Domina el ATLS 11.ª edición antes de pisar el curso</h1>
+<p>Resumen en español de los 24 capítulos del manual, el nuevo algoritmo <b>xABCDE</b>, animaciones de los mecanismos que matan, casos con decisiones, examen tipo test y calculadoras de cabecera.</p>
+<p style="font-size:15px;opacity:.9">Resumen propio basado en el Manual del Curso ATLS 11.ª ed. (American College of Surgeons, 2025). Usa tu manual para ver las figuras clínicas que se indican. <a href="../../index.html" style="color:#fff">← Volver a Mundo Emergencia</a></p>
+</div>
+<div class="mon" aria-label="Monitor animado de constantes">
+<svg viewBox="0 0 600 120" id="ecg"><polyline id="ecgL" fill="none" stroke="#5cf07a" stroke-width="3" points=""/></svg>
+<div class="vit"><div>FC<b id="m1">128</b><small>lpm</small></div><div>PAS<b id="m2" style="color:#ff6b7f">84</b><small>mm Hg</small></div><div>SpO₂<b id="m3" style="color:#7fd8ff">89</b><small>%</small></div><div>IS<b id="m4" style="color:#ffd36b">1,5</b><small>FC/PAS</small></div></div>
+</div>
+</div></div>
+<div class="wrap" style="margin-top:24px">
+<h2>Tu progreso</h2>
+<div class="prog"><i id="progBar"></i></div><p id="progTxt" style="color:var(--mute)"></p>
+<h2 style="margin-top:22px">Cómo usarlo</h2>
+<div class="grid3">
+<a class="tile" href="#libro"><h3>1. Lee el libro</h3>Cada capítulo: idea central, puntos clave, números que caen en examen y errores típicos. Márcalo como estudiado.</a>
+<a class="tile" href="#videos"><h3>2. Mira las animaciones</h3>Neumotórax a tensión, taponamiento, torniquete, pelvis, embarazo y herniación: el mecanismo en movimiento.</a>
+<a class="tile" href="#casos"><h3>3. Resuelve los casos</h3>Eres el líder del equipo. Cada decisión tiene consecuencia y explicación, con animaciones.</a>
+<a class="tile" href="#examen"><h3>4. Examínate</h3>Preguntas tipo test con explicación. Repite hasta superar el 90 %.</a>
+</div>
+<h2 style="margin-top:26px">Plan de 7 días</h2>
+<div class="plan" id="plan"></div>
+</div>
+</section>
+
+<style>
+.chapters{display:grid;gap:10px}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.ch summary{cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;list-style:none;min-height:56px}
+details.ch summary::-webkit-details-marker{display:none}
+.num{font-family:"Barlow Condensed";font-size:26px;color:var(--red);width:38px;flex:none;text-align:center}
+.ch .done{margin-left:auto;font-size:14px;color:var(--ok);flex:none}
+.chb{padding:0 16px 16px}
+.idea{background:var(--red2);border-left:4px solid var(--red);padding:10px 14px;border-radius:8px;font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.cols h4{margin:.2em 0;font-size:15px;color:var(--cy)}
+.cols ul{margin:0;padding-left:18px}.cols li{margin:4px 0}
+.nums li{font-weight:500}
+.err h4{color:var(--ko)!important}
+.secs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.secs button.on{background:var(--ink);color:var(--bg)}
+input.search{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:16px}
+figure.fg{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure.fg img{width:100%;height:auto;display:block;background:#fff;max-height:460px;object-fit:contain}
+figure.fg figcaption{padding:8px 12px;font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-libro"><div class="wrap">
+<h2>El libro, capítulo a capítulo</h2>
+<p style="color:var(--mute)">Toca un capítulo para abrirlo. Las tres secciones del manual: evaluación y reanimación (1–15), temas transversales (16–20) y lesiones específicas (21–24).</p>
+<input class="search" id="q" placeholder="Buscar: torniquete, TXA, quemadura, embarazo…" aria-label="Buscar en el libro">
+<div class="secs" id="secs"></div>
+<div class="chapters" id="chs"></div>
+</div></section>
+
+<style>
+.pod{background:#0e1114;color:#fff;border-radius:18px;padding:18px}
+.pod .now{font-family:"Barlow Condensed";font-size:clamp(26px,5vw,38px);line-height:1.1;min-height:2.2em}
+.pod .say{font-size:19px;min-height:5.5em;color:#cfd6dd;margin:8px 0 14px}
+.pod .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pod .big button{min-height:76px;font-size:20px;font-weight:700;background:#1c2229;color:#fff;border-color:#333}
+.pod .big button.pri{background:var(--red);border-color:var(--red)}
+.pod .cd{font-family:"Barlow Condensed";font-size:64px;color:#ffd36b;text-align:center;min-height:1em}
+.popts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.popts label{display:block;font-size:14px;color:var(--mute)}
+.popts select,.popts input[type=range]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 10px}
+.chpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chpick label{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;min-height:40px}
+</style>
+<section class="view" id="v-podcast"><div class="wrap">
+<h2>Modo podcast: escucha y responde</h2>
+<p style="color:var(--mute)">Te leo los capítulos en voz alta. Después de cada capítulo te hago sus preguntas: respóndelas en voz alta durante el silencio y luego te digo la correcta y por qué. Pensado para usarlo con manos libres. Conduce con el móvil fijo en el soporte y configúralo antes de arrancar.</p>
+<div class="pod" style="margin-bottom:16px">
+<div class="now" id="aNow">Audio del capítulo (recomendado para conducir)</div>
+<p style="color:#cfd6dd;margin:6px 0 12px">Grabado como archivo de audio: funciona en cualquier móvil y con los controles del coche o los auriculares. Tras cada pregunta suena un pitido, tienes 8 segundos para responder en voz alta, suena otro pitido y escuchas la respuesta. Reproduce en orden los capítulos marcados abajo.</p>
+<audio id="pAud" controls preload="none" style="width:100%"></audio>
+<div class="big" style="margin-top:10px"><button id="aPrev">⏮ Capítulo</button><button class="pri" id="aPlay">▶ Escuchar</button><button id="aNext">Capítulo ⏭</button></div>
+</div>
+<h3>Alternativa: voz del propio móvil</h3>
+<p style="color:var(--mute);font-size:15px">Suena más natural si tu móvil tiene voces en español instaladas, y permite ajustar el silencio y la velocidad. Si no suena, usa el audio de arriba.</p>
+<div class="pod">
+<div class="now" id="pNow">Elige capítulos y pulsa Reproducir</div>
+<div class="say" id="pSay"></div>
+<div class="cd" id="pCd"></div>
+<div class="big"><button id="pPrev" aria-label="Bloque anterior">⏮ Atrás</button><button class="pri" id="pPlay">▶ Reproducir</button><button id="pNext" aria-label="Siguiente bloque">Saltar ⏭</button></div>
+</div>
+<div class="popts">
+<div><label for="pMode">Contenido</label><select id="pMode"><option value="both">Capítulo + preguntas</option><option value="read">Solo lectura del capítulo</option><option value="quiz">Solo preguntas</option></select></div>
+<div><label for="pWait">Silencio para responder: <span id="pWaitV">8</span> s</label><input type="range" id="pWait" min="3" max="20" value="8"></div>
+<div><label for="pRate">Velocidad de voz: <span id="pRateV">1,0</span>×</label><input type="range" id="pRate" min="0.7" max="1.5" step="0.1" value="1"></div>
+<div><label for="pVoice">Voz</label><select id="pVoice"><option value="">Voz en español por defecto</option></select></div>
+</div>
+<div class="secs"><button id="pAll">Marcar todos</button><button id="pNone">Desmarcar todos</button><button id="pS1">Sección I (1–15)</button></div>
+<div class="chpick" id="pChs"></div>
+<p id="pWarn" style="color:var(--mute);font-size:14px">Si no oyes nada, sube el volumen multimedia y comprueba que el modo silencio está desactivado. En iPhone la lectura puede pararse si bloqueas la pantalla: mantenla encendida.</p>
+</div></section>
+
+<style>
+.algo{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px}
+.steps{display:grid;gap:8px}
+.steps button{text-align:left;display:flex;gap:12px;align-items:center;font-weight:600}
+.steps button b{font-family:"Barlow Condensed";font-size:30px;width:34px;color:var(--red)}
+.steps button.on{background:var(--red);color:#fff;border-color:var(--red)}.steps button.on b{color:#fff}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pane .big{font-family:"Barlow Condensed";font-size:72px;color:var(--red);line-height:.9}
+.pane ul{padding-left:18px}
+@media(max-width:700px){.algo{grid-template-columns:1fr}.steps{grid-template-columns:repeat(6,minmax(0,1fr))}.steps button{justify-content:center;padding:6px}.steps button span{display:none}}
+</style>
+<section class="view" id="v-xabcde"><div class="wrap">
+<h2>xABCDE: la secuencia que lo ordena todo</h2>
+<p style="color:var(--mute)">Novedad de la 11.ª edición: la <b>x</b> va primero. Trata lo que mata primero; no necesitas un diagnóstico para empezar a tratar. Reevalúa tras cada intervención y ante cualquier cambio.</p>
+<div class="algo"><div class="steps" id="steps"></div><div class="pane" id="stepPane"></div></div>
+</div></section>
+
+<style>
+.player{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:22px}
+.player .stage{background:#0e1114;position:relative}
+.player svg{width:100%;height:auto;display:block}
+.player .cap{background:#000;color:#fff;padding:12px 16px;font-size:17px;font-weight:500;min-height:76px}
+.ctrl{display:flex;gap:10px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--red)}
+.vtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.vtabs button{flex:none}.vtabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.lab{font:600 15px Barlow;fill:#fff}
+</style>
+<section class="view" id="v-videos"><div class="wrap">
+<h2>Animaciones: el mecanismo en movimiento</h2>
+<p style="color:var(--mute)">Dale a reproducir o arrastra la barra. Las animaciones son esquemas pensados para entender el mecanismo; debajo tienes qué figura buscar en tu manual.</p>
+<div class="tile" style="margin-bottom:16px"><h3>Vídeos reales grabados con pacientes simulados</h3><p>Los vídeos más realistas y fiables son los oficiales del curso, grabados por el American College of Surgeons para la 11.ª edición: revisión primaria, dinámica de equipo, aplicación de torniquete, ventilación con bolsa-mascarilla, mascarilla laríngea y revisión secundaria. Los tienes en la plataforma online (LMS) a la que te da acceso tu sede al matricularte. Son obligatorios antes del curso.</p><p class="src"><a href="https://www.facs.org/media/l0un5o05/atls-11-required-videos-and-modules.pdf" target="_blank" rel="noopener">Lista oficial de vídeos y módulos del ATLS 11 (ACS, PDF)</a> · <a href="https://www.stopthebleed.org/" target="_blank" rel="noopener">Stop the Bleed: formación en torniquete y empaquetado</a></p></div>
+<div class="vtabs" id="vtabs"></div>
+<div class="player"><div class="stage"><svg id="anim" viewBox="0 0 800 450" role="img" aria-label="Animación"></svg><div class="cap" id="acap"></div></div>
+<div class="ctrl"><button class="pri" id="aplay">▶ Reproducir</button><input type="range" id="aseek" min="0" max="1000" value="0" aria-label="Posición"><span id="atime" style="color:var(--mute);font-size:14px"></span></div></div>
+<div id="afig"></div>
+</div></section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:block;width:100%}
+.case h3{color:var(--red)}.case small{color:var(--mute)}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.vitals{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vitals span{background:#0e1114;color:#9ff0a8;border-radius:8px;padding:6px 10px;font-family:"Barlow Condensed";font-size:20px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,var(--card))}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--cy2);display:none}
+.fb.on{display:block}
+.stepn{color:var(--mute);font-size:14px}
+</style>
+<section class="view" id="v-casos"><div class="wrap">
+<h2>Casos clínicos: tú lideras el equipo</h2>
+<div id="caseArea"></div>
+</div></section>
+
+<style>
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:860px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.score{font-family:"Barlow Condensed";font-size:64px;color:var(--red)}
+</style>
+<section class="view" id="v-examen"><div class="wrap">
+<h2>Examen tipo test</h2>
+<p style="color:var(--mute)">El examen escrito del curso es tipo test. Aquí las preguntas se barajan; cada respuesta trae su explicación.</p>
+<div class="secs"><button class="pri" id="qStart">Empezar 20 preguntas</button><button id="qAll">Todas las preguntas</button><button id="qFail">Repasar mis fallos</button></div>
+<div id="qArea"></div>
+</div></section>
+
+<style>
+.card3{perspective:1000px;max-width:620px;margin:0 auto}
+.flip{position:relative;min-height:260px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:600}
+.front{background:var(--red);color:#fff}.back{background:var(--card);border:2px solid var(--red);transform:rotateY(180deg);font-weight:500;font-size:18px}
+.fnav{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+</style>
+<section class="view" id="v-fichas"><div class="wrap">
+<h2>Fichas de memoria</h2>
+<p style="color:var(--mute)">Toca la tarjeta para girarla. Marca las que ya sabes para que salgan menos.</p>
+<div class="card3"><div class="flip" id="flip"><div class="face front" id="ff"></div><div class="face back" id="fb"></div></div></div>
+<div class="fnav"><button id="fPrev">← Anterior</button><button id="fNo">Repasar</button><button class="pri" id="fYes">La sé ✓</button><button id="fNext">Siguiente →</button></div>
+<p id="fCount" style="text-align:center;color:var(--mute)"></p>
+</div></section>
+
+<style>
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.calc h3{color:var(--red)}
+.calc label{display:block;margin:8px 0 2px;font-size:14px;color:var(--mute)}
+.calc input,.calc select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
+.out{margin-top:12px;background:var(--cy2);border-radius:10px;padding:12px;font-weight:500}
+.out b{font-family:"Barlow Condensed";font-size:28px;color:var(--cy)}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0}.chk input{width:22px;height:22px;min-height:0}
+</style>
+<section class="view" id="v-calc"><div class="wrap">
+<h2>Calculadoras de cabecera</h2>
+<p style="color:var(--mute)">Herramientas de estudio basadas en las cifras del manual. Para la práctica real, sigue los protocolos de tu centro.</p>
+<div class="calcs" id="calcs"></div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;margin:8px 0 22px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+th{background:var(--red);color:#fff;font-weight:600}
+.mn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:22px}
+.mn div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mn h3{color:var(--red)}
+.mn p{margin:4px 0}.mn b{color:var(--cy);font-size:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="view" id="v-tablas"><div class="wrap" id="tablas"></div></section>
+
+<style>
+.src{font-size:14px;color:var(--mute)}.src a{color:var(--cy)}
+.keyl{display:grid;gap:10px;counter-reset:k}
+.keyl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 58px;position:relative}
+.keyl div::before{counter-increment:k;content:counter(k);position:absolute;left:14px;top:8px;font-family:"Barlow Condensed";font-size:34px;color:var(--red)}
+.keyl b{display:block;font-size:17px}
+</style>
+<section class="view" id="v-claves"><div class="wrap" id="claves"></div></section>
+
+<section class="view" id="v-curso"><div class="wrap" id="curso"></div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('atls11_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('atls11_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- FIGURAS DEL MANUAL ---------- */
+const FIG={
+torniquete:'Torniquete de extremidad aplicado sobre piel, 5–8 cm por encima de la herida y nunca sobre una articulación. Se aprieta hasta que deja de sangrar y desaparece el pulso distal.',
+neumo_simple:'Neumotórax simple: borde pleural visible (flecha) sin desplazamiento del mediastino.',
+neumo_tension_rx:'Neumotórax a tensión: el aire empuja el mediastino y la tráquea hacia el lado sano. En la vida real NO esperes a esta radiografía: el diagnóstico es clínico.',
+neumo_abierto:'Neumotórax abierto (herida soplante): el aire entra por la pared en lugar de por la vía aérea. Apósito oclusivo y tubo de tórax.',
+volet:'Tórax inestable (volet costal): el segmento se hunde en inspiración y sale en espiración (movimiento paradójico). Lo grave es la contusión pulmonar debajo.',
+agujas:'Los dos puntos de descompresión con aguja: 2.º espacio intercostal en la línea medioclavicular, o a nivel del pliegue inframamario entre las líneas axilares anterior y media.',
+taponamiento:'Taponamiento cardíaco: sangre en el pericardio que comprime el corazón; en la ecografía (C) se ve el líquido pericárdico.',
+sangrado5:'"Uno en el suelo y cuatro más": sangrado externo, tórax, peritoneo, retroperitoneo/pelvis y huesos largos.',
+pelvis_abierta:'Fractura pélvica en "libro abierto": al aumentar el diámetro, el volumen pélvico crece y cabe mucha más sangre.',
+pelvis_binder:'El cinturón pélvico, centrado en los trocánteres mayores, cierra la pelvis y reduce el volumen donde sangrar.',
+pelvis_rotacion:'Juntar y atar los pies con rotación interna de las caderas ayuda a cerrar la pelvis.',
+io_sitios:'Puntos de acceso intraóseo: húmero proximal, tibia proximal y distal, fémur distal (en niños).',
+io_tibia:'Acceso intraóseo en la tibia proximal, 1–3 cm por debajo de la tuberosidad, en la cara medial plana.',
+herniacion:'Tipos de herniación cerebral. La uncal comprime el III par: pupila dilatada del mismo lado y debilidad del lado contrario.',
+nueves_adulto:'Regla de los nueves en el adulto.',
+nueves_nino:'Regla de los nueves en el niño: la cabeza pesa más y las piernas menos.',
+quem_2:'Quemadura de espesor parcial (2.º grado): afecta a la dermis, roja, húmeda, dolorosa, con ampollas.',
+quem_3:'Quemadura de espesor total (3.er grado): toda la dermis destruida, acartonada, seca, indolora.',
+escarotomia:'Escarotomía de extremidad en quemadura circunferencial.',
+compartimental:'Síndrome compartimental: la presión dentro de un compartimento cerrado aplasta el flujo y mata músculo y nervio.',
+lud:'Desplazamiento uterino manual a la izquierda: libera la vena cava y recupera gasto cardíaco.',
+vci_supina:'En supino, el útero grávido comprime la vena cava inferior.',
+fast:'Ventanas del eFAST/FAST: pericardio, cuadrante superior derecho, izquierdo y pelvis, más ventanas pulmonares.',
+capnografia:'Ondas de capnografía: normal, hipoventilación, broncoespasmo ("aleta de tiburón") e intubación esofágica (el CO₂ se va apagando).',
+cricotiroido:'Cricotiroidotomía quirúrgica: incisión sobre la membrana cricotiroidea, entre tiroides y cricoides.',
+cantotomia:'Cantotomía lateral y cantólisis: descomprime la órbita en el síndrome compartimental orbitario.',
+traccion_mandibular:'Estabilización manual en línea durante el manejo de la vía aérea.'
+};
+const fig=k=>`<figure class="fg"><figcaption><b>Qué mirar en el manual:</b> ${esc(FIG[k])}</figcaption></figure>`;
+
+/* ---------- CAPÍTULOS ---------- */
+const CH=[
+{n:1,s:1,t:'Evaluación inicial: revisión primaria',f:['sangrado5'],
+idea:'Identifica, prioriza y trata lo que amenaza la vida siguiendo xABCDE. No hace falta diagnóstico definitivo para empezar a tratar.',
+k:['Secuencia: preparación y triaje → revisión primaria xABCDE con reanimación simultánea → complementos → reevaluación → revisión secundaria → decisión de traslado.','Las prioridades son iguales en niños, mayores y embarazadas; cambian los matices fisiológicos.','Si el paciente empeora, vuelve a empezar por la x.','La decisión de trasladar se toma lo antes posible; no se retrasa por pruebas.','Reunión previa a la llegada (huddle), transferencia estructurada con MIST y comunicación de salida con S-xABCDE-BAR.','Respuesta a la reanimación: respondedores, respondedores transitorios y no respondedores.','Trato digno: cubre al paciente, respeta su intimidad y piensa que puede tener traumas previos.'],
+num:['Respondedor: suele estabilizarse con 1 L de cristaloide y/o 1 unidad de sangre.','Hemorragia: hemoderivados o sangre total antes que cristaloides.','Hipotensión permisiva solo en trauma penetrante de torso sin TCE.'],
+e:['Esperar a la radiografía para diagnosticar un neumotórax a tensión.','Pasar a la revisión secundaria con el paciente aún inestable.','Retrasar el traslado para hacer un TAC.']},
+{n:2,s:1,t:'Funcionamiento del equipo y comunicación',
+idea:'Los equipos de trauma son improvisados y trabajan bajo sobrecarga. Las habilidades no técnicas (liderazgo, conciencia situacional, comunicación) se entrenan y salvan vidas.',
+k:['Cinco pilares: liderazgo y seguimiento, atención y conciencia situacional, comunicación verbal, toma de decisiones y coordinación de tareas.','El líder dirige y mantiene la visión global; los seguidores asumen responsabilidad y hablan si ven un problema.','Comunicación en bucle cerrado: orden con nombre → repetición → confirmación de hecho.','Pausas tácticas y "huddles" para compartir el modelo mental.','Asertividad graduada CUS: Me preocupa, Me siento incómodo, es un problema de Seguridad.','Fases: reunión previa, transferencia a la llegada, evaluación, transferencia de salida y debriefing.'],
+num:['La fase inicial de reanimación concentra la mayoría de eventos adversos evitables.'],
+e:['Fijarse en una sola tarea y perder la visión global.','Órdenes "al aire" sin destinatario.','No hacer debriefing.']},
+{n:3,s:1,t:'x: control de la hemorragia exanguinante',f:['torniquete'],
+idea:'La hemorragia externa masiva mata en minutos. Se controla antes que la vía aérea con una escalera: presión directa → empaquetado → torniquete.',
+k:['Torniquete si la presión no basta, si hay sangrado arterial en chorro o amputación completa o casi completa.','Colócalo sobre piel, 5–8 cm por encima de la herida y nunca sobre una articulación.','Aprieta hasta que pare el sangrado: si sigue habiendo pulso distal, no está bien apretado.','Anota la hora de colocación, idealmente en el propio torniquete.','Las heridas de unión (ingle, axila, cuello) se empaquetan con gasa (mejor hemostática) y presión mantenida.','La x es un vistazo rápido; no sustituye la valoración completa de la C.'],
+num:['5–8 cm por encima de la lesión.','Menos de 2 horas: sin aumento claro de amputaciones ni complicaciones.'],
+e:['Torniquete flojo: bloquea el retorno venoso pero no la arteria y aumenta el sangrado.','No registrar la hora.','Poner el torniquete sobre la ropa o la rodilla.']},
+{n:4,s:1,t:'Vía aérea',f:['capnografia','cricotiroido'],
+idea:'La prioridad es oxigenar, no intubar. Toda vía aérea urgente se trata como potencialmente difícil y siempre lleva un plan para el fallo.',
+k:['Vía aérea definitiva: tubo en la tráquea con el balón inflado por debajo de las cuerdas.','GCS ≤ 8 suele precisar vía aérea definitiva.','Maniobras: tracción mandibular, cánulas, mascarilla con bolsa a dos manos, aspiración; posición lateral si hay mucho vómito o sangre.','Secuencia rápida modificada: preoxigenación, oxigenación apneica, ventilación con mascarilla si hay hipoxia o se quiere evitar hipercapnia.','Repón volumen antes de los fármacos; ketamina o etomidato por su estabilidad. Considera vasopresor en bolo.','El primer intento es el mejor; si fallas, cambia algo (técnica, dispositivo u operador).','Confirmación: CO₂ espirado sostenido en al menos 7 respiraciones.','Rescate: mascarilla laríngea; si no se puede intubar ni oxigenar, cricotiroidotomía quirúrgica.','Inmovilización manual en línea durante la intubación si hay riesgo cervical.'],
+num:['Tubo pediátrico: edad/4 + 3,5 (con balón, preferido a cualquier edad).','Rocuronio 1,2 mg/kg ≈ condiciones de la succinilcolina (1 mg/kg).','ETO₂ > 85 % sugiere buena preoxigenación.','Capnografía: 7 respiraciones con CO₂ = tubo en tráquea.'],
+e:['Repetir el mismo intento fallido.','Intubar a un hipovolémico sin reponer volumen.','Dudar en retirar un tubo que podría estar en el esófago.']},
+{n:5,s:1,t:'Respiración y ventilación',f:['agujas','neumo_tension_rx','neumo_abierto','volet'],
+idea:'Mira, escucha, palpa. La intervención torácica que más vidas salva es la descompresión pleural: aguja, dedo o tubo.',
+k:['Amenazas inmediatas: neumotórax a tensión, hemotórax masivo, neumotórax abierto, contusión pulmonar, lesión traqueobronquial.','El neumotórax a tensión es un diagnóstico clínico: dificultad respiratoria, murmullo abolido, hiperresonancia, hipotensión, desviación traqueal (tardía).','Aguja: 2.º espacio intercostal línea medioclavicular, o pliegue inframamario entre línea axilar anterior y media.','Toracostomía digital: 5.º espacio intercostal entre axilar anterior y media; es el primer paso del tubo.','Neumotórax abierto: apósito oclusivo y tubo de tórax lejos de la herida.','La decisión de cirugía en el hemotórax se basa en la fisiología (shock, sangrado continuo), no en una cifra de débito del tubo.','Fracturas costales: analgesia multimodal; la complicación que mata es la neumonía.','Mayores y frágiles: alto riesgo incluso con lesión menor; mejor en centro de trauma.'],
+num:['Hemotórax masivo o a tensión: tubo de calibre ≥ 24 Fr.','La contusión pulmonar empeora en 24–72 h.'],
+e:['Pedir una radiografía antes de descomprimir un neumotórax a tensión.','Creer que una cifra fija de débito decide la toracotomía.','Infratratar el dolor costal en el anciano.']},
+{n:6,s:1,t:'Circulación y reanimación con volumen',f:['sangrado5','pelvis_binder','io_sitios','taponamiento'],
+idea:'Todo shock en trauma es hemorrágico hasta que se demuestre lo contrario. Para la hemorragia, reemplaza sangre con sangre y controla el foco.',
+k:['Busca el sangrado: uno en el suelo y cuatro más (tórax, abdomen, pelvis/retroperitoneo, huesos largos).','Shocks no hemorrágicos: obstructivo (neumotórax a tensión, taponamiento), cardiogénico (contusión cardíaca, infarto) y distributivo (neurogénico).','La 11.ª ed. cambia las clases I–IV por gravedad de hemorragia: menor, moderada, mayor y masiva (ver Tablas).','Acceso: 2 vías periféricas gruesas; si no, intraóseo.','Sangre total o ratio 1:1:1; si no hay sangre, 250–500 mL de cristaloide en adulto o 10 mL/kg en niño < 20 kg.','Hipotensión permisiva: PAS 90 mm Hg con bolos de 100–200 mL; 110 mm Hg si TCE, lesión medular o hipertensión previa.','Ácido tranexámico en las primeras 3 h: 1 g + 1 g en 8 h, o 2 g en bolo único.','Vasopresores no son tratamiento de primera línea del shock hemorrágico.','Paro traumático: trata causas reversibles (hipoxia, hipovolemia, tensión, taponamiento).'],
+num:['Índice de shock (FC/PAS): normal ≤ 0,7; ≥ 1 se asocia a mayor mortalidad.','Diuresis objetivo: 0,5 mL/kg/h adulto; 1–2 mL/kg/h niño.','Fútil: > 10 min de RCP en contuso o > 15 min en penetrante sin signos de vida.'],
+e:['Reanimar con litros de cristaloide.','Usar la PA normal como señal de que todo va bien (los mayores y betabloqueados engañan).','Olvidar la pelvis como foco.']},
+{n:7,s:1,t:'D: evaluación y manejo neurológico (TCE y médula)',f:['herniacion'],
+idea:'El daño cerebral secundario lo provocan la hipoxia y la hipotensión. Evítalas y lleva rápido al neurocirujano al paciente con hematoma.',
+k:['Clasificación por GCS: grave ≤ 8, moderado 9–12, leve 13–15.','La hipoxia y la hipotensión juntas duplican el riesgo de muerte.','Objetivo: PAS ≥ 100 mm Hg en ≥ 15 años con TCE; en lesión medular, PAM 85–90 mm Hg.','Herniación: hiperventilación transitoria (ETCO₂ 30–35), suero hipertónico o manitol, cabecera elevada, neurocirugía.','Evita la hiperventilación profiláctica (PaCO₂ < 30) en las primeras 24 h.','TAC craneal indicado con GCS ≤ 12; reglas canadiense y NEXUS para columna cervical.','Profilaxis de crisis con levetiracetam, máximo 7 días.','TXA puede beneficiar el TCE leve-moderado precoz.','Restricción de movimiento espinal: collar y movilización en bloque; nada de tablas largas mucho tiempo.'],
+num:['Manitol 20 %: 1 g/kg (5 mL/kg).','Bolo de hipertónico 5 %: 250 mL.','Normotermia 36–37,4 °C.','HBPM a las 24–48 h si el TAC está estable.'],
+e:['Hiperventilar "por si acaso".','Atribuir el coma al alcohol.','Olvidar que la lesión empeora con el tiempo: reevalúa.']},
+{n:8,s:1,t:'E: exposición y amenazas ambientales',f:['nueves_adulto'],
+idea:'Desnuda por completo para no perder lesiones y trata en el acto las amenazas ambientales, sobre todo la hipotermia.',
+k:['Dos objetivos: exposición completa y tratamiento inmediato de amenazas ambientales.','Protege la intimidad: cubre lo que no examinas y tapa al terminar.','La hipotermia empeora la coagulación: fluidos calientes, mantas, sala caliente.','Quemado ≥ 20 % SCT: empieza Ringer lactato a ritmo fijo por edad.','Congelación: recalentar por inmersión y valorar trombólisis.'],
+num:['Ritmo fijo inicial: ≤ 5 años 125 mL/h; 6–12 años 250 mL/h; ≥ 13 años 500 mL/h.'],
+e:['Dejar al paciente destapado tras explorarlo.','No girarlo y perder la espalda.']},
+{n:9,s:1,t:'Lesiones térmicas',f:['nueves_nino','quem_2','quem_3','escarotomia'],
+idea:'Para el proceso de quemado, protege la vía aérea a tiempo y reanima con líquidos ajustados cada hora según la diuresis.',
+k:['La inflamación es progresiva: reevalúa vía aérea y compartimentos a menudo.','Revisión primaria: ritmo fijo por edad. Revisión secundaria: ritmo ajustado por peso y % SCT.','No incluyas las quemaduras de 1.er grado en la SCT. Palma + dedos del paciente ≈ 1 %.','Ajuste horario: si la diuresis está por debajo del objetivo, sube 10–30 %; si está por encima, baja 10–30 %.','Eléctricas: herida pequeña que esconde gran destrucción profunda; vigila corazón, riñón y mioglobinuria.','Ácido fluorhídrico: calcio tópico inmediato. Químicas: irrigación abundante con agua.','Escarotomía en quemaduras circunferenciales de tórax o extremidades.','No antibióticos sistémicos profilácticos para la quemadura.'],
+num:['Adulto y ≥ 13 años: 2 mL × kg × % SCT ÷ 16 = mL/h.','Niño < 13 años: 3 mL × kg × % SCT ÷ 16 (+ glucosado de mantenimiento en lactantes).','Eléctrica: 4 mL × kg × % SCT ÷ 16.','Diuresis: 0,5 mL/kg/h (30–50 mL/h) adulto; 1 mL/kg/h niño; 100 mL/h si orina pigmentada.'],
+e:['Aplicar rígidamente "la mitad en 8 horas": se ajusta cada hora.','Sobreestimar la SCT contando el primer grado.','Esperar al estridor para intubar.']},
+{n:10,s:1,t:'Trauma musculoesquelético',f:['pelvis_abierta','pelvis_rotacion','compartimental'],
+idea:'Las fracturas impresionan pero rara vez matan, salvo la pelvis y la hemorragia de extremidad. No dejes que distraigan al equipo.',
+k:['Amenazas para la vida: sangrado arterial mayor, fractura pélvica inestable, aplastamiento (rabdomiólisis).','Amenazas para el miembro: lesión vascular, síndrome compartimental, fractura abierta, luxación.','Cinturón pélvico sobre los trocánteres mayores; no muevas la pelvis para explorarla.','Índice tobillo-brazo < 0,9 sugiere lesión vascular.','Síndrome compartimental: dolor desproporcionado y al estiramiento pasivo; la ausencia de pulso es tardía. Delta P (diastólica − presión del compartimento) < 30 mm Hg preocupa.','Evita bloqueos nerviosos si hay riesgo compartimental.','Fractura abierta: antibiótico precoz (cefazolina 2 g, 3 g si > 120 kg), tétanos, foto y apósito estéril.'],
+num:['ITB normal > 0,9.','Delta P < 30 mm Hg = sospecha de síndrome compartimental.'],
+e:['Esperar a la desaparición del pulso para pensar en síndrome compartimental.','Hacer radiografías que retrasan la reanimación.']},
+{n:11,s:1,t:'Trauma pediátrico',f:['io_tibia'],
+idea:'En el niño, la muerte evitable más frecuente es no oxigenar ni ventilar. La taquicardia y la mala perfusión cutánea avisan antes que la hipotensión.',
+k:['Cabeza grande: el cuello se flexiona; pon una almohadilla bajo el torso.','Tráquea corta: riesgo de intubación selectiva.','Gran reserva fisiológica: la hipotensión aparece tarde (pérdida > 45 %) y precede al colapso.','Bolo inicial 20 mL/kg de cristaloide; si no hay respuesta, 10 mL/kg de concentrado o sangre total. Si hay sangre disponible, puede empezarse directamente con ella.','Cinta de longitud-peso con códigos de color para dosis y material.','Ante duda cervical, asume lesión inestable.','Busca maltrato: patrones de lesión que no encajan con la historia; obligación de comunicarlo.','Índice de shock ajustado por edad (SIPA) útil para triar.'],
+num:['Tubo: edad/4 + 3,5.','PAS mínima ≈ 70 + 2 × edad.','Diuresis: lactante 1–2 mL/kg/h; niño 1–1,5; adolescente 0,5.','Volemia ≈ 80 mL/kg.','Hasta el 80 % de las lesiones infantiles son prevenibles.'],
+e:['Esperar a la hipotensión para tratar el shock.','Calcular dosis "a ojo" sin cinta ni peso.']},
+{n:12,s:1,t:'Trauma en el adulto mayor',
+idea:'Los mayores aparentan estar mejor de lo que están: menos reserva, fármacos que ocultan el shock y fragilidad. Sospecha alto y actúa pronto.',
+k:['Mecanismos más frecuentes: caídas, tráfico, quemaduras.','PAS < 110 mm Hg ya es hipotensión en > 65 años.','Betabloqueantes y antagonistas del calcio bloquean la taquicardia.','Lactato ≥ 2,4 o déficit de bases > 6 sugieren hipoperfusión oculta; índice de shock ≥ 0,7 predice transfusión.','Revierte anticoagulantes: vitamina K + CCP para warfarina; idarucizumab para dabigatrán; andexanet o CCP para anti-Xa.','Lesiones típicas: fracturas costales, TCE, columna y pelvis.','Pregunta objetivos de cuidados y busca maltrato. Combate el edadismo.'],
+num:['PAS < 110 = hipotensión.','IS ≥ 0,7 → 83 % de especificidad para necesitar transfusión.'],
+e:['Tranquilizarse por una "PA normal".','No preguntar por anticoagulantes.']},
+{n:13,s:1,t:'Trauma en la embarazada',f:['lud','vci_supina'],
+idea:'La mejor reanimación fetal es reanimar a la madre. Desplaza el útero a la izquierda y llama pronto a obstetricia.',
+k:['La causa más frecuente de muerte fetal es la muerte materna.','Compresión de la cava desde la semana 18–20: puede reducir el gasto un 30 %. Desplazamiento uterino manual a la izquierda o inclinación lateral.','Hipervolemia fisiológica: puede perder 1200–1500 mL antes de mostrar signos, mientras el feto ya sufre.','Normocapnia puede indicar fallo ventilatorio (lo normal es hipocapnia).','Tubo torácico más alto y accesos venosos por encima del diafragma.','Desprendimiento de placenta: diagnóstico clínico; la mayoría aparece en 6 h, puede retrasarse hasta 24 h. Monitorización fetal.','Inmunoglobulina anti-D a toda Rh negativa en < 72 h.','Busca violencia de pareja (4–8 % de embarazos).'],
+num:['Caída de gasto cardíaco en supino: hasta 30 %.','Pérdida tolerada antes de signos: 1200–1500 mL.','Anti-D en las primeras 72 h.'],
+e:['Dejar a la embarazada en decúbito supino plano.','No hacer radiografías necesarias por miedo a la radiación.']},
+{n:14,s:1,t:'Revisión secundaria',
+idea:'Empieza cuando la revisión primaria está completa y el paciente estable o mejorando: historia AMPLE y exploración de la cabeza a los pies.',
+k:['AMPLE: Alergias, Medicación, Pasado/embarazo, Última comida (Last meal), Eventos/entorno.','Reevalúa constantes a menudo: los cambios piden intervención.','Si hay torniquete y el paciente está estable, valora convertirlo a apósito hemostático.','Tétanos, antibióticos y analgesia según necesidad.','El mecanismo orienta qué buscar.','Las lesiones evolucionan: reevalúa siempre.'],
+num:[],
+e:['Hacer la secundaria en un paciente que vuelve a estar inestable.','Olvidar la espalda, el periné y los pliegues.']},
+{n:15,s:1,t:'Traslado a tratamiento definitivo',
+idea:'Si las lesiones superan tus recursos, traslada pronto. No retrases el traslado por un TAC.',
+k:['Decide por lesiones frente a capacidades del centro y objetivos del paciente.','Elige medio de transporte según tiempo, geografía, clima y necesidades en ruta.','Comunicación estructurada S-xABCDE-BAR: Situación, xABCDE, Background (AMPLE, fluidos, fármacos, imágenes), Assessment y Recomendación.','En el centro de trauma, el paciente exanguinándose puede ir directo al quirófano.','Revisa objetivos de cuidados antes de trasladar.'],
+num:[],
+e:['Pedir pruebas de imagen secundarias antes de trasladar.','Trasladar sin hablar médico a médico.']},
+{n:16,s:2,t:'Sistemas de trauma',
+idea:'Un sistema coordinado en un territorio, integrado con salud pública, lleva a cada paciente al nivel de atención que necesita.',
+k:['Elementos: vigilancia y prevención, emergencias extrahospitalarias, transporte, hospital, rehabilitación, mejora de calidad, docencia e investigación.','El triaje regional reduce mortalidad.','Los programas de mejora de calidad bajan mortalidad y costes.'],num:[],e:[]},
+{n:17,s:2,t:'Triaje y catástrofes',
+idea:'En un incidente con múltiples víctimas se pasa del mejor resultado para un paciente al mayor bien para el mayor número.',
+k:['Fases: preparación (ready), respuesta y recuperación.','Sistema de mando de incidentes (ICS): estructura estándar para cualquier riesgo.','Categorías: Inmediato (rojo), Diferido (amarillo), Mínimo (verde), Expectante y Fallecido (negro).','Expectante: lesión grave con pocas probabilidades de sobrevivir con los recursos actuales; cuidados de confort, puede reclasificarse.','La seguridad del personal es prioritaria.'],num:[],e:['Gastar recursos en un expectante mientras esperan inmediatos.']},
+{n:18,s:2,t:'Prevención de lesiones',
+idea:'El trauma no es un accidente: la mayoría se puede prevenir y el clínico de primera línea tiene un papel.',
+k:['Matriz de Haddon y las "tres E" (educación, ingeniería, legislación/enforcement).','Recoge datos de lesiones y aprovecha el contacto para cribar riesgos (violencia, maltrato, alcohol) si hay a dónde derivar.'],num:[],e:[]},
+{n:19,s:2,t:'Atención informada en trauma y determinantes sociales',
+idea:'Las condiciones donde se vive y trabaja determinan los resultados. Atiende sin retraumatizar.',
+k:['Cinco dominios de determinantes sociales: entorno construido, estabilidad económica, educación, acceso sanitario y contexto social.','Las 4 R: Realizar el impacto del trauma, Reconocer sus signos, Responder como sistema, evitar la Retraumatización.','Comunicación sin juicios ni sarcasmo; el personal también sufre daño psicológico.'],num:[],e:[]},
+{n:20,s:2,t:'Comunicar malas noticias',
+idea:'Prepárate como para una revisión primaria: mensaje claro, entorno adecuado, equipo presente; escucha tanto como hablas.',
+k:['Cuatro claves: organizar ideas, preparar el encuentro, conducir la reunión y hacer debriefing.','Empieza con un aviso ("Tengo noticias serias que darle") y luego un titular claro.','Pregunta qué saben, permite silencios, no hables de más, valida emociones (NURSE).','Termina con un plan y documenta: quién estuvo, qué se dijo, quién es el sustituto y objetivos.'],num:[],e:['Usar jerga médica.','Improvisar.']},
+{n:21,s:3,t:'Trauma torácico, abdominopélvico y genitourinario',f:['fast','pelvis_binder'],
+idea:'Busca el sangrado del torso en la C. En el inestable, FAST o LPD; en el estable sin indicación quirúrgica, TAC.',
+k:['La hemorragia es el factor reversible principal en la fractura de pelvis; no la abras ni la muevas a mano.','No sondes si sospechas lesión uretral (sangre en meato, hematoma perineal, próstata alta): uretrografía antes.','Una radiografía de tórax normal no descarta lesión aórtica contusa.','El cinturón de seguridad puede producir lesiones por cizallamiento y de víscera hueca.','El TAC no se hace si retrasa el traslado.','Diafragma: más frecuente la lesión izquierda posterolateral.'],num:['Volemia ≈ 4800 mL en un adulto de 80 kg.'],e:['Sondar con sangre en el meato.','Fiarse de una radiografía normal en una desaceleración.']},
+{n:22,s:3,t:'Trauma penetrante',
+idea:'Explora a fondo y cuenta las heridas: un orificio pequeño puede esconder lesiones letales; reevalúa por hematomas que crecen.',
+k:['Mira cuero cabelludo, periné, axilas, pliegues glúteos y del muslo.','Marca las heridas antes de la imagen.','Signos duros en abdomen: peritonitis, evisceración, hematemesis, sangre rectal → laparotomía.','Cuello: signos duros → cirugía o angiografía; signos blandos → imagen.','Puntuación ABC (consumo de sangre): PAS ≤ 90, FC ≥ 120, FAST positivo, penetrante de torso; ≥ 2 sugiere transfusión masiva.'],num:['ABC ≥ 2: activa protocolo de transfusión masiva.'],e:['No buscar heridas ocultas.']},
+{n:23,s:3,t:'Trauma ocular',f:['cantotomia'],
+idea:'Vida, miembro, vista. Las tres constantes del ojo son agudeza visual, presión intraocular y pupilas.',
+k:['Examen en la revisión secundaria, tras estabilizar.','Químicas: irrigar, irrigar, irrigar.','Síndrome compartimental orbitario: cantotomía lateral y cantólisis precoz.','Sospecha de globo roto: escudo rígido, nada de presión ni de medir la PIO.','Ante la duda, oftalmología ya.'],num:[],e:['Presionar un ojo con posible rotura.']},
+{n:24,s:3,t:'Combate y entornos austeros',
+idea:'Los principios ATLS se adaptan a los recursos. El torniquete precoz salva vidas, pero hay que revisarlo y convertirlo cuanto antes.',
+k:['ATLS-OE amplía el esquema para el entorno militar.','Más conciencia situacional y planificación previa por la escasez.','Stop the Bleed: formación a la población para controlar hemorragias.'],num:[],e:[]}
+];
+
+/* ---------- XABCDE ---------- */
+const STEPS=[
+['x','Hemorragia exanguinante','Busca sangrado externo masivo y detenlo ya: presión directa, empaquetado, torniquete.',['Mira el suelo, la camilla y debajo del paciente.','Torniquete 5–8 cm proximal, sobre piel, hasta perder el pulso distal; anota la hora.','Heridas de unión: empaquetar y comprimir.']],
+['A','Vía aérea con restricción cervical','¿Habla con voz normal? Entonces la vía aérea está permeable de momento.',['Signos de obstrucción: estridor, ronquido, gorgoteo, agitación, cianosis.','Tracción mandibular, aspiración, cánula; inmovilización en línea.','GCS ≤ 8, quemadura inhalatoria, fracturas faciales graves o fallo respiratorio → vía aérea definitiva.','Confirma con capnografía (7 respiraciones).']],
+['B','Respiración y ventilación','Expón el tórax: mira, escucha, percute, palpa. Oxígeno a todos de inicio.',['Neumotórax a tensión → descompresión (aguja, dedo o tubo) sin esperar imagen.','Neumotórax abierto → apósito oclusivo + tubo.','Hemotórax masivo → tubo ≥ 24 Fr, sangre y cirugía según fisiología.','Complementos: pulsioximetría, capnografía, Rx tórax, eFAST.']],
+['C','Circulación y control del sangrado','Nivel de consciencia, color de piel y pulso: busca shock. Encuentra el foco.',['Uno en el suelo y cuatro más: tórax, abdomen, pelvis, huesos largos.','2 vías gruesas o intraósea; analítica, pruebas cruzadas.','Sangre total o 1:1:1; TXA < 3 h; activa transfusión masiva.','Cinturón pélvico, férula de tracción en fémur, FAST/LPD.']],
+['D','Déficit neurológico','GCS, pupilas, signos de lateralización y nivel medular.',['Evita hipoxia e hipotensión: PAS ≥ 100 en TCE.','Glucemia, tóxicos, hipotermia como causas de bajo nivel.','Signos de herniación: hiperventilación breve, hiperosmolar, neurocirugía.']],
+['E','Exposición y entorno','Desviste por completo, gira en bloque y vuelve a tapar.',['Previene la hipotermia: fluidos y mantas calientes.','Quemado ≥ 20 %: ritmo fijo de Ringer lactato por edad.','Protege intimidad y dignidad.']]];
+
+/* ---------- ANIMACIONES ---------- */
+const lerp=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
+const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const pulse=t=>(Math.sin(t*40)+1)/2;
+const ANIM=[
+{id:'tension',t:'Neumotórax a tensión',figs:['neumo_tension_rx','agujas'],dur:16,
+cap:[[0,'Pulmones sanos, mediastino y tráquea en el centro.'],[.15,'Una lesión hace de válvula: el aire entra en la pleura derecha en cada inspiración y no sale.'],[.35,'La presión colapsa el pulmón derecho y empuja el mediastino hacia la izquierda: se acoda la cava, cae el retorno venoso.'],[.5,'Resultado: hipotensión, taquicardia, murmullo abolido, ingurgitación yugular y, tarde, desviación traqueal.'],[.62,'Diagnóstico clínico. Descomprime YA: aguja en el pliegue inframamario (axilar anterior-media) o 2.º espacio medioclavicular.'],[.8,'Sale el aire, el mediastino vuelve al centro y se recupera la presión. Después: tubo de tórax.']],
+draw(t){const c=seg(t,.15,.5)*(1-seg(t,.7,.9));const sh=c*70;const hr=Math.round(lerp(88,140,c));const sbp=Math.round(lerp(122,70,c));
+return `<rect width="800" height="450" fill="#0e1114"/>
+<path d="M210 70 Q400 20 590 70 L640 380 Q400 430 160 380 Z" fill="#2a1f22" stroke="#6b4a4f" stroke-width="3"/>
+${[0,1,2,3,4,5].map(i=>`<path d="M${185+i*4} ${110+i*48} Q400 ${80+i*48} ${615-i*4} ${110+i*48}" stroke="#4a3a3d" stroke-width="5" fill="none"/>`).join('')}
+<ellipse cx="${lerp(290,330,c)}" cy="230" rx="${lerp(105,35,c)}" ry="${lerp(140,60,c)}" fill="#e88c95" opacity=".9"/>
+<ellipse cx="510" cy="230" rx="${lerp(105,80,c)}" ry="${lerp(140,125,c)}" fill="#e88c95" opacity=".9"/>
+<path d="M195 100 Q240 80 ${lerp(290,400,c)} 90 L${lerp(395,420,c)} 380 Q240 400 185 360 Z" fill="#7fd8ff" opacity="${.45*c}"/>
+<g transform="translate(${sh},0)"><rect x="380" y="20" width="40" height="120" rx="14" fill="#cfd6dd"/><ellipse cx="410" cy="260" rx="55" ry="70" fill="#c3283f" transform="scale(1,${1+.04*pulse(t*3)})" style="transform-origin:410px 260px"/><rect x="388" y="300" width="18" height="120" fill="#5b7fb5"/></g>
+<text class="lab" x="${400+sh}" y="16" text-anchor="middle">Tráquea</text>
+<text class="lab" x="230" y="420">Lado derecho del paciente</text>
+${t>.62&&t<.85?`<line x1="120" y1="${lerp(330,300,seg(t,.62,.7))}" x2="${lerp(120,205,seg(t,.62,.7))}" y2="300" stroke="#ffd36b" stroke-width="6"/><circle cx="120" cy="300" r="10" fill="#ffd36b"/>${[0,1,2].map(i=>`<circle cx="${110-((t*400+i*30)%80)}" cy="${300-i*8}" r="6" fill="#7fd8ff" opacity=".8"/>`).join('')}`:''}
+<g font-family="Barlow Condensed" font-size="28"><text x="660" y="60" fill="#5cf07a">FC ${hr}</text><text x="660" y="100" fill="${sbp<90?'#ff6b7f':'#5cf07a'}">PAS ${sbp}</text><text x="660" y="140" fill="#7fd8ff">SpO₂ ${Math.round(lerp(98,82,c))}</text></g>`}},
+{id:'torniquete',t:'Torniquete en el muslo',figs:['torniquete'],dur:14,
+cap:[[0,'Herida en el muslo con sangrado arterial en chorro: la presión directa no basta.'],[.18,'Colócalo 5–8 cm por encima de la herida, sobre la piel y nunca encima de la rodilla.'],[.35,'Aprieta el molinete. Cuidado: si solo comprimes las venas, sangra MÁS.'],[.55,'Sigue apretando hasta que pare el sangrado y desaparezca el pulso pedio.'],[.75,'Bloquea el molinete y anota la hora en el torniquete. Duele: da analgesia.']],
+draw(t){const tq=seg(t,.18,.3),tight=seg(t,.35,.72);const bleed=t<.35?1:(t<.5?1.5:Math.max(0,1-(tight-.3)*1.6));
+return `<rect width="800" height="450" fill="#0e1114"/>
+<path d="M60 170 L700 150 Q760 150 760 220 Q760 290 700 290 L60 300 Z" fill="#d9a37f"/>
+<path d="M720 160 q40 60 0 120" fill="none" stroke="#b5835f" stroke-width="4"/><text class="lab" x="700" y="330">Rodilla</text>
+<ellipse cx="520" cy="230" rx="30" ry="14" fill="#7a0d1d"/>
+${[0,1,2,3,4,5].map(i=>`<circle cx="${520+((t*900+i*40)%200)*bleed*.6}" cy="${230-Math.sin(i)*20-((t*900+i*40)%200)*.25*bleed}" r="${7*bleed}" fill="#c3112f" opacity="${bleed>0?.9:0}"/>`).join('')}
+<g opacity="${tq}" transform="translate(0,${lerp(-120,0,tq)})"><rect x="${360}" y="${lerp(150,165-tight*8,tight)}" width="40" height="${lerp(150,124+tight*0,tight)}" rx="8" fill="#222" stroke="#555"/><rect x="345" y="${130}" width="70" height="14" rx="6" fill="#d33" transform="rotate(${tight*720} 380 137)"/></g>
+<line x1="400" y1="350" x2="520" y2="350" stroke="#ffd36b" stroke-width="3"/><text x="410" y="378" fill="#ffd36b" font-family="Barlow" font-size="17">5–8 cm</text>
+${t>.75?`<text x="355" y="120" fill="#fff" font-family="Barlow Condensed" font-size="30">T 14:32</text>`:''}
+<g font-family="Barlow Condensed" font-size="28"><text x="40" y="60" fill="${tight>.95?'#ff6b7f':'#5cf07a'}">Pulso pedio: ${tight>.95?'AUSENTE ✓':'presente'}</text><text x="40" y="100" fill="${bleed>0.05?'#ff6b7f':'#5cf07a'}">Sangrado: ${bleed>1?'AUMENTA (solo venas)':bleed>0.05?'activo':'controlado ✓'}</text></g>`}},
+{id:'taponamiento',t:'Taponamiento cardíaco',figs:['taponamiento','fast'],dur:14,
+cap:[[0,'Herida en la "caja cardíaca": corazón normal latiendo dentro del pericardio.'],[.2,'La sangre se acumula en el pericardio, que no se distiende. El corazón no puede llenarse.'],[.45,'Signos: hipotensión, ingurgitación yugular, tonos apagados (tríada de Beck), actividad eléctrica sin pulso.'],[.65,'El eFAST muestra líquido pericárdico. Tratamiento definitivo: cirugía (toracotomía/esternotomía).'],[.85,'Mientras: volumen para mantener el llenado y no retrasar el quirófano.']],
+draw(t){const f=seg(t,.2,.6);const beat=1+(1-f*.8)*.08*pulse(t*4);
+return `<rect width="800" height="450" fill="#0e1114"/>
+<ellipse cx="400" cy="230" rx="${150}" ry="${165}" fill="#3b1a20" stroke="#e0c3c7" stroke-width="5"/>
+<ellipse cx="400" cy="230" rx="${150-4}" ry="${165-4}" fill="#8b0d22" opacity="${f}"/>
+<g transform="translate(400 235) scale(${(1-f*.35)*beat})"><path d="M0 110 C-150 20 -120 -110 -30 -100 C0 -95 0 -70 0 -60 C0 -70 0 -95 30 -100 C120 -110 150 20 0 110Z" fill="#d8394f"/></g>
+<text class="lab" x="560" y="90">Pericardio</text>
+<path d="M120 40 q20 ${lerp(10,60,f)} 0 ${lerp(30,110,f)}" stroke="#5b7fb5" stroke-width="${lerp(10,26,f)}" fill="none"/><text class="lab" x="70" y="180">Yugular</text>
+<g font-family="Barlow Condensed" font-size="28"><text x="620" y="300" fill="#5cf07a">FC ${Math.round(lerp(90,135,f))}</text><text x="620" y="340" fill="${f>.4?'#ff6b7f':'#5cf07a'}">PAS ${Math.round(lerp(120,68,f))}</text></g>`}},
+{id:'pelvis',t:'Pelvis en libro abierto y cinturón',figs:['pelvis_abierta','pelvis_binder','pelvis_rotacion'],dur:14,
+cap:[[0,'Pelvis normal: anillo cerrado.'],[.15,'Compresión anteroposterior: se abre la sínfisis como un libro.'],[.35,'Al aumentar el diámetro, el volumen pélvico crece y los plexos venosos sangran hacia ese espacio: litros de sangre ocultos.'],[.6,'Cinturón pélvico centrado en los trocánteres mayores (no en las crestas ilíacas). Pies juntos en rotación interna.'],[.8,'La pelvis se cierra, baja el volumen, se taponan las venas. No la vuelvas a explorar ni la "balancees".']],
+draw(t){const o=seg(t,.15,.35)*(1-seg(t,.62,.82));const blood=seg(t,.3,.55)*(1-seg(t,.7,.95)*.6);
+return `<rect width="800" height="450" fill="#0e1114"/>
+<ellipse cx="400" cy="230" rx="${lerp(120,190,o)}" ry="${lerp(80,105,o)}" fill="#a3101f" opacity="${blood*.85}"/>
+<g transform="translate(${-o*55},0) rotate(${-o*12} 330 230)"><path d="M400 330 L330 330 Q200 300 180 180 Q200 100 300 110 Q360 150 390 250 Z" fill="#efe3c8" stroke="#bfae8c" stroke-width="3"/></g>
+<g transform="translate(${o*55},0) rotate(${o*12} 470 230)"><path d="M400 330 L470 330 Q600 300 620 180 Q600 100 500 110 Q440 150 410 250 Z" fill="#efe3c8" stroke="#bfae8c" stroke-width="3"/></g>
+<rect x="380" y="140" width="40" height="70" rx="8" fill="#d8cdb3"/>
+${t>.6?`<rect x="${lerp(60,140,seg(t,.6,.75))}" y="250" width="${lerp(680,520,seg(t,.6,.75))}" height="44" rx="12" fill="#1f6fb0" opacity=".9"/><text class="lab" x="400" y="278" text-anchor="middle">Cinturón a nivel de trocánteres</text>`:''}
+<text class="lab" x="400" y="400" text-anchor="middle">Sínfisis: ${o>.3?'ABIERTA':'cerrada'} · Volumen pélvico ${o>.3?'↑↑':'normal'}</text>`}},
+{id:'embarazo',t:'Compresión de la cava en el embarazo',figs:['vci_supina','lud'],dur:13,
+cap:[[0,'Embarazada de tercer trimestre en decúbito supino: el útero cae sobre la vena cava inferior.'],[.25,'Se reduce el retorno venoso: el gasto cardíaco puede caer hasta un 30 % y la madre se hipotensa.'],[.5,'Desplaza el útero manualmente hacia la izquierda (o inclina la tabla con restricción espinal).'],[.72,'La cava se reabre, sube el retorno venoso y mejora la PA materna y la perfusión fetal.']],
+draw(t){const d=seg(t,.5,.7);const comp=(1-d);
+return `<rect width="800" height="450" fill="#0e1114"/>
+<ellipse cx="400" cy="300" rx="260" ry="110" fill="#d9a37f"/>
+<rect x="340" y="320" width="40" height="${lerp(14,40,d)}" rx="10" fill="#5b7fb5" transform="translate(0,${lerp(18,0,d)})"/><text class="lab" x="300" y="410">Cava</text>
+<circle cx="440" cy="340" r="18" fill="#c3283f"/><text class="lab" x="465" y="410">Aorta</text>
+<ellipse cx="${lerp(390,300,d)}" cy="${lerp(235,215,d)}" rx="150" ry="120" fill="#e4a6b0" stroke="#b9707c" stroke-width="3"/>
+<circle cx="${lerp(390,300,d)}" cy="${lerp(225,205,d)}" r="55" fill="#f2c9a8"/>
+${d>0?`<path d="M${lerp(620,520,d)} 160 l-70 0" stroke="#ffd36b" stroke-width="8" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffd36b"/></marker></defs><text class="lab" x="560" y="140">Mano: desplaza a la izquierda</text>`:''}
+<g font-family="Barlow Condensed" font-size="28"><text x="40" y="60" fill="${comp>.5&&t>.2?'#ff6b7f':'#5cf07a'}">PAS ${Math.round(lerp(118,lerp(85,118,d),seg(t,.15,.4)))}</text><text x="40" y="100" fill="#7fd8ff">Gasto cardíaco ${Math.round(lerp(100,lerp(70,100,d),seg(t,.15,.4)))} %</text></g>`}},
+{id:'herniacion',t:'Hipertensión intracraneal y herniación',figs:['herniacion'],dur:15,
+cap:[[0,'Cráneo rígido: cerebro, sangre y LCR en equilibrio (Monro-Kellie).'],[.15,'Un hematoma epidural crece. Al principio se compensa desplazando LCR y sangre venosa: la PIC apenas sube.'],[.4,'Agotada la compensación, la PIC se dispara y el uncus se hernia comprimiendo el III par.'],[.55,'Pupila dilatada del mismo lado, debilidad del lado contrario, caída del GCS. Tardío: hipertensión y bradicardia.'],[.72,'Actúa: oxígeno, PAS ≥ 100, cabecera elevada, hiperventilación breve (ETCO₂ 30–35), hipertónico o manitol y neurocirugía urgente.']],
+draw(t){const h=seg(t,.15,.6)*(1-seg(t,.82,1)*.7);const icp=h<.55?lerp(10,16,h/.55):lerp(16,55,(h-.55)/.45);const pup=lerp(3,8,seg(h,.55,.9));
+return `<rect width="800" height="450" fill="#0e1114"/>
+<ellipse cx="330" cy="225" rx="230" ry="190" fill="#e8e1d4"/><ellipse cx="330" cy="225" rx="212" ry="172" fill="#c9a7a8"/>
+<path d="M${lerp(330,300,h)} 60 Q${lerp(200,240,h)} 120 ${lerp(170,220,h)} 230 Q200 340 ${lerp(320,300,h)} 395" fill="none" stroke="#9c7a7c" stroke-width="3"/>
+<path d="M125 120 Q110 225 125 330 Q${lerp(125,215,h)} 225 125 120Z" fill="#7a0d1d"/>
+<text class="lab" x="40" y="440">Hematoma epidural</text>
+<g transform="translate(640 120)"><circle r="45" fill="#f4f4f4"/><circle r="${pup*4}" fill="#111"/><text class="lab" x="-50" y="75">Pupila ipsilateral</text></g>
+<g transform="translate(640 260)"><circle r="45" fill="#f4f4f4"/><circle r="12" fill="#111"/><text class="lab" x="-50" y="75">Contralateral</text></g>
+<g font-family="Barlow Condensed" font-size="26"><text x="560" y="390" fill="${icp>20?'#ff6b7f':'#5cf07a'}">PIC ${Math.round(icp)} mm Hg</text><text x="560" y="424" fill="#ffd36b">GCS ${Math.round(lerp(14,6,seg(h,.5,.9)))}</text></g>`}}];
+
+/* ---------- CASOS ---------- */
+const CASES=[
+{t:'Motorista con muslo destrozado',s:'Hemorragia exanguinante · x',v:['FC 142','PAS 78','FR 30','SpO₂ 93','GCS 13'],
+intro:'Varón de 34 años, colisión de moto a 80 km/h. Llega con un charco de sangre bajo la pierna derecha: herida abierta en el tercio medio del muslo con sangrado pulsátil. Habla pero está pálido y confuso.',
+steps:[{q:'¿Qué haces primero?',m:'f:torniquete',o:[['Asegurar la vía aérea con intubación de secuencia rápida',0,'Habla, así que su vía aérea está permeable ahora. Lo que lo matará en 2–3 minutos es la sangre: la x va antes que la A.'],['Torniquete proximal a la herida, apretado hasta que pare el sangrado',1,'Correcto. Sangrado arterial en chorro = torniquete directamente. Sobre piel, 5–8 cm por encima, hasta que no haya pulso distal.'],['Vendaje compresivo y radiografía de fémur',0,'Un vendaje no frena una arteria femoral y la radiografía no es reanimación.']]},
+{q:'Tras el torniquete sigue saliendo sangre oscura y notas pulso pedio. ¿Qué pasa?',m:'a:torniquete',o:[['Está demasiado flojo: comprime las venas pero no la arteria. Apriétalo más o pon un segundo torniquete justo por encima',1,'Exacto. Un torniquete "venoso" aumenta el sangrado. Si uno no basta, coloca otro proximal al primero.'],['Es normal; espera a quirófano',0,'No: pulso distal presente significa que la arteria sigue abierta.'],['Quita el torniquete y empaqueta la herida',0,'El empaquetado es para zonas donde el torniquete no se puede poner (ingle, axila).']]},
+{q:'Sangrado controlado. PAS 80. ¿Qué fluidos?',o:[['2 litros de suero fisiológico rápido',0,'El cristaloide masivo diluye, enfría y empeora la coagulopatía.'],['Sangre total o ratio 1:1:1, activar transfusión masiva y TXA (llegó en < 3 h)',1,'Bien: sangre con sangre. TXA 1 g + 1 g en 8 h (o 2 g en bolo) dentro de las 3 primeras horas.'],['Noradrenalina para subir la PA',0,'Los vasopresores no son tratamiento de primera línea del shock hemorrágico.']]},
+{q:'¿Qué apuntas y comunicas?',o:[['La hora del torniquete, en el dispositivo y en la transferencia (MIST / S-xABCDE-BAR)',1,'Clave para el cirujano y para decidir conversión: menos de 2 h se asocia a pocas complicaciones.'],['Nada, ya lo verán en quirófano',0,'Sin hora, nadie sabe cuánto tiempo lleva isquémico el miembro.']]}]},
+{t:'Disnea súbita tras una caída',s:'Neumotórax a tensión · B',v:['FC 136','PAS 76','FR 36','SpO₂ 82','Yugulares ingurgitadas'],
+intro:'Mujer de 45 años, caída desde 4 m sobre el costado derecho. Muy disneica, agitada. Murmullo vesicular abolido en hemitórax derecho, hiperresonancia. Tráquea dudosa.',
+steps:[{q:'¿Cuál es el diagnóstico más probable y qué haces?',m:'a:tension',o:[['Neumotórax a tensión derecho: descompresión inmediata',1,'Diagnóstico clínico: shock + hipoxia + murmullo abolido + hiperresonancia. No esperes a la imagen.'],['Pedir radiografía de tórax urgente para confirmar',0,'Error clásico de examen: el neumotórax a tensión no espera a la radiografía.'],['Taponamiento cardíaco: pericardiocentesis',0,'El taponamiento no da murmullo abolido ni hiperresonancia unilateral.']]},
+{q:'¿Dónde descomprimes con aguja?',m:'f:agujas',o:[['2.º espacio intercostal línea medioclavicular, o pliegue inframamario entre axilar anterior y media',1,'Esos son los dos puntos de consenso. En adultos con pared gruesa el lateral suele ser más eficaz.'],['5.º espacio intercostal en línea media clavicular junto al esternón',0,'Ahí está el corazón y la mamaria interna.'],['Borde inferior de la costilla para evitar el paquete',0,'Al revés: se entra por encima del borde superior de la costilla inferior.']]},
+{q:'Tras la aguja mejora, pero 10 minutos después vuelve a empeorar. ¿Por qué y qué haces?',o:[['El catéter se acoda o sale; haz toracostomía digital en el 5.º espacio y coloca tubo de tórax',1,'La aguja es temporal y falla a menudo. La toracostomía digital es el primer paso del tubo definitivo.'],['Poner otra aguja y esperar',0,'Prolongas una solución que ya ha fallado.'],['Intubar: es fatiga respiratoria',0,'Intubar con un neumotórax no drenado lo convierte en más tensión por la presión positiva.']]}]},
+{t:'Peatón atropellado, pelvis inestable',s:'Shock por fractura de pelvis · C',v:['FC 128','PAS 82','FR 26','SpO₂ 96','FAST negativo'],
+intro:'Varón de 60 años atropellado. Tórax limpio en la radiografía, FAST negativo, no hay sangrado externo. Dolor pélvico y discrepancia de longitud de piernas. Sangre en el meato uretral.',
+steps:[{q:'¿De dónde sangra?',m:'f:sangrado5',o:[['Pelvis/retroperitoneo',1,'Descartados suelo, tórax y abdomen (FAST negativo), queda pelvis-retroperitoneo y huesos largos.'],['Abdomen, el FAST siempre miente',0,'El FAST no ve bien el retroperitoneo, pero aquí la clínica apunta a pelvis.'],['No sangra: es un shock neurogénico',0,'Todo shock en trauma es hemorrágico hasta que se demuestre lo contrario.']]},
+{q:'¿Qué haces con la pelvis?',m:'a:pelvis',o:[['Cinturón pélvico a nivel de trocánteres mayores y pies juntos',1,'Reduce volumen pélvico y tapona venas. A la vez: sangre, TXA, y planificar angioembolización, packing preperitoneal o fijación.'],['Comprimir y separar las crestas para comprobar estabilidad varias veces',0,'Manipular la pelvis rompe coágulos. Se explora una vez como mucho, con suavidad.'],['Cinturón sobre las crestas ilíacas',0,'Sobre las crestas no cierra el anillo; va sobre los trocánteres.']]},
+{q:'Necesitas medir diuresis. ¿Sondas?',o:[['No: sangre en meato sugiere lesión uretral; primero uretrografía',1,'Nunca sondar con sospecha de rotura uretral (sangre en meato, hematoma perineal).'],['Sí, con una sonda fina y suave',0,'Puedes convertir una rotura parcial en completa.']]}]},
+{t:'Conductor con GCS 7',s:'TCE grave · D',v:['FC 58','PAS 178','FR 10','SpO₂ 88','Pupila dcha 7 mm arreactiva'],
+intro:'Varón de 28 años, choque frontal a gran velocidad. Abre ojos al dolor, emite sonidos incomprensibles, flexión anómala a la izquierda… y empeora. Pupila derecha dilatada.',
+steps:[{q:'¿Cuál es su GCS y qué implica?',o:[['O2 V2 M3 = 7: TCE grave, necesita vía aérea definitiva',1,'GCS ≤ 8: intubar para proteger la vía aérea y controlar oxigenación y CO₂.'],['GCS 9: TCE moderado, observar',0,'Ojos al dolor 2, sonidos incomprensibles 2, flexión anómala (decorticación) 3 = 7.']]},
+{q:'Pupila derecha midriática, bradicardia e hipertensión. ¿Qué ocurre?',m:'a:herniacion',o:[['Herniación transtentorial uncal derecha: medidas de rescate y neurocirugía urgente',1,'Hiperventilación breve (ETCO₂ 30–35), hipertónico 5 % 250 mL o manitol 1 g/kg, cabecera elevada, normotermia, TAC y neurocirugía.'],['Efecto del alcohol, repetir en 4 h',0,'Atribuir el coma a tóxicos es un error grave.'],['Hiperventilar a PaCO₂ 25 durante horas',0,'La hiperventilación prolongada causa isquemia; solo como puente breve.']]},
+{q:'Tras intubar, la PAS cae a 92. ¿Objetivo?',o:[['PAS ≥ 100 mm Hg: la hipotensión duplica la mortalidad del TCE junto con la hipoxia',1,'En el TCE no hay hipotensión permisiva. Busca otro foco de sangrado y repón.'],['PAS 80–90: hipotensión permisiva',0,'La hipotensión permisiva está contraindicada si hay TCE.']]}]},
+{t:'Niño de 4 años atropellado',s:'Trauma pediátrico',v:['FC 168','PAS 88','Relleno capilar 4 s','Peso ? kg'],
+intro:'Niño de 4 años, atropello a baja velocidad. Taquicárdico, frío, pálido, relleno capilar lento. Distensión abdominal leve. No tienes peso.',
+steps:[{q:'¿Está en shock?',o:[['Sí: la taquicardia y la mala perfusión son los signos precoces; la hipotensión llega tarde',1,'Su PAS mínima esperada ≈ 70 + 2×4 = 78. Que la PA "esté bien" no significa nada en un niño.'],['No, la PA es normal para su edad',0,'Los niños compensan hasta perder casi la mitad de la volemia y luego colapsan de golpe.']]},
+{q:'No consigues vía periférica en 2 intentos. ¿Qué haces?',m:'f:io_tibia',o:[['Intraósea en tibia proximal',1,'1–3 cm por debajo de la tuberosidad, cara medial plana. No pierdas tiempo.'],['Vía central subclavia',0,'Más lenta y peligrosa en un niño inestable.'],['Seguir intentando periférica',0,'Cada minuto cuenta.']]},
+{q:'Peso estimado con cinta: 16 kg. ¿Primer bolo?',o:[['20 mL/kg de cristaloide (320 mL); si no responde, 10 mL/kg de sangre (160 mL). Si hay sangre ya, empieza por ella',1,'Ese es el esquema de la 11.ª edición.'],['1 litro de suero',0,'Son más de 60 mL/kg: sobrecarga y coagulopatía dilucional.'],['5 mL/kg de albúmina',0,'Los coloides no aportan beneficio.']]},
+{q:'Hay que intubar. ¿Qué tubo?',o:[['4/4 + 3,5 = 4,5 con balón',1,'Fórmula edad/4 + 3,5; los tubos con balón son preferibles a cualquier edad.'],['6,0 sin balón',0,'Demasiado grande.'],['3,0',0,'Demasiado pequeño para 4 años.']]}]},
+{t:'Embarazada de 32 semanas',s:'Trauma obstétrico',v:['FC 118','PAS 92','FR 24','Útero doloroso','FCF 100'],
+intro:'Mujer de 30 años, 32 semanas, colisión de tráfico como conductora. Dolor abdominal, útero tenso, algo de sangrado vaginal. Está en decúbito supino sobre la tabla.',
+steps:[{q:'¿Primera medida para su hipotensión?',m:'a:embarazo',o:[['Desplazamiento uterino manual a la izquierda',1,'Libera la cava y puede recuperar hasta un 30 % del gasto. Mantén la restricción espinal.'],['Trendelenburg',0,'No libera la cava.'],['Vasopresores',0,'Primero quita la compresión y repón volumen.']]},
+{q:'Útero tenso y doloroso + sangrado + FCF baja. ¿Sospecha?',o:[['Desprendimiento de placenta: obstetricia urgente y monitorización fetal',1,'Diagnóstico clínico; puede aparecer hasta 24 h después incluso con mecanismos menores.'],['Contracciones normales del tercer trimestre',0,'No con traumatismo, sangrado y bradicardia fetal.']]},
+{q:'Es Rh negativa. ¿Qué haces?',o:[['Inmunoglobulina anti-D en las primeras 72 h',1,'A toda Rh negativa tras un trauma, con orientación de obstetricia sobre la dosis.'],['Nada si no hay sangrado vaginal visible',0,'La hemorragia feto-materna puede ser oculta.']]},
+{q:'Necesita tubo de tórax izquierdo. ¿Dónde?',o:[['1–2 espacios más alto de lo habitual por elevación del diafragma',1,'Y las vías venosas, por encima del diafragma.'],['Igual que en una no embarazada',0,'El diafragma está elevado; riesgo de lesión abdominal.']]}]},
+{t:'Incendio en casa',s:'Quemaduras · E',v:['FC 120','PAS 110','Voz ronca','Peso 70 kg','SCT 40 %'],
+intro:'Varón de 70 kg rescatado de un incendio en espacio cerrado. Quemaduras en tórax, ambos brazos y cara. Voz ronca, hollín en la boca, vibrisas quemadas.',
+steps:[{q:'¿Vía aérea?',o:[['Intubación precoz por un experto: el edema progresa',1,'Ronquera, hollín y quemadura facial en espacio cerrado predicen obstrucción. Si esperas al estridor, puede ser imposible.'],['Oxígeno y vigilar',0,'El edema empeora en horas y cierra la vía aérea.']]},
+{q:'Aún en la revisión primaria, sin SCT calculada. ¿Ritmo de fluidos?',o:[['Ringer lactato a 500 mL/h (≥ 13 años)',1,'Ritmo fijo por edad: ≤ 5 años 125, 6–12 años 250, ≥ 13 años 500 mL/h.'],['Esperar a calcular la superficie',0,'El retraso favorece el shock del quemado.']]},
+{q:'En la secundaria: 40 % SCT de 2.º y 3.er grado, 70 kg. ¿Ritmo ajustado?',m:'f:nueves_adulto',o:[['2 × 70 × 40 = 5600 mL; ÷ 16 = 350 mL/h, ajustado cada hora a 0,5 mL/kg/h de diuresis',1,'Ajusta cada hora: diuresis baja → +10–30 %; alta → −10–30 %.'],['4 × 70 × 40 = 11 200 mL, la mitad en 8 h',0,'4 mL es solo para quemadura eléctrica en la 11.ª ed. y el ajuste es horario.']]},
+{q:'Quemadura circunferencial del tórax y le cuesta ventilar. ¿Qué haces?',m:'f:escarotomia',o:[['Escarotomía torácica',1,'La escara rígida impide la expansión.'],['Aumentar la presión del respirador',0,'No soluciona la restricción mecánica.']]}]},
+{t:'Anciana de 82 años que "solo se cayó"',s:'Adulto mayor',v:['FC 78','PAS 108','Toma bisoprolol','Toma apixabán','GCS 14'],
+intro:'Mujer de 82 años, caída desde su altura. Hematoma frontal, algo desorientada. Dolor en parrilla costal derecha. "Está estable".',
+steps:[{q:'¿Está realmente estable?',o:[['No necesariamente: PAS < 110 ya es hipotensión en > 65 años y el betabloqueante oculta la taquicardia',1,'Mira lactato y déficit de bases. IS ≥ 0,7 en mayores predice transfusión.'],['Sí, FC 78 y PA 108 son normales',0,'Error típico en geriatría.']]},
+{q:'TAC craneal: pequeño hematoma subdural. Toma apixabán. ¿Qué haces?',o:[['Revertir: andexanet alfa o CCP de 4 factores según protocolo',1,'Anti-Xa: andexanet o CCP. Dabigatrán: idarucizumab. Warfarina: vitamina K + CCP.'],['Vitamina K sola',0,'La vitamina K no revierte los anti-Xa.']]},
+{q:'Tiene 3 fracturas costales. ¿Riesgo principal?',o:[['Neumonía por dolor y mala mecánica: analgesia multimodal y centro de trauma',1,'Incluso lesiones "menores" son graves en el frágil.'],['Ninguno, alta con paracetamol',0,'Alta morbimortalidad en mayores.']]}]},
+{t:'Incidente con múltiples víctimas',s:'Triaje y catástrofes',v:['12 víctimas','2 médicos','1 quirófano'],
+intro:'Explosión en una fábrica. Llegan muchas víctimas a la vez a tu hospital comarcal.',
+steps:[{q:'Víctima A: inconsciente, respira con dificultad, quemaduras del 95 %. Con los recursos actuales:',o:[['Expectante: cuidados de confort, reevaluar si llegan recursos',1,'Grave pero sin posibilidad razonable de sobrevivir con lo disponible.'],['Inmediato',0,'Consumiría recursos que salvarían a varios.']]},
+{q:'Víctima B: consciente, con pulso, sin dificultad respiratoria, fractura abierta de tibia.',o:[['Diferido (amarillo)',1,'Lesión significativa sin amenaza vital inmediata.'],['Mínimo (verde)',0,'Una fractura abierta es lesión significativa.'],['Inmediato (rojo)',0,'No hay amenaza vital ahora mismo.']]},
+{q:'Víctima C: sangrado exanguinante de brazo, consciente.',o:[['Inmediato (rojo): torniquete ya',1,'Hemorragia vital con alta probabilidad de supervivencia si se actúa.'],['Diferido',0,'Morirá esperando.']]}]}
+];
+
+/* ---------- EXAMEN ---------- */
+const Q=[
+['¿Qué representa la "x" del xABCDE?','Control de la hemorragia externa exanguinante',['Exposición completa','Radiografía de tórax','Extricación'],'La 11.ª ed. añade la x antes de la A: el sangrado masivo mata antes que la obstrucción.'],
+['Un torniquete está bien apretado cuando…','Se detiene el sangrado y desaparece el pulso distal',['El paciente deja de sentir dolor','Persiste el pulso distal débil','La piel distal está roja'],'Si queda pulso, la arteria sigue abierta.'],
+['Distancia recomendada del torniquete a la herida','5–8 cm proximal, nunca sobre una articulación',['Justo sobre la herida','En la raíz del miembro siempre','15–20 cm proximal'],''],
+['Confirmación de intubación traqueal','CO₂ espirado sostenido en al menos 7 respiraciones',['Auscultación de ambos campos','Empañamiento del tubo','Radiografía de tórax'],'La capnografía es el estándar.'],
+['Definición ATLS de vía aérea definitiva','Tubo en la tráquea con balón inflado por debajo de las cuerdas vocales',['Mascarilla laríngea bien sellada','Cánula orofaríngea','Cualquier dispositivo supraglótico'],''],
+['Tamaño de tubo en un niño de 8 años','5,5',['4,0','6,5','7,0'],'8/4 + 3,5 = 5,5.'],
+['Diagnóstico del neumotórax a tensión','Clínico',['Radiografía de tórax','TAC','Gasometría'],'No se retrasa el tratamiento por una prueba.'],
+['Puntos de descompresión con aguja','2.º EIC línea medioclavicular o pliegue inframamario entre axilar anterior y media',['5.º EIC paraesternal','7.º EIC línea axilar posterior','Subxifoideo'],''],
+['La decisión de toracotomía en el hemotórax se basa principalmente en…','El estado fisiológico y el sangrado continuo',['Un débito inicial fijo del tubo','El tamaño en la radiografía','La edad'],'Cambio importante de la 11.ª edición.'],
+['Calibre de tubo para hemotórax masivo','≥ 24 Fr',['12 Fr','8 Fr pigtail obligatorio','≥ 40 Fr siempre'],''],
+['Causa más frecuente de shock en trauma','Hemorragia',['Neumotórax a tensión','Shock neurogénico','Contusión cardíaca'],''],
+['Índice de shock normal','≤ 0,7',['≤ 1,2','≥ 1','≤ 1,5'],'≥ 1 se asocia a mayor mortalidad.'],
+['Hipotensión permisiva en penetrante de torso sin TCE','PAS en torno a 90 mm Hg con bolos de 100–200 mL',['PAS 60','PAS 130','PAM 100'],''],
+['Si hay TCE, lesión medular o HTA previa, objetivo de PAS','110 mm Hg',['80 mm Hg','90 mm Hg','70 mm Hg'],''],
+['Pauta de TXA en hemorragia','1 g en las primeras 3 h + 1 g en 8 h (o 2 g en bolo)',['1 g a las 6 h','Solo si fibrinógeno bajo','10 mg/kg/h 24 h'],''],
+['Si no hay sangre disponible en un adulto en shock, empieza con','250–500 mL de cristaloide',['2 L de cristaloide','1 L de coloide','Hipertónico 7,5 %'],''],
+['Nueva forma de graduar la pérdida de sangre en la 11.ª ed.','Gravedad de la hemorragia: menor, moderada, mayor y masiva',['Clases I–IV con porcentajes','Escala de Mallampati','Índice ABC'],'El manual insiste en que importa el sangrado continuo, no un volumen concreto.'],
+['Clasificación TCE grave','GCS ≤ 8',['GCS ≤ 10','GCS 9–12','GCS ≤ 13'],''],
+['Objetivo de PAS en TCE en ≥ 15 años','≥ 100 mm Hg',['≥ 80','≥ 90','≥ 140'],''],
+['Objetivo de PAM en lesión medular aislada','85–90 mm Hg',['65','70','110'],''],
+['En las primeras 24 h del TCE se evita…','Hiperventilación profiláctica con PaCO₂ < 30 mm Hg',['Oxígeno','Sedación','Elevar la cabecera'],''],
+['Dosis de manitol 20 %','1 g/kg (5 mL/kg)',['0,1 g/kg','3 g/kg','20 mL/kg'],''],
+['Profilaxis anticomicial en TCE','Levetiracetam, máximo 7 días',['Ácido valproico','Fenitoína 6 meses','No está indicada nunca'],'El valproato se asocia a mayor mortalidad.'],
+['Ritmo de Ringer lactato en quemado ≥ 20 % en la primaria, paciente de 9 años','250 mL/h',['125 mL/h','500 mL/h','1000 mL/h'],''],
+['Fórmula ajustada para adulto quemado','2 mL × kg × % SCT ÷ 16 = mL/h',['4 mL × kg × % SCT, mitad en 8 h','3 mL × kg × % SCT ÷ 24','1 mL × kg × % SCT'],''],
+['Fórmula para quemadura eléctrica','4 mL × kg × % SCT ÷ 16',['2 mL × kg × % SCT ÷ 16','No necesita fluidos','6 mL'],''],
+['Diuresis objetivo en orina pigmentada (adulto)','100 mL/h',['30 mL/h','0,5 mL/kg/h','200 mL/h'],''],
+['Si la diuresis del quemado está por debajo del objetivo…','Subir el ritmo un 10–30 %',['Dar furosemida','Doblar el ritmo','No cambiar hasta las 8 h'],''],
+['En quemaduras por ácido fluorhídrico','Calcio tópico inmediato',['Neutralizar con base','Bicarbonato IV','Solo frío'],''],
+['Primer bolo en niño en shock','20 mL/kg de cristaloide (o 10 mL/kg de sangre si hay)',['40 mL/kg','10 mL/kg de coloide','5 mL/kg'],''],
+['Causa más frecuente de muerte evitable en niños traumatizados','No oxigenar ni ventilar',['Hemorragia','TCE','Hipotermia'],''],
+['Diuresis objetivo en lactante','1–2 mL/kg/h',['0,5 mL/kg/h','3–4 mL/kg/h','30 mL/h'],''],
+['Hipotensión en > 65 años se define como','PAS < 110 mm Hg',['PAS < 90','PAS < 80','PAM < 50'],''],
+['Reversión del dabigatrán','Idarucizumab',['Vitamina K','Protamina','Andexanet'],''],
+['Desde qué semana la cava puede comprimirse','Desde la semana 18–20',['Solo a término','Semana 8','Semana 36'],''],
+['La causa más frecuente de muerte fetal en trauma','La muerte materna',['Desprendimiento','Rotura uterina','Lesión directa'],''],
+['Anti-D en Rh negativa tras trauma','En las primeras 72 h',['Solo si hay sangrado','A las 2 semanas','Nunca en el 3.er trimestre'],''],
+['Accesos venosos en la embarazada avanzada','Por encima del diafragma',['Siempre femorales','Intraóseo tibial preferente','Da igual'],''],
+['Sangre en meato uretral. Conducta','Uretrografía antes de sondar',['Sondar con sonda fina','Sonda de 3 vías','Punción suprapúbica siempre'],''],
+['Rx de tórax normal en desaceleración','No descarta lesión aórtica contusa',['Descarta lesión aórtica','Indica alta','Descarta contusión'],''],
+['Cinturón pélvico: dónde','A nivel de los trocánteres mayores',['Crestas ilíacas','Abdomen','Rodillas'],''],
+['Índice tobillo-brazo sugestivo de lesión vascular','< 0,9',['< 1,3','> 1','< 0,3 solamente'],''],
+['Delta P preocupante para síndrome compartimental','< 30 mm Hg',['> 30 mm Hg','< 60 mm Hg','= 0'],''],
+['Puntuación ABC ≥ 2 sugiere','Necesidad de transfusión masiva',['Lesión cerebral','Alta segura','Neumotórax'],'Criterios: PAS ≤ 90, FC ≥ 120, FAST+, penetrante de torso.'],
+['RCP fútil en trauma cerrado tras','> 10 minutos sin signos de vida',['> 30 min','> 5 min','> 60 min'],'15 min en penetrante.'],
+['Asertividad graduada CUS','Concerned – Uncomfortable – Safety issue',['Call – Update – Stop','Check – Understand – Say','Command – Unite – Solve'],''],
+['Herramienta de transferencia a la llegada','MIST',['SAMPLE','AVPU','HARK'],'Mecanismo, Lesiones, Signos y síntomas, Tratamiento.'],
+['Comunicación de traslado en la 11.ª ed.','S-xABCDE-BAR',['SBAR clásico','SOAP','ISBAR-OE'],''],
+['Las 4 R de la atención informada en trauma','Realizar, Reconocer, Responder, evitar Retraumatizar',['Reanimar, Revisar, Reevaluar, Remitir','Recibir, Registrar, Reportar, Revisar','Ninguna'],''],
+['Las tres "constantes" del ojo','Agudeza visual, presión intraocular y pupilas',['Color, dolor, lágrimas','Motilidad, párpados, córnea','Fondo, campo, color'],''],
+['Síndrome compartimental orbitario','Cantotomía lateral y cantólisis',['Parche compresivo','Manitol solo','Esperar a oftalmología'],''],
+['Categoría de triaje: consciente, con pulso, sin dificultad respiratoria y lesiones menores','Mínimo (verde)',['Diferido','Expectante','Inmediato'],''],
+['Fases de la gestión de catástrofes','Preparación, respuesta y recuperación',['Alerta, alarma, fin','Triaje, tratamiento, transporte','Solo respuesta'],'']
+];
+
+/* ---------- FICHAS ---------- */
+const FC=[['¿Qué va antes, la x o la A?','La x: el sangrado exanguinante se controla antes que la vía aérea.'],['Escalera de la x','Presión directa → empaquetado → torniquete.'],['Torniquete: 3 reglas','Sobre piel · 5–8 cm proximal, no en articulación · hasta perder pulso distal; anota la hora.'],['Vía aérea definitiva','Tubo en tráquea con balón inflado bajo las cuerdas.'],['Tubo pediátrico','Edad/4 + 3,5 (con balón).'],['Confirmar tubo','CO₂ espirado en ≥ 7 respiraciones.'],['Si falla el primer intento de intubación…','Cambia algo: técnica, dispositivo u operador.'],['¿No intubo, no oxigeno?','Cricotiroidotomía quirúrgica.'],['Agujas de descompresión','2.º EIC medioclavicular o pliegue inframamario (AAA–AMA).'],['Toracostomía digital','5.º EIC entre axilar anterior y media.'],['Hemotórax masivo','Tubo ≥ 24 Fr; cirugía según fisiología.'],['Uno en el suelo y cuatro más','Externo + tórax, abdomen, pelvis/retroperitoneo, huesos largos.'],['Índice de shock','FC/PAS. Normal ≤ 0,7; ≥ 1 peor pronóstico.'],['Hipotensión permisiva','PAS 90 con bolos de 100–200 mL; 110 si TCE, médula o HTA.'],['Sangre en la hemorragia','Sangre total o 1:1:1. Sin sangre: 250–500 mL cristaloide (10 mL/kg niño < 20 kg).'],['TXA','< 3 h: 1 g + 1 g en 8 h, o 2 g bolo.'],['Puntuación ABC','PAS ≤ 90, FC ≥ 120, FAST+, penetrante torso. ≥ 2 → transfusión masiva.'],['Gravedad TCE por GCS','Grave ≤ 8 · Moderado 9–12 · Leve 13–15.'],['PA en TCE / médula','TCE: PAS ≥ 100 (≥ 15 años). Médula: PAM 85–90.'],['Herniación: rescate','ETCO₂ 30–35 breve, hipertónico 5 % 250 mL o manitol 1 g/kg, cabecera, neurocirugía.'],['Quemado ≥ 20 %, ritmo fijo','≤ 5 a: 125 · 6–12 a: 250 · ≥ 13 a: 500 mL/h de RL.'],['Fórmula ajustada','Adulto 2, niño < 13 a 3, eléctrica 4 mL × kg × %SCT ÷ 16.'],['Diuresis del quemado','Adulto 0,5 mL/kg/h · niño 1 · orina pigmentada 100 mL/h adulto (2 mL/kg/h niño).'],['Palma del paciente','≈ 1 % de SCT (palma + dedos).'],['Bolo pediátrico','20 mL/kg cristaloide → 10 mL/kg sangre.'],['PAS mínima en niño','70 + 2 × edad.'],['Hipotensión en el mayor','PAS < 110 mm Hg.'],['Embarazo: posición','Desplazamiento uterino a la izquierda.'],['Anti-D','Toda Rh negativa, < 72 h.'],['Desprendimiento','Clínico; mayoría < 6 h, hasta 24 h.'],['Sangre en meato','No sondar: uretrografía.'],['Cinturón pélvico','Sobre trocánteres mayores.'],['ITB patológico','< 0,9.'],['Delta P','Diastólica − presión compartimento < 30 mm Hg = sospecha.'],['RCP fútil','> 10 min cerrado, > 15 min penetrante sin signos de vida.'],['MIST','Mecanismo, Lesiones (Injuries), Signos y síntomas, Tratamiento.'],['S-xABCDE-BAR','Situación, xABCDE, Background, Assessment, Recomendación.'],['AMPLE','Alergias, Medicación, Pasado/embarazo, Última comida, Eventos/entorno.'],['CUS','Me preocupa · Me incomoda · Problema de seguridad.'],['Las 4 R','Realizar, Reconocer, Responder, evitar Retraumatizar.'],['Ojo: constantes','Visión, presión, pupilas. Químico: irrigar, irrigar, irrigar.']];
+
+/* ---------- RENDER: INICIO ---------- */
+const PLAN=[['Día 1','Capítulos 1–3 + animación del torniquete + caso del motorista.'],['Día 2','Capítulos 4–5 + animación del neumotórax a tensión + caso de la caída.'],['Día 3','Capítulo 6 + taponamiento y pelvis + caso del atropello + tabla de gravedad de hemorragia.'],['Día 4','Capítulos 7–9 + herniación + casos TCE e incendio + calculadora de quemados.'],['Día 5','Capítulos 10–13 + embarazo + casos pediátrico, obstétrico y anciana.'],['Día 6','Capítulos 14–24 + caso de catástrofe + fichas completas.'],['Día 7','Examen completo dos veces, repasa fallos y lee "Día del curso".']];
+$('#plan').innerHTML=PLAN.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+let done=store.get('done',[]);
+function prog(){const qs=store.get('qbest',0);const pct=Math.round((done.length/CH.length)*70+Math.min(qs,100)*.3);$('#progBar').style.width=pct+'%';$('#progTxt').textContent=`${done.length} de ${CH.length} capítulos estudiados · mejor examen ${qs} % · progreso global ${pct} %`}
+
+/* ECG del monitor */
+{let ph=0;const L=$('#ecgL');function ecg(){ph+=4;let pts=[];for(let x=0;x<=600;x+=4){const u=((x+ph)%150)/150;let y=70;if(u>.42&&u<.46)y=70-(u-.42)*400;else if(u>.46&&u<.5)y=54+(u-.46)*1800;else if(u>.5&&u<.54)y=126-(u-.5)*1400;else if(u>.62&&u<.74)y=70-Math.sin((u-.62)/.12*Math.PI)*12;pts.push(x+','+y.toFixed(1))}L.setAttribute('points',pts.join(' '));if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(ecg)}ecg()}
+
+/* ---------- LIBRO ---------- */
+let sec=0;
+$('#secs').innerHTML=['Todos','Sección I · Evaluación y reanimación','Sección II · Temas transversales','Sección III · Lesiones específicas'].map((s,i)=>`<button data-s="${i}" class="${i?'':'on'}">${s}</button>`).join('');
+$('#secs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sec=+b.dataset.s;$$('#secs button').forEach(x=>x.classList.toggle('on',x===b));renderCh()});
+function renderCh(){const q=$('#q').value.toLowerCase().trim();
+$('#chs').innerHTML=CH.filter(c=>(!sec||c.s===sec)&&(!q||JSON.stringify(c).toLowerCase().includes(q))).map(c=>`<details class="ch" ${q?'open':''}><summary><span class="num">${c.n}</span><b>${c.t}</b><span class="done">${done.includes(c.n)?'✓ estudiado':''}</span></summary><div class="chb">
+<p class="idea">${c.idea}</p>
+<div class="cols"><div><h4>Puntos clave</h4><ul>${c.k.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+${c.num.length?`<div class="nums"><h4>Números que caen en examen</h4><ul>${c.num.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+${c.e.length?`<div class="err"><h4>Errores típicos</h4><ul>${c.e.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div>
+${(c.f||[]).map(fig).join('')}
+<button data-listen="${c.n}">Escuchar en modo podcast</button> <button class="${done.includes(c.n)?'':'pri'}" data-done="${c.n}">${done.includes(c.n)?'Desmarcar':'Marcar como estudiado'}</button></div></details>`).join('')||'<p>Sin resultados.</p>'}
+$('#q').addEventListener('input',renderCh);
+$('#chs').addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(!b)return;const n=+b.dataset.done;done=done.includes(n)?done.filter(x=>x!==n):[...done,n];store.set('done',done);const op=b.closest('details');renderCh();prog();const d=[...$$('#chs details')].find(x=>x.querySelector(`[data-done="${n}"]`));if(d)d.open=true});
+
+/* ---------- XABCDE ---------- */
+let si=0;
+function renderSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<button class="${i===si?'on':''}" data-i="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');const s=STEPS[si];
+$('#stepPane').innerHTML=`<div class="big">${s[0]}</div><h3>${s[1]}</h3><p style="font-size:18px">${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="secs">${si>0?'<button data-m="-1">← Anterior</button>':''}${si<5?'<button class="pri" data-m="1">Siguiente →</button>':'<a class="tile" href="#casos" style="padding:10px 14px">Practica con un caso →</a>'}</div>`}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){si=+b.dataset.i;renderSteps()}});
+$('#stepPane').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){si+= +b.dataset.m;renderSteps()}});
+
+/* ---------- ANIMACIONES ---------- */
+let ai=0,at=0,playing=false,last=0;
+const svg=$('#anim');
+function capFor(a,t){let c=a.cap[0][1];for(const x of a.cap)if(t>=x[0])c=x[1];return c}
+function frame(){const a=ANIM[ai];svg.innerHTML=a.draw(at);$('#acap').textContent=capFor(a,at);$('#aseek').value=Math.round(at*1000);$('#atime').textContent=Math.round(at*a.dur)+' / '+a.dur+' s'}
+function loop(ts){if(!playing)return;if(last)at+=(ts-last)/1000/ANIM[ai].dur;last=ts;if(at>=1){at=1;playing=false;$('#aplay').textContent='↺ Repetir'}frame();if(playing)requestAnimationFrame(loop)}
+function selAnim(i){ai=i;at=0;playing=false;$('#aplay').textContent='▶ Reproducir';$$('#vtabs button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#afig').innerHTML='<h3>Figuras que buscar en tu manual</h3>'+ANIM[i].figs.map(fig).join('');frame()}
+$('#vtabs').innerHTML=ANIM.map((a,i)=>`<button data-i="${i}">${a.t}</button>`).join('');
+$('#vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selAnim(+b.dataset.i)});
+$('#aplay').addEventListener('click',()=>{if(at>=1)at=0;playing=!playing;$('#aplay').textContent=playing?'❚❚ Pausa':'▶ Reproducir';last=0;if(playing)requestAnimationFrame(loop)});
+$('#aseek').addEventListener('input',e=>{at=e.target.value/1000;playing=false;$('#aplay').textContent='▶ Reproducir';frame()});
+
+/* ---------- CASOS ---------- */
+let cs=null;const caseScore=store.get('cases',{});
+function caseList(){cs=null;$('#caseArea').innerHTML=`<p style="color:var(--mute)">Elige un caso. Cada paso muestra lo que verías en la sala; algunas decisiones vienen con animación o con la figura del manual que conviene repasar.</p><div class="cases">${CASES.map((c,i)=>`<button class="case" data-c="${i}"><h3>${c.t}</h3><small>${c.s}${caseScore[i]!=null?` · tu nota ${caseScore[i]}/${c.steps.length}`:''}</small></button>`).join('')}</div>`}
+function media(m){if(!m)return'';const[k,v]=m.split(':');if(k==='f')return fig(v);const idx=ANIM.findIndex(a=>a.id===v);return `<div class="player"><div class="stage"><svg viewBox="0 0 800 450" class="mini" data-a="${idx}"></svg><div class="cap"></div></div><div class="ctrl"><button class="pri" data-play="${idx}">▶ Ver animación: ${ANIM[idx].t}</button></div></div>`}
+function caseStep(){const c=CASES[cs.i],s=c.steps[cs.k];
+$('#caseArea').innerHTML=`<div class="scene"><button data-back>← Todos los casos</button><h2 style="margin-top:12px">${c.t}</h2><div class="vitals">${c.v.map(x=>`<span>${x}</span>`).join('')}</div>${cs.k===0?`<p style="font-size:18px">${c.intro}</p>`:''}<p class="stepn">Decisión ${cs.k+1} de ${c.steps.length}</p><h3>${s.q}</h3>${media(s.m)}<div class="opts">${s.o.map((o,j)=>`<button data-o="${j}">${o[0]}</button>`).join('')}</div><div class="fb" id="cfb"></div></div>`;
+const m=$('#caseArea svg.mini');if(m){const a=ANIM[+m.dataset.a];m.innerHTML=a.draw(0);m.nextElementSibling.textContent=capFor(a,0)}}
+$('#caseArea').addEventListener('click',e=>{const t=e.target;
+if(t.closest('[data-c]')){cs={i:+t.closest('[data-c]').dataset.c,k:0,ok:0,ans:false};caseStep();window.scrollTo(0,0);return}
+if(t.closest('[data-back]')){caseList();return}
+const p=t.closest('[data-play]');if(p){const a=ANIM[+p.dataset.play],sv=$('#caseArea svg.mini'),cp=sv.nextElementSibling;let tt=0,l=0;p.disabled=true;const run=ts=>{if(l)tt+=(ts-l)/1000/a.dur;l=ts;if(tt>1)tt=1;sv.innerHTML=a.draw(tt);cp.textContent=capFor(a,tt);if(tt<1)requestAnimationFrame(run);else{p.disabled=false;p.textContent='↺ Ver de nuevo'}};requestAnimationFrame(run);return}
+const o=t.closest('[data-o]');if(o&&!cs.ans){const s=CASES[cs.i].steps[cs.k],j=+o.dataset.o;cs.ans=true;if(s.o[j][1])cs.ok++;
+$$('#caseArea [data-o]').forEach((b,x)=>{if(s.o[x][1])b.classList.add('ok');else if(x===j)b.classList.add('ko')});
+const fb=$('#cfb');fb.classList.add('on');const last=cs.k===CASES[cs.i].steps.length-1;
+fb.innerHTML=`<b style="color:${s.o[j][1]?'var(--ok)':'var(--ko)'}">${s.o[j][1]?'Correcto.':'No es lo mejor.'}</b> ${s.o[j][2]}${s.o[j][1]?'':`<br><br><b>La buena:</b> ${s.o.find(x=>x[1])[2]}`}<div class="secs"><button class="pri" data-next>${last?'Ver resultado':'Siguiente decisión →'}</button></div>`;return}
+if(t.closest('[data-next]')){const c=CASES[cs.i];if(cs.k<c.steps.length-1){cs.k++;cs.ans=false;caseStep()}else{caseScore[cs.i]=cs.ok;store.set('cases',caseScore);$('#caseArea').innerHTML=`<div class="scene"><h2>${c.t}</h2><div class="score">${cs.ok}/${c.steps.length}</div><p>${cs.ok===c.steps.length?'Perfecto: así se lidera una reanimación.':'Repite el caso hasta hacerlo perfecto y relee el capítulo correspondiente.'}</p><div class="secs"><button class="pri" data-c="${cs.i}">Repetir</button><button data-back>Otros casos</button></div></div>`}}});
+
+/* ---------- EXAMEN ---------- */
+let qs=null;let fails=store.get('fails',[]);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startQ(ids){qs={ids,i:0,ok:0,ans:false};showQ()}
+function showQ(){const q=Q[qs.ids[qs.i]];const opts=shuffle([q[1],...q[2]]);qs.opts=opts;
+$('#qArea').innerHTML=`<div class="qbox"><div class="qtop"><span>Pregunta ${qs.i+1} de ${qs.ids.length}</span><span>Aciertos ${qs.ok}</span></div><h3 style="margin-top:8px">${q[0]}</h3><div class="opts">${opts.map((o,j)=>`<button data-a="${j}">${o}</button>`).join('')}</div><div class="fb" id="qfb"></div></div>`}
+$('#qArea').addEventListener('click',e=>{const b=e.target.closest('[data-a]');const id=qs&&qs.ids[qs.i];
+if(b&&!qs.ans){qs.ans=true;const q=Q[id],ch=qs.opts[+b.dataset.a],ok=ch===q[1];if(ok){qs.ok++;fails=fails.filter(x=>x!==id)}else if(!fails.includes(id))fails.push(id);store.set('fails',fails);
+$$('#qArea [data-a]').forEach(x=>{if(qs.opts[+x.dataset.a]===q[1])x.classList.add('ok');else if(x===b)x.classList.add('ko')});
+const fb=$('#qfb');fb.classList.add('on');fb.innerHTML=`<b style="color:${ok?'var(--ok)':'var(--ko)'}">${ok?'Correcto.':'Incorrecto.'}</b> Respuesta: ${q[1]}. ${q[3]}<div class="secs"><button class="pri" data-qn>${qs.i<qs.ids.length-1?'Siguiente →':'Ver nota'}</button></div>`;return}
+if(e.target.closest('[data-qn]')){if(qs.i<qs.ids.length-1){qs.i++;qs.ans=false;showQ()}else{const p=Math.round(qs.ok/qs.ids.length*100);if(qs.ids.length>=20)store.set('qbest',Math.max(p,store.get('qbest',0)));prog();$('#qArea').innerHTML=`<div class="qbox"><div class="score">${p} %</div><p>${qs.ok} de ${qs.ids.length}. ${p>=90?'Nivel de sobresaliente.':p>=80?'Aprobado holgado: pule los fallos.':'Repasa los capítulos de tus fallos y repite.'}</p></div>`}}});
+$('#qStart').onclick=()=>startQ(shuffle(Q.map((_,i)=>i)).slice(0,20));
+$('#qAll').onclick=()=>startQ(shuffle(Q.map((_,i)=>i)));
+$('#qFail').onclick=()=>fails.length?startQ(shuffle(fails)):($('#qArea').innerHTML='<div class="qbox">No tienes fallos guardados todavía. Haz un examen primero.</div>');
+
+/* ---------- FICHAS ---------- */
+let known=store.get('known',[]),fi=0;
+function deck(){const d=FC.map((_,i)=>i).filter(i=>!known.includes(i));return d.length?d:FC.map((_,i)=>i)}
+let dk=deck();
+function showF(){const i=dk[fi%dk.length];$('#flip').classList.remove('on');$('#ff').textContent=FC[i][0];$('#fb').textContent=FC[i][1];$('#fCount').textContent=`${known.length} de ${FC.length} dominadas · tarjeta ${fi%dk.length+1} de ${dk.length}`}
+$('#flip').onclick=()=>$('#flip').classList.toggle('on');
+$('#fNext').onclick=()=>{fi++;showF()};$('#fPrev').onclick=()=>{fi=(fi-1+dk.length)%dk.length;showF()};
+$('#fYes').onclick=()=>{const i=dk[fi%dk.length];if(!known.includes(i))known.push(i);store.set('known',known);dk=deck();showF()};
+$('#fNo').onclick=()=>{const i=dk[fi%dk.length];known=known.filter(x=>x!==i);store.set('known',known);fi++;showF()};
+
+/* ---------- CALCULADORAS ---------- */
+const GCS={o:[[4,'Espontánea'],[3,'Al sonido'],[2,'A la presión'],[1,'Ninguna']],v:[[5,'Orientado'],[4,'Confuso'],[3,'Palabras'],[2,'Sonidos'],[1,'Ninguna']],m:[[6,'Obedece'],[5,'Localiza'],[4,'Flexión normal (retirada)'],[3,'Flexión anómala'],[2,'Extensión'],[1,'Ninguna']]};
+const sel=(id,arr)=>`<select id="${id}">${arr.map(a=>`<option value="${a[0]}">${a[0]} · ${a[1]}</option>`).join('')}</select>`;
+$('#calcs').innerHTML=`
+<div class="calc"><h3>Quemados: fluidos</h3><label for="bA">Edad (años)</label><input id="bA" type="number" inputmode="decimal" value="35"><label for="bW">Peso (kg)</label><input id="bW" type="number" inputmode="decimal" value="70"><label for="bS">% SCT (2.º y 3.er grado)</label><input id="bS" type="number" inputmode="decimal" value="40"><label for="bT">Tipo</label><select id="bT"><option value="t">Térmica o química</option><option value="e">Eléctrica</option></select><div class="out" id="bO"></div></div>
+<div class="calc"><h3>Niño: peso y dosis</h3><label for="pA">Edad (años)</label><input id="pA" type="number" inputmode="decimal" value="4"><label for="pW">Peso (kg, si lo sabes)</label><input id="pW" type="number" inputmode="decimal" placeholder="opcional"><div class="out" id="pO"></div></div>
+<div class="calc"><h3>Glasgow</h3><label for="gO">Ojos</label>${sel('gO',GCS.o)}<label for="gV">Verbal</label>${sel('gV',GCS.v)}<label for="gM">Motor</label>${sel('gM',GCS.m)}<div class="out" id="gOut"></div></div>
+<div class="calc"><h3>Índice de shock</h3><label for="sF">FC (lpm)</label><input id="sF" type="number" inputmode="decimal" value="120"><label for="sP">PAS (mm Hg)</label><input id="sP" type="number" inputmode="decimal" value="95"><label for="sE">Edad</label><input id="sE" type="number" inputmode="decimal" value="40"><div class="out" id="sO"></div></div>
+<div class="calc"><h3>Puntuación ABC (transfusión masiva)</h3>${[['a1','PAS ≤ 90 mm Hg'],['a2','FC ≥ 120 lpm'],['a3','FAST positivo'],['a4','Trauma penetrante de torso']].map(x=>`<label class="chk"><input type="checkbox" id="${x[0]}">${x[1]}</label>`).join('')}<div class="out" id="aO"></div></div>
+<div class="calc"><h3>Objetivo de presión</h3><label for="oC">Situación</label><select id="oC"><option value="p">Hemorragia, penetrante de torso, sin TCE</option><option value="t">TCE (≥ 15 años)</option><option value="m">Lesión medular aislada</option><option value="h">Hemorragia + HTA previa</option><option value="v">Mayor de 65 años</option></select><div class="out" id="oO"></div></div>`;
+const v=id=>parseFloat($('#'+id).value);
+function calc(){
+{const a=v('bA'),w=v('bW'),s=v('bS'),e=$('#bT').value==='e';const fixed=a<=5?125:a<=12?250:500;const k=e?4:(a<13?3:2);const tot=k*w*s;const uo=e?'100 mL/h adulto o 2 mL/kg/h niño si orina pigmentada':a<14?`${(w*1).toFixed(0)} mL/h (1 mL/kg/h)`:`30–50 mL/h (0,5 mL/kg/h)`;
+$('#bO').innerHTML=s>=20||e?`Primaria (ritmo fijo): <b>${fixed} mL/h</b> de RL<br>Secundaria: ${k} × ${w} × ${s} = ${Math.round(tot)} mL/24 h → <b>${Math.round(tot/16)} mL/h</b><br>Diuresis objetivo: ${uo}. Ajusta ±10–30 % cada hora.${a<13&&!e?'<br>Lactantes y niños pequeños: añade glucosado de mantenimiento.':''}`:'SCT < 20 %: no precisa reanimación formal con fórmula (salvo eléctrica).'}
+{const a=v('pA');const w=v('pW')||Math.round((a+4)*2);$('#pO').innerHTML=`Peso usado: <b>${w} kg</b>${v('pW')?'':' (estimado 2 × (edad + 4); usa cinta de longitud-peso)'}<br>Tubo: <b>${(a/4+3.5).toFixed(1)}</b> con balón<br>Bolo cristaloide 20 mL/kg: <b>${w*20} mL</b><br>Sangre 10 mL/kg: <b>${w*10} mL</b><br>PAS mínima ≈ <b>${Math.round(70+2*a)} mm Hg</b><br>Volemia ≈ ${w*80} mL · Diuresis ${a<1?'1–2':a<12?'1–1,5':'0,5'} mL/kg/h`}
+{const g=v('gO')+v('gV')+v('gM');$('#gOut').innerHTML=`GCS <b>${g}</b> (O${v('gO')} V${v('gV')} M${v('gM')}) · ${g<=8?'TCE grave: vía aérea definitiva':g<=12?'TCE moderado: TAC craneal':'TCE leve'}`}
+{const si=v('sF')/v('sP');const old=v('sE')>65;$('#sO').innerHTML=`IS = <b>${si.toFixed(2)}</b> · ${si>=1?'≥ 1: mayor mortalidad, piensa en sangre ya':si>=.8?'≥ 0,8: probable transfusión o cirugía':old&&si>=.7?'Mayor de 65 con IS ≥ 0,7: alta probabilidad de transfusión':si>.7?'Por encima de lo normal':'Normal (≤ 0,7)'}${old&&v('sP')<110?'<br>PAS < 110 en > 65 años = hipotensión.':''}`}
+{const n=['a1','a2','a3','a4'].filter(x=>$('#'+x).checked).length;$('#aO').innerHTML=`ABC = <b>${n}</b> · ${n>=2?'Activa el protocolo de transfusión masiva':'Transfusión masiva poco probable'}`}
+{const o={p:'PAS ≈ 90 mm Hg con bolos de 100–200 mL de producto hasta control quirúrgico.',t:'PAS ≥ 100 mm Hg. Nada de hipotensión permisiva.',m:'PAM 85–90 mm Hg (7 días); vasopresor si fallan los fluidos.',h:'PAS ≈ 110 mm Hg.',v:'Considera hipotensión toda PAS < 110 mm Hg.'};$('#oO').innerHTML=o[$('#oC').value]}}
+$('#calcs').addEventListener('input',calc);$('#calcs').addEventListener('change',calc);
+
+/* ---------- TABLAS ---------- */
+$('#tablas').innerHTML=`<h2>Tablas y mnemotecnias</h2>
+<h3>Gravedad de la hemorragia (sustituye a las clases I–IV)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Parámetro</th><th>Menor</th><th>Moderada</th><th>Mayor</th><th>Masiva*</th></tr></thead><tbody>
+${[['FC','Sin cambio','Sin cambio o ↑','↑ (> 100)','Muy ↑ (> 120)'],['PAS','Sin cambio','Sin cambio','Sin cambio o ↓','Muy ↓ (< 90)'],['Presión de pulso','Sin cambio','↓','↓','↓'],['FR','Sin cambio','Sin cambio o ↑','↑','↑'],['Consciencia','Sin cambio','Sin cambio','↓','Muy ↓'],['Déficit de bases','0 a −2','−2 a −6','−6 a −10','≤ −10'],['Hemoderivados','Improbable','Posible','Probable','Transfusión masiva'],['Respuesta','Rápida y sostenida','Bastante rápida','Transitoria','Mínima o nula'],['Control quirúrgico','Improbable','Posible','Probable','Casi seguro']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p style="color:var(--mute);margin-top:-12px">La respuesta depende de si sigue sangrando, no de un volumen concreto perdido. *La cuarta columna del manual corresponde al nivel que requiere protocolo de transfusión masiva.</p>
+<h3>Objetivos de presión arterial</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Situación</th><th>Objetivo</th></tr></thead><tbody>
+${[['Penetrante de torso sin TCE','PAS ≈ 90 (hipotensión permisiva)'],['Contuso con hemorragia','PAS 90 con bolos de 100–200 mL'],['TCE, ≥ 15 años','PAS ≥ 100'],['TCE, < 15 años','PAS > percentil 5: 70 + 2 × edad'],['Lesión medular','PAM 85–90 (> 90 en tabla de TCE/LM)'],['TCE, LM o HTA previa con hemorragia','PAS 110'],['Mayor de 65','PAS < 110 ya es hipotensión']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+<h3>Diuresis objetivo</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Paciente</th><th>Trauma</th><th>Quemado</th></tr></thead><tbody>
+<tr><td>Adulto</td><td>0,5 mL/kg/h</td><td>0,5 mL/kg/h (30–50 mL/h); 100 mL/h si orina pigmentada</td></tr><tr><td>Niño</td><td>1–1,5 mL/kg/h</td><td>1 mL/kg/h; 2 mL/kg/h si pigmentada</td></tr><tr><td>Lactante</td><td>1–2 mL/kg/h</td><td>1 mL/kg/h</td></tr></tbody></table></div>
+<h3>Triaje en incidentes con múltiples víctimas</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Categoría</th><th>Presentación</th><th>Acción</th></tr></thead><tbody>
+${[['Inmediato (rojo)','Inconsciente, sin pulso, dificultad respiratoria o hemorragia vital, Y probable supervivencia','Intervención salvadora ya'],['Diferido (amarillo)','Consciente, con pulso, sin compromiso vital, lesiones significativas','Vigilar y apoyar'],['Mínimo (verde)','Igual, con lesiones menores','Tratamiento menor y alta'],['Expectante','Compromiso vital pero improbable supervivencia con los recursos actuales','Confort; reclasificar si hay recursos'],['Fallecido (negro)','Sin signos de vida','Dejar o trasladar a mortuorio']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<h3>Reversión de anticoagulantes</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Fármaco</th><th>Reversión</th></tr></thead><tbody>
+<tr><td>Warfarina</td><td>Vitamina K 5–10 mg IV + CCP de 4 factores (o plasma)</td></tr><tr><td>Dabigatrán</td><td>Idarucizumab 5 g IV</td></tr><tr><td>Rivaroxabán, apixabán, edoxabán</td><td>Andexanet alfa o CCP de 4 factores; carbón activado si < 2 h</td></tr><tr><td>Heparina no fraccionada</td><td>Protamina 1 mg/100 U (máx. 50 mg)</td></tr><tr><td>Antiagregantes</td><td>Valorar desmopresina; TXA puede ayudar</td></tr></tbody></table></div>
+<h2>Mnemotecnias</h2>
+<div class="mn">
+<div><h3>MIST</h3><p><b>M</b>ecanismo</p><p><b>I</b>njuries (lesiones)</p><p><b>S</b>ignos y síntomas (GCS, constantes)</p><p><b>T</b>ratamiento y tendencias</p></div>
+<div><h3>S-xABCDE-BAR</h3><p><b>S</b>ituación</p><p><b>xABCDE</b>: hallazgos e intervenciones</p><p><b>B</b>ackground: AMPLE, fluidos, fármacos, imágenes</p><p><b>A</b>ssessment: estado y respuesta</p><p><b>R</b>ecomendación: transporte y necesidades</p></div>
+<div><h3>AMPLE</h3><p><b>A</b>lergias</p><p><b>M</b>edicación</p><p><b>P</b>asado / embarazo</p><p><b>L</b>ast meal: última comida</p><p><b>E</b>ventos / entorno</p></div>
+<div><h3>CUS</h3><p><b>C</b>oncerned: me preocupa…</p><p><b>U</b>ncomfortable: me incomoda…</p><p><b>S</b>afety: es un problema de seguridad, paramos.</p></div>
+<div><h3>4 R</h3><p><b>R</b>ealizar el impacto del trauma</p><p><b>R</b>econocer los signos</p><p><b>R</b>esponder como sistema</p><p>evitar <b>R</b>etraumatizar</p></div>
+<div><h3>NURSE</h3><p><b>N</b>ombrar la emoción</p><p><b>U</b>nderstand: entenderla</p><p><b>R</b>espetar</p><p><b>S</b>upport: apoyar</p><p><b>E</b>xplorar</p></div>
+<div><h3>Uno en el suelo y cuatro más</h3><p>Externo · tórax · abdomen · pelvis/retroperitoneo · huesos largos</p></div>
+<div><h3>Ojo: vida, miembro, vista</h3><p>Constantes: <b>visión</b>, <b>presión</b>, <b>pupilas</b></p></div>
+</div>`;
+
+/* ---------- CLAVES ---------- */
+const SRC={facs:['ACS: ATLS 11 (página oficial)','https://facs.org/quality-programs/trauma/education/advanced-trauma-life-support/atls-11'],hyb:['ACS Learning: requisitos para completar el curso ATLS 11','https://learning.facs.org/content/atls-11-hybrid-pilot-course'],lms:['ACS: vídeos y módulos obligatorios del ATLS 11 (PDF)','https://www.facs.org/media/l0un5o05/atls-11-required-videos-and-modules.pdf'],rcs:['Royal College of Surgeons of England: programa ATLS Provider 11.ª ed. (PDF)','https://www.rcseng.ac.uk/-/media/Files/RCS/Education-and-exams/Courses/ATLS-Provider--Programme--web.pdf'],nhs:['Whittington Health NHS: estructura y evaluación del curso ATLS','https://www.whittington.nhs.uk/default.asp?c=48185'],mayo:['Mayo Clinic: ATLS update, what trauma professionals need to know (2026)','https://www.mayoclinic.org/medical-professionals/trauma/news/atls-update-what-trauma-professionals-need-to-know/mac-20602992'],sgem:['SGEM Xtra: This one goes to 11, ATLS 11th Edition (2026)','https://thesgem.com/2026/03/sgem-xtra-this-one-goes-to-11-atls-11th-edition/'],cme:['ACS: cursos ATLS y créditos CME','https://www.facs.org/quality-programs/trauma/atls/courses'],tgn:['ATLS Spain: programa del curso en el H. U. Joan XXIII de Tarragona (PDF)','https://icscampdetarragona.cat/wp-content/uploads/2026/02/HorarioATLSTarragona10aedicion.pdf']};
+const sr=(...k)=>`<p class="src">Fuente: ${k.map(x=>`<a href="${SRC[x][1]}" target="_blank" rel="noopener">${SRC[x][0]}</a>`).join(' · ')}</p>`;
+$('#claves').innerHTML=`<h2>Claves para aprobar y ser proveedor ATLS</h2>
+<p class="idea">Para ser proveedor ATLS tienes que superar tres cosas: el escenario práctico de evaluación inicial, las habilidades que te evalúan durante el curso y el examen tipo test. Lo que más pesa es el escenario práctico.</p>
+<h3 style="margin-top:20px">1. Qué exige oficialmente el curso</h3>
+<div class="keyl">
+<div><b>Escenario de evaluación inicial "adecuado"</b>Un instructor o el director del curso tiene que valorar tu actuación en una simulación de evaluación inicial como de nivel suficiente.${sr('hyb')}</div>
+<div><b>Habilidades, conocimientos y actitud durante todo el curso</b>Te observan en todas las estaciones: priorizar el manejo, aplicar el trabajo en equipo y la comunicación, y hacer las revisiones primaria y secundaria.${sr('hyb','nhs')}</div>
+<div><b>Participación activa y examen tipo test aprobado</b>Hay que participar en todas las discusiones interactivas, superar las habilidades evaluadas y aprobar el examen de opción múltiple.${sr('hyb')}</div>
+<div><b>Nota del test</b>No he encontrado una nota de corte única publicada para España. Un hospital británico de referencia usa 40 preguntas con aprobado en 30 (75 %) y permite hasta dos repeticiones en tres meses. El ACS concede créditos CME con un mínimo del 75 % en el post-test. Pregunta el corte exacto a tu sede; entrena aquí apuntando a más del 90 %.${sr('nhs','cme')}</div>
+<div><b>Validez</b>Los profesionales tienen que recertificarse cada cuatro años, según los requisitos de su organismo.${sr('mayo')}</div>
+</div>
+<h3 style="margin-top:22px">2. El trabajo previo es obligatorio: hazlo entero</h3>
+<div class="keyl">
+<div><b>Manual, pre-test y vídeos en la plataforma LMS</b>En el formato tradicional son obligatorios el manual, el pre-test y los vídeos de revisión primaria, dinámica de equipo, aplicación de torniquete, ventilación con bolsa-mascarilla, mascarilla laríngea y revisión secundaria. En el formato híbrido también son obligatorios los módulos online.${sr('lms')}</div>
+<div><b>Qué significa para ti</b>Ve los vídeos de torniquete, bolsa-mascarilla y mascarilla laríngea justo antes del curso: son las habilidades nuevas que más se practican. Usa el modo podcast para repasar los capítulos.</div>
+</div>
+<h3 style="margin-top:22px">3. Cómo suele ser el curso</h3>
+<div class="keyl">
+<div><b>Dos días, el segundo con evaluación</b>Según el programa británico de la 11.ª edición, el primer día hay discusión de la evaluación inicial, una demostración de revisión primaria y escenarios de vía aérea y respiración. El segundo día terminan la práctica de evaluación inicial y se hacen el examen tipo test, los escenarios de triaje, la evaluación inicial y las repeticiones, antes de la reunión final de resultados.${sr('rcs')}</div>
+<div><b>En España</b>En España, ATLS Spain organiza el día de evaluación por grupos: unos hacen el examen escrito mientras otros pasan los escenarios de valoración inicial, y luego se intercambian.${sr('tgn')}</div>
+</div>
+<h3 style="margin-top:22px">4. Lo nuevo de la 11.ª edición: dónde pondrán el foco</h3>
+<div class="keyl">
+<div><b>xABCDE: la hemorragia va primero</b>Se añade la "x" de hemorragia exanguinante delante del ABCDE. Eso refuerza el torniquete precoz, la presión directa y los agentes hemostáticos.${sr('sgem','facs')}</div>
+<div><b>Reanimar el shock antes de intubar</b>Se insiste en corregir la hemodinámica antes de la secuencia rápida, por el riesgo de hipotensión y paro durante la intubación.${sr('sgem')}</div>
+<div><b>Trabajo en equipo, comunicación y atención informada en trauma</b>Se refuerzan la comunicación del equipo, el liderazgo, la claridad de roles, la comunicación con paciente y familia y el triaje, incluidos los incidentes con múltiples víctimas.${sr('mayo')}</div>
+<div><b>Estaciones de habilidades rediseñadas</b>El programa se ha reescrito entero: evaluaciones, discusiones, módulos online, estaciones prácticas y libro, con más de 200 imágenes y tablas nuevas.${sr('mayo')}</div>
+<div><b>Capítulos nuevos</b>Sistemas de trauma, prevención de lesiones, atención informada en trauma, comunicación de malas noticias y un capítulo propio para el trauma penetrante.${sr('sgem')}</div>
+<div><b>"Flexibilidad estandarizada"</b>Se reconoce que los recursos varían y se anima a adaptar los principios al entorno, sin dar por hecho un centro de trauma de nivel I.${sr('sgem')}</div>
+</div>
+<h3 style="margin-top:22px">5. Mi estrategia para destacar</h3>
+<p class="src">Esta parte es mi síntesis práctica de lo anterior y del manual, no una fuente oficial.</p>
+<div class="keyl">
+<div><b>En el escenario, empieza siempre por la x en voz alta</b>Es el cambio estrella de la edición y lo primero que mirará el instructor.</div>
+<div><b>Lidera y habla en bucle cerrado</b>Asigna tareas por nombre, pide confirmación y haz pausas de resumen. En esta edición la comunicación se evalúa.</div>
+<div><b>Trata en cuanto encuentres el problema y reevalúa</b>Tensión: descomprime sin pedir radiografía. Shock: sangre, TXA y busca el foco. Si algo cambia, vuelve a la x.</div>
+<div><b>Antes de intubar, repón volumen</b>Dilo explícitamente: "Primero estabilizo la hemodinámica; vasopresor preparado".</div>
+<div><b>Decide el traslado pronto y no lo retrases por un TAC</b>Comunícalo con S-xABCDE-BAR.</div>
+<div><b>Cierra con la familia</b>Si te lo piden: aviso, titular claro, silencio y plan. Es contenido nuevo y evaluable.</div>
+<div><b>Si quieres ser instructor</b>Los participantes que el equipo identifica con potencial de instructor pueden pasar al curso de instructores dentro de un plazo. Destaca en liderazgo y docencia durante las discusiones.${sr('cme')}</div>
+</div>`;
+
+/* ---------- DÍA DEL CURSO ---------- */
+$('#curso').innerHTML=`<h2>El día del curso: cómo destacar</h2>
+<p class="idea">El curso valora sobre todo que apliques la secuencia xABCDE de forma ordenada, en voz alta, liderando al equipo y reevaluando tras cada intervención.</p>
+<div class="mn">
+<div><h3>Estaciones de habilidades</h3><p>Vía aérea y cricotiroidotomía · Aguja, toracostomía digital y tubo de tórax · Shock y acceso intraóseo · Cinturón pélvico · FAST o LPD · TCE y Glasgow · Columna y restricción espinal · Musculoesquelético · Triaje.</p></div>
+<div><h3>En la evaluación práctica</h3><p>1. Pide equipo de protección y prepara la sala.</p><p>2. Escucha el MIST.</p><p>3. Di "x: ¿sangrado exanguinante?" y sigue letra a letra.</p><p>4. Trata cada problema en cuanto lo encuentres.</p><p>5. Reevalúa en voz alta tras cada intervención.</p><p>6. Plantea traslado pronto.</p><p>7. Solo con el paciente estable, secundaria con AMPLE.</p></div>
+<div><h3>Frases que suman puntos</h3><p>"Hago una pausa: resumen de lo que tenemos."</p><p>"Enfermera María, por favor, dos vías de calibre grueso; avísame cuando estén."</p><p>"Activo transfusión masiva y TXA."</p><p>"Ha cambiado: vuelvo a la x."</p><p>"Este paciente supera nuestros recursos: llamo al centro de trauma."</p></div>
+<div><h3>Errores que suspenden</h3><p>Saltarse la secuencia.</p><p>Pedir imagen antes de tratar una amenaza vital.</p><p>No reevaluar.</p><p>Dar litros de cristaloide.</p><p>Hacer la secundaria con el paciente inestable.</p><p>No decidir el traslado.</p></div>
+<div><h3>Examen escrito</h3><p>Tipo test. Lo más preguntado: secuencias, prioridades, cifras (fluidos, objetivos de PA, tubos, quemados) y poblaciones especiales. Practica aquí hasta superar el 90 %.</p></div>
+</div>`;
+
+/* ---------- PODCAST ---------- */
+const QCH=[3,3,3,4,4,4,5,5,5,5,6,6,6,6,6,6,6,7,7,7,7,7,7,9,9,9,9,9,9,11,11,11,12,12,13,13,13,13,21,21,10,10,10,22,6,2,1,15,19,23,23,17,17];
+const synth=window.speechSynthesis;
+let voices=[];
+function loadVoices(){try{voices=(synth?synth.getVoices():[]).filter(v=>/^es/i.test(v.lang));const s=$('#pVoice'),cur=store.get('pvoice','');s.innerHTML='<option value="">Voz en español por defecto</option>'+voices.map(v=>`<option value="${esc(v.name)}" ${v.name===cur?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}catch(e){}}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$('#pWarn').textContent='Este navegador no permite la lectura en voz alta. Prueba en Chrome o Safari actualizados.'}
+const SAY=[[/xABCDE/g,'equis, A, B, C, D, E'],[/\bx\b(?=[ :]|$)/g,'equis'],[/1:1:1/g,'uno a uno a uno'],[/≤/g,' menor o igual a '],[/≥/g,' mayor o igual a '],[/</g,' menor de '],[/>/g,' mayor de '],[/→/g,', y luego, '],[/×/g,' por '],[/÷/g,' entre '],[/±/g,' más o menos '],[/–/g,' a '],[/mL\/kg\/h/g,'mililitros por kilo y hora'],[/mL\/h/g,'mililitros por hora'],[/mL\/kg/g,'mililitros por kilo'],[/mL/g,'mililitros'],[/mm Hg/g,'milímetros de mercurio'],[/mg\/kg/g,'miligramos por kilo'],[/g\/kg/g,'gramos por kilo'],[/\bPAS\b/g,'presión sistólica'],[/\bPAM\b/g,'presión arterial media'],[/\bFC\b/g,'frecuencia cardíaca'],[/\bFR\b/g,'frecuencia respiratoria'],[/\bTCE\b/g,'traumatismo craneal'],[/\bSCT\b/g,'superficie corporal quemada'],[/\bTXA\b/g,'ácido tranexámico'],[/\bGCS\b/g,'Glasgow'],[/\bEIC\b/g,'espacio intercostal'],[/\bFr\b/g,'French'],[/\bIS\b/g,'índice de shock'],[/\bRL\b/g,'Ringer lactato'],[/\bLM\b/g,'lesión medular'],[/\bHTA\b/g,'hipertensión'],[/\bITB\b/g,'índice tobillo brazo'],[/\bCCP\b/g,'complejo protrombínico'],[/\bLPD\b/g,'lavado peritoneal'],[/ETCO₂/g,'CO2 espirado'],[/CO₂/g,'CO2'],[/SpO₂/g,'saturación'],[/ETO₂/g,'oxígeno espirado'],[/PaCO₂/g,'presión arterial de CO2'],[/%/g,' por ciento'],[/\//g,' entre '],[/·/g,', '],[/"/g,'']];
+const speakable=t=>SAY.reduce((s,[a,b])=>s.replace(a,b),String(t));
+let pq=[],pi=0,pOn=false,pTimer=null,pGen=0;
+function selected(){return [...$$('#pChs input:checked')].map(x=>+x.value)}
+function build(chs){const mode=$('#pMode').value,L='ABCD';let q=[];
+q.push({h:'ATLS 11',t:'Empezamos. Modo podcast del curso ATLS, undécima edición.'});
+for(const n of chs){const c=CH.find(x=>x.n===n);const H=`Capítulo ${n}: ${c.t}`;
+if(mode!=='quiz'){q.push({h:H,t:`Capítulo ${n}. ${c.t}.`});q.push({h:H,t:'Idea central. '+c.idea});
+q.push({h:H,t:'Puntos clave.'});c.k.forEach(k=>q.push({h:H,t:k}));
+if(c.num.length){q.push({h:H,t:'Números que caen en el examen.'});c.num.forEach(k=>q.push({h:H,t:k}))}
+if(c.e.length){q.push({h:H,t:'Errores típicos que debes evitar.'});c.e.forEach(k=>q.push({h:H,t:k}))}}
+if(mode!=='read'){const ids=QCH.map((ch,i)=>ch===n?i:-1).filter(i=>i>=0);
+if(ids.length){q.push({h:H,t:`Preguntas del capítulo ${n}. Responde en voz alta durante el silencio.`});
+ids.forEach((id,j)=>{const Qx=Q[id],opts=shuffle([Qx[1],...Qx[2]]),k=opts.indexOf(Qx[1]);
+q.push({h:`${H} · pregunta ${j+1}`,t:`Pregunta. ${Qx[0]}. `+opts.map((o,x)=>`Opción ${L[x]}: ${o}.`).join(' '),wait:true,show:Qx[0]+'\n'+opts.map((o,x)=>`${L[x]}) ${o}`).join('\n')});
+q.push({h:`${H} · respuesta`,t:`La correcta es la ${L[k]}: ${Qx[1]}. ${Qx[3]}`})})}}}
+q.push({h:'Fin',t:'Fin de la sesión. Repasa en la pantalla las preguntas que hayas dudado. Buen trabajo.'});return q}
+function pShow(it){$('#pNow').textContent=it.h;$('#pSay').textContent=it.show||it.t}
+function pPlayItem(){clearInterval(pTimer);$('#pCd').textContent='';if(!pOn||pi>=pq.length){pStop(pi>=pq.length);return}
+const it=pq[pi],gen=++pGen;pShow(it);try{if(synth.speaking||synth.pending)synth.cancel()}catch(e){}
+const u=new SpeechSynthesisUtterance(speakable(it.t));u.lang='es-ES';u.rate=+$('#pRate').value;
+const vn=$('#pVoice').value;const vv=voices.find(v=>v.name===vn)||voices.find(v=>/es-ES/i.test(v.lang))||voices[0];if(vv){u.voice=vv;u.lang=vv.lang}
+u.onend=()=>{if(gen!==pGen||!pOn)return;if(it.wait){let s=+$('#pWait').value;$('#pCd').textContent=s;pTimer=setInterval(()=>{s--;$('#pCd').textContent=s>0?s:'';if(s<=0){clearInterval(pTimer);if(gen===pGen&&pOn){pi++;pPlayItem()}}},1000)}else{pi++;setTimeout(()=>{if(gen===pGen&&pOn)pPlayItem()},350)}};
+u.onerror=e=>{if(gen!==pGen||!pOn)return;if(e.error==='not-allowed'){pStop();$('#pSay').textContent='El navegador ha bloqueado el audio. Pulsa Reproducir de nuevo.';return}pi++;pPlayItem()};
+synth.speak(u)}
+let wake=null;
+async function lockOn(){try{wake=await navigator.wakeLock.request('screen')}catch(e){wake=null}}
+function pStop(end){pOn=false;pGen++;clearInterval(pTimer);try{synth.cancel()}catch(e){}$('#pPlay').textContent=end?'↺ Otra vez':'▶ Reproducir';if(end){pq=[];pi=0}try{wake&&wake.release()}catch(e){}}
+$('#pPlay').addEventListener('click',()=>{if(!synth)return;if(pOn){pStop();return}if(!pq.length){const chs=selected();if(!chs.length){$('#pSay').textContent='Marca al menos un capítulo.';return}pq=build(chs);pi=0}pOn=true;$('#pPlay').textContent='❚❚ Pausa';lockOn();pPlayItem()});
+$('#pNext').addEventListener('click',()=>{if(!pq.length)return;pi=Math.min(pi+1,pq.length-1);if(pOn)pPlayItem();else pShow(pq[pi])});
+$('#pPrev').addEventListener('click',()=>{if(!pq.length)return;pi=Math.max(pi-1,0);if(pOn)pPlayItem();else pShow(pq[pi])});
+$('#pChs').innerHTML=CH.map(c=>`<label><input type="checkbox" value="${c.n}" ${c.n<=3?'checked':''}> ${c.n}. ${c.t}</label>`).join('');
+const resetQ=()=>{if(!pOn){pq=[];pi=0}};
+$('#pChs').addEventListener('change',resetQ);$('#pMode').addEventListener('change',resetQ);
+$('#pAll').onclick=()=>{$$('#pChs input').forEach(x=>x.checked=true);resetQ()};
+$('#pNone').onclick=()=>{$$('#pChs input').forEach(x=>x.checked=false);resetQ()};
+$('#pS1').onclick=()=>{$$('#pChs input').forEach(x=>x.checked=+x.value<=15);resetQ()};
+const pw=store.get('pwait',8),pr=store.get('prate',1);$('#pWait').value=pw;$('#pRate').value=pr;
+const upd=()=>{$('#pWaitV').textContent=$('#pWait').value;$('#pRateV').textContent=(+$('#pRate').value).toFixed(1).replace('.',',');store.set('pwait',+$('#pWait').value);store.set('prate',+$('#pRate').value)};
+$('#pWait').addEventListener('input',upd);$('#pRate').addEventListener('input',upd);$('#pVoice').addEventListener('change',()=>store.set('pvoice',$('#pVoice').value));upd();
+$('#chs').addEventListener('click',e=>{const b=e.target.closest('[data-listen]');if(!b)return;const n=+b.dataset.listen;$$('#pChs input').forEach(x=>x.checked=+x.value===n);alist=[n];aLoad(0);aud.play().catch(()=>{});location.hash='podcast'});
+
+/* ---------- AUDIO MP3 ---------- */
+const aud=$('#pAud');let alist=[],ai2=0;
+function aLoad(i){ai2=i;const n=alist[i];const c=CH.find(x=>x.n===n);aud.src=`audio/cap${String(n).padStart(2,'0')}.mp3`;$('#aNow').textContent=`Capítulo ${n}: ${c.t}`;try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:`Capítulo ${n}: ${c.t}`,artist:'ATLS 11 · modo podcast'})}catch(e){}}
+function aStart(){alist=selected();if(!alist.length){$('#aNow').textContent='Marca al menos un capítulo abajo';return}if(!aud.src||!alist.includes(+(aud.src.match(/cap(\d+)/)||[])[1]))aLoad(0);try{pStop()}catch(e){}aud.play().catch(()=>{$('#aNow').textContent='Pulsa el triángulo del reproductor para empezar'})}
+$('#aPlay').addEventListener('click',()=>{if(!aud.paused){aud.pause();return}aStart()});
+aud.addEventListener('play',()=>$('#aPlay').textContent='❚❚ Pausa');aud.addEventListener('pause',()=>$('#aPlay').textContent='▶ Escuchar');
+aud.addEventListener('ended',()=>{if(ai2<alist.length-1){aLoad(ai2+1);aud.play().catch(()=>{})}else $('#aNow').textContent='Fin de la sesión. Buen trabajo.'});
+const aMove=d=>{if(!alist.length)alist=selected();if(!alist.length)return;aLoad(Math.max(0,Math.min(alist.length-1,ai2+d)));aud.play().catch(()=>{})};
+$('#aNext').addEventListener('click',()=>aMove(1));$('#aPrev').addEventListener('click',()=>aMove(-1));
+try{navigator.mediaSession.setActionHandler('nexttrack',()=>aMove(1));navigator.mediaSession.setActionHandler('previoustrack',()=>aMove(-1))}catch(e){}
+$('#pChs').addEventListener('change',()=>{alist=selected()});
+/* ---------- ROUTER ---------- */
+const views=['claves','inicio','libro','podcast','xabcde','videos','casos','examen','fichas','calc','tablas','curso'];
+function route(){let h=location.hash.slice(1);if(!views.includes(h))h='inicio';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+h));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(h==='videos')frame();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+renderCh();renderSteps();selAnim(0);caseList();showF();calc();prog();route();
+}
+</script>
+</body>
+</html>
