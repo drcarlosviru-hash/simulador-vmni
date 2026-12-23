@@ -129,6 +129,7 @@ const CAPITULOS = [
       { id: "vmni_guia", nombre: "Guía visual de VMNI", url: VMNI + "guia.html", desc: "Flujogramas, casos y glosario." },
       { id: "vmni_vent", nombre: "Ventiladores en VMNI", url: VMNI + "ventiladores.html", desc: "La pantalla de cada equipo." },
       { id: "vmni_sim", nombre: "Simulador de VMNI", url: VMNI + "index.html", desc: "Pulmón virtual, curvas, alto flujo, HACOR y 29 casos con decisión final." },
+      { id: "vmni_cero", nombre: "VMNI desde cero · bellavista", url: VMNI + "vmni-desde-cero.html", desc: "Guía «para tontos» y simulador del bellavista con 10 casos, montaje de circuito y mascarilla, asincronías y alto flujo. Revisado por un neumólogo de UCRI." },
       { id: "vmni_ers", nombre: "Libro ERS en flujogramas", url: VMNI + "libro-ers.html", desc: "Handbook de la European Respiratory Society: 49 fichas y 29 flujogramas." },
       { id: "vmni_manual", nombre: "Manual de VNI interactivo", url: VMNI + "manual-vni.html", desc: "11 capítulos con figuras que se mueven, casos y test final." }
     ],

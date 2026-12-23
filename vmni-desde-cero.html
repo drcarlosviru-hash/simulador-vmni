@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VMNI desde cero</title>
+<meta name="claude:search" content="Guía visual en español de ventilación mecánica no invasiva (VMNI, BiPAP, CPAP) con diagramas, flujogramas, asincronías y alarmas del ventilador Bellavista 1000, más un simulador interactivo con diez casos clínicos de dificultad creciente y un laboratorio libre. Curvas de presión, flujo y volumen en tiempo real, gasometrías y tutor. Campos color coral y berenjena.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190d16);--ink:light-dark(#2b1022,#f7e8e3);--soft:light-dark(#6b4d5f,#c9aebb);--coral:light-dark(#f7b5a3,#7a2f2b);--coral2:light-dark(#fde3db,#341822);--blue:light-dark(#0f5bb5,#8cc0ff);--blue2:light-dark(#dcebfb,#14304f);--line:light-dark(#e5cfc8,#4a2c3c);--ok:light-dark(#17693f,#7fd6a3);--bad:light-dark(#b3202b,#ff9a96);--warn:light-dark(#8a5200,#f3c069);--card:light-dark(#fff,#23131e);--au:#2b1022;--sel:light-dark(#2b1022,#f7c9bc);--selt:light-dark(#fdeae4,#2b1022)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.02em}h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-.015em}h3{font-size:19px;font-weight:700}
+p{margin:0 0 .9em;max-width:68ch}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
+.band{padding:clamp(34px,5vw,68px) max(16px,calc((100vw - 1200px)/2))}.coral{background:var(--coral2)}.lead{font-size:18px;color:var(--soft)}
+.scroll{overflow-x:auto}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.btn{min-height:44px;padding:9px 18px;border-radius:999px;border:0;background:var(--blue);color:light-dark(#fff,#0b1c30);font-weight:700}.btn.alt{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:start;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+small,.small{font-size:13.5px;color:var(--soft)}b,strong{font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.4em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.4em;color:var(--soft);font-weight:600;font-size:13px}.stack td:first-child{padding:0;font-weight:700;font-size:17px}.stack td:first-child::before{content:none}}
+</style></head><body>
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--au);color:#fbe9e3;display:flex;align-items:center;gap:14px;padding:8px max(16px,calc((100vw - 1200px)/2));min-height:56px}
+.top b{font-weight:800;font-size:17px;white-space:nowrap}.top nav{display:flex;margin-left:auto;gap:4px}.top nav a{color:inherit;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;min-height:42px}.top nav a[aria-current=page]{background:#f7b5a3;color:#2b1022}
+</style>
+<header class="top"><b>VMNI desde cero</b><nav aria-label="Vistas"><a href="#guia" id="tabG">Guía</a><a href="#simulador" id="tabS">Simulador</a></nav></header>
+<main id="vG">
+<style>
+.hero{background:var(--coral);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 44px;align-items:center;padding-block:clamp(24px,3.4vw,48px)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:18px}.hero svg{width:100%;height:auto;display:block}.knobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}.knobs label{font-weight:700;font-size:15px;display:block}.knobs input{width:100%;accent-color:var(--sel);height:32px}.say{font-weight:600;min-height:3.1em;margin:10px 0 0!important;font-size:16px!important}
+.toc{display:flex;gap:4px;padding:8px max(16px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:var(--bg)}.toc button{flex:none;background:none;border:0;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px}.toc button:hover{background:var(--coral2)}
+@media(min-width:900px){.toc{position:sticky;top:56px;z-index:20}html{scroll-padding-top:120px}}
+</style>
+<section class="band hero">
+ <div><h1>La VMNI es un empujón de aire con dos mandos</h1>
+ <p>Uno mantiene el pulmón <b>abierto</b> para que entre oxígeno: la PEEP. El otro <b>empuja</b> cada respiración para que salga el CO₂: la presión de soporte (PS). Todo lo demás es ajustar cuándo empieza el empujón, cuánto dura y que la máscara no pierda.</p>
+ <p>Mueve los dos mandos y mira qué cambia.</p></div>
+ <div><svg id="heroS" viewBox="0 0 640 330" role="img" aria-label="Pulmones que se abren con la PEEP y se llenan con la presión de soporte, junto a la curva de presión"></svg>
+ <div class="knobs"><label for="hP">PEEP <span id="hPv"></span><input id="hP" type="range" min="0" max="12" value="5"></label><label for="hS">PS <span id="hSv"></span><input id="hS" type="range" min="0" max="22" value="10"></label></div>
+ <p class="say" id="hT" aria-live="polite"></p></div>
+</section>
+<div class="toc scroll" id="toc"></div>
+
+<section class="band" id="s-averias"><h2>Solo hay dos averías: el pulmón o la bomba</h2>
+<p class="lead">Antes de tocar la máquina, mira la gasometría y decide qué está roto. De eso depende qué mando usas.</p>
+<style>.av{border-radius:18px;padding:22px 22px 18px}.av svg{width:100%;height:auto;display:block;margin-bottom:10px}.av ul{margin:0;padding-left:1.1em}.av li{margin-bottom:5px}.av1{background:var(--blue2)}.av2{background:var(--coral2)}</style>
+<div class="g2"><div class="av av1"><svg id="av1" viewBox="0 0 420 170" role="img" aria-label="Alveolos llenos de líquido y colapsados"></svg><h3>Falla el pulmón: hipoxémica (tipo 1)</h3><ul><li>PaO₂ baja y <b>PaCO₂ normal o baja</b>.</li><li>Alveolos encharcados o colapsados: edema, neumonía, SDRA.</li><li>Mando principal: <b>PEEP o CPAP</b>, más FiO₂.</li></ul></div>
+<div class="av av2"><svg id="av2" viewBox="0 0 420 170" role="img" aria-label="Diafragma aplanado y fatigado"></svg><h3>Falla la bomba: hipercápnica (tipo 2)</h3><ul><li><b>PaCO₂ &gt; 45 y pH &lt; 7,35</b>.</li><li>Músculo agotado o débil: EPOC, obesidad-hipoventilación, neuromuscular.</li><li>Mando principal: <b>PS</b>, con el oxígeno justo (SpO₂ 88–92 %).</li></ul></div></div>
+</section>
+
+<style>
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}.n{border-radius:14px;padding:12px 18px;max-width:620px;text-align:center;font-weight:600;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink)}.n small{display:block;font-weight:500;color:inherit;opacity:.85}.n.q{background:var(--sel);color:var(--selt);box-shadow:none;border-radius:26px;padding:12px 26px}.n.go{background:var(--blue);color:light-dark(#fff,#0b1c30);box-shadow:none}.n.no{background:var(--bad);color:light-dark(#fff,#2b0808);box-shadow:none}.n.ok{background:var(--ok);color:light-dark(#fff,#06261a);box-shadow:none}
+.ar{width:2px;height:24px;background:var(--ink);position:relative;flex:none}.ar::after{content:"";position:absolute;bottom:0;left:-4px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+.br{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;width:100%;max-width:1100px;border-top:2px solid var(--ink);margin-top:14px}.br>div{display:flex;flex-direction:column;align-items:center}.br .l{font-weight:700;font-size:14.5px;background:var(--bg);padding:0 10px;margin-top:-12px;text-align:center}.coral .br .l{background:var(--coral2)}
+@media(max-width:640px){.br.c3{grid-auto-flow:row;border-top:0;border-left:2px solid var(--ink);margin:14px 0 0;gap:16px;padding-left:14px}.br.c3>div{align-items:stretch}.br.c3 .l{margin:0 0 6px;padding:0;text-align:left}.br.c3 .ar{display:none}.n{padding:11px 12px;font-size:15px}.br{gap:9px}}
+</style>
+<section class="band coral" id="s-quien"><h2>¿Le pongo VMNI? El flujograma de la puerta</h2>
+<p class="lead">No esperes a la gasometría si la clínica es clara: tus dos manuales clínicos piden empezar pronto.</p>
+<div class="flow"><div class="n">Disnea moderada-grave, uso de músculos accesorios<small>FR &gt; 24 (hipercápnica) o &gt; 28 (hipoxémica), SpO₂ &lt; 90 % con aire</small></div><i class="ar"></i>
+<div class="n q">¿Hay que proteger la vía aérea ya?<small>Parada, vómito activo, hemoptisis amenazante, no maneja secreciones, obstrucción alta, shock no controlado</small></div>
+<div class="br"><div><span class="l">Sí</span><i class="ar"></i><div class="n no">No pongas VMNI<small>Intubación, o confort si hay techo terapéutico. Neumotórax: primero drena.</small></div></div>
+<div><span class="l">No</span><i class="ar"></i><div class="n q">¿Qué dice la gasometría?</div></div></div>
+<div class="br c3" style="margin-top:26px">
+<div><span class="l">pH &lt; 7,35 y PaCO₂ &gt; 45</span><i class="ar"></i><div class="n go">PSV (doble nivel)<small>pH 7,25–7,35: indicación fuerte en EPOC. pH &lt; 7,25: inténtalo en zona de críticos, con plan B hablado.</small></div></div>
+<div><span class="l">Edema agudo de pulmón</span><i class="ar"></i><div class="n go">CPAP<small>PSV si además retiene CO₂, está agotado o la CPAP no basta.</small></div></div>
+<div><span class="l">Hipoxemia sin edema ni EPOC</span><i class="ar"></i><div class="n">Alto flujo primero<small>VMNI solo en casos elegidos: PaO₂/FiO₂ &gt; 150, despierto, un solo órgano, vigilado. Decide en 1–2 h.</small></div></div>
+<div><span class="l">CO₂ alto con pH normal</span><i class="ar"></i><div class="n">EPOC: todavía no<small>Oxígeno a 88–92 %, broncodilatar y repetir gases. Si cae el pH, entra por la primera rama.</small></div></div></div></div>
+<details style="margin-top:28px"><summary><b>Contraindicaciones, absolutas y relativas</b></summary><div class="g2" style="margin-top:14px"><div><h3>Absolutas</h3><p>Parada o necesidad de aislar la vía aérea, obstrucción alta grave, secreciones incontrolables o alto riesgo de aspiración, hemoptisis amenazante, imposibilidad de ajustar ninguna interfase, rechazo del paciente.</p></div><div><h3>Relativas (muchas tienen arreglo)</h3><p>Inestabilidad hemodinámica, Glasgow &lt; 8 (salvo coma hipercápnico, donde cabe un intento muy vigilado), neumotórax sin drenar, vómitos, hematemesis o epistaxis, cirugía facial o digestiva alta reciente, y equipo sin experiencia en la técnica.</p></div></div></details>
+</section>
+
+<section class="band" id="s-modos"><h2>CPAP o PSV: la diferencia en un dibujo</h2>
+<div class="g2"><figure style="margin:0"><svg id="mC" style="width:100%;height:220px"></svg><figcaption><h3>CPAP: un suelo de presión</h3><p>Presión igual todo el rato. El paciente hace todo el trabajo de respirar. Abre alveolos y descarga el ventrículo izquierdo.</p></figcaption></figure>
+<figure style="margin:0"><svg id="mP" style="width:100%;height:220px"></svg><figcaption><h3>PSV: suelo más empujón</h3><p>El mismo suelo (PEEP) y, cuando el paciente tira, un empujón (PS). El paciente decide cuándo empieza y cuándo acaba. Es tu «BiPAP».</p></figcaption></figure></div>
+<style>.trap{background:var(--au);color:#fdeae4;border-radius:20px;padding:24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:18px}.trap p{margin-bottom:.6em}.trap .eq{font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.2}.trap label{display:block;font-size:15px;font-weight:600}.trap input{width:100%;accent-color:#f7b5a3;height:32px}@media(max-width:700px){.trap{grid-template-columns:1fr}}</style>
+<div class="trap"><div><h3>La trampa número uno del Bellavista</h3><p>En las pantallas de vuestras diapositivas los modos son CPAP, PSV y P-A/C. En ese grupo la presión se programa <b>por encima de la PEEP</b>. Si te piden «IPAP 15, EPAP 5» y escribes 15 en P<sub>Support</sub>, estás dando 20.</p><p class="small" style="color:#e9c7bd">El equipo tiene otro grupo (S, S/T, T) que sí pide IPAP absoluta. Servicio técnico activa uno u otro, nunca los dos. Mira siempre qué dice el botón.</p></div>
+<div><label for="iI">Te piden IPAP <span id="iIv"></span><input id="iI" type="range" min="8" max="30" value="15"></label><label for="iE">Te piden EPAP <span id="iEv"></span><input id="iE" type="range" min="4" max="12" value="5"></label><p class="eq" id="iO" aria-live="polite"></p></div></div>
+</section>
+
+<section class="band coral" id="s-botones"><h2>Los botones, uno a uno</h2>
+<p class="lead">Una sola respiración en PSV. Toca un botón y verás qué trozo de la curva controla.</p>
+<style>.kn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.kn button{border:0;border-radius:999px;padding:9px 16px;min-height:44px;background:var(--card);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}.kn button[aria-pressed=true]{background:var(--sel);color:var(--selt)}.kbox{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:26px;align-items:start}@media(max-width:800px){.kbox{grid-template-columns:1fr}}.kbox svg{background:var(--card);border-radius:16px;width:100%;height:340px}.kd dt{font-weight:700;margin-top:10px}.kd dd{margin:0}</style>
+<div class="kn" id="kn"></div><div class="kbox"><svg id="kS"></svg><dl class="kd" id="kD" aria-live="polite"></dl></div>
+</section>
+
+<section class="band" id="s-montaje"><h2>Montarlo bien en ocho pasos</h2>
+<style>.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 30px}.steps li{counter-increment:s;position:relative;padding-left:52px}.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-weight:800}</style>
+<ol class="steps"><li><b>Enciende (≈ 1 min).</b> Hace su autotest solo. Conecta oxígeno y corriente.</li><li><b>Paciente nuevo.</b> Adulto, sexo y <b>talla</b>: de ahí sale el peso ideal, no del peso real.</li><li><b>Elige VNI y circuito.</b> Al elegir VNI verás barras azules y el símbolo de la mascarilla.</li><li><b>Test de circuito.</b> Si no está hecho, el botón queda en amarillo.</li><li><b>Programa y pulsa Aplicar.</b> Si sales sin aplicar, los cambios se pierden.</li><li><b>Ajusta alarmas.</b> Al empezar VNI con paciente nuevo están calladas 2 minutos para que coloques la máscara.</li><li><b>Cama a 45°, explica</b>, protege el puente nasal y apoya la máscara con la mano, con la máquina ya soplando.</li><li><b>Arnés entre dos personas.</b> Que quepan uno o dos dedos. Siéntate al lado los primeros 30 minutos.</li></ol>
+<h3 style="margin-top:38px">Circuito y mascarilla van en pareja</h3>
+<style>.cir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}.cir svg{width:100%;height:auto;background:var(--coral2);border-radius:16px}</style>
+<div class="cir" id="cir"></div>
+<p style="margin-top:18px"><b>Regla que salva vidas:</b> en el circuito A (una rama, sin válvula) tiene que haber <b>una sola salida</b> para el CO₂: el orificio del tubo del hospital con mascarilla no ventilada, o los agujeros de la mascarilla de casa con su tubo sin orificio. Sin salida, el paciente respira su propio CO₂; con dos, la fuga se dobla. Y con circuito A, PEEP mínima de 4: es la que barre el CO₂ por esa salida.</p>
+</section>
+
+<section class="band coral" id="s-recetas"><h2>Recetas de arranque según el paciente</h2>
+<p class="lead">Son puntos de partida, no metas. Se sube de 2 en 2 mirando al paciente. PS siempre sobre PEEP, en cmH₂O.</p>
+<div class="scroll"><table class="stack" id="tR"></table></div>
+<p class="small" style="margin-top:12px">Fuentes: manual ERS 2.ª ed. (capítulos de EPOC, obesidad, neuromuscular, hipoxémica y edema pulmonar) y manual de VNI de Alicante. Para el asma tus documentos solo dicen «soportes poco agresivos» y vigilancia estrecha; las cifras de esa fila son práctica habitual, no salen de ellos.</p>
+</section>
+
+<section class="band" id="s-flujos"><h2>Los flujogramas de trabajo</h2>
+<style>.sw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.sw button{border:0;border-radius:999px;min-height:44px;padding:9px 18px;background:var(--coral2);font-weight:700}.coral .sw button{background:var(--card)}.sw button[aria-selected=true],.coral .sw button[aria-selected=true]{background:var(--sel);color:var(--selt)}</style>
+<div class="sw" role="tablist" id="fT"></div><div id="fB"></div>
+</section>
+
+<section class="band coral" id="s-asinc"><h2>Asincronías: cuando paciente y máquina no bailan juntos</h2>
+<p class="lead">Trazados generados por el mismo motor del simulador. La línea azul es el esfuerzo real del paciente, que en la cama no ves: solo lo intuyes mirando el pecho.</p>
+<div class="sw" role="tablist" id="aT"></div><div class="kbox"><svg id="aS" style="height:380px;background:#120a10"></svg><div id="aD" aria-live="polite"></div></div>
+</section>
+
+<section class="band" id="s-alarmas"><h2>Las alarmas del Bellavista, traducidas</h2>
+<p class="lead">Roja continua: actúa ya. Amarilla intermitente: actúa pronto. Azul corta: información. Primero mira al paciente, después la pantalla.</p>
+<div class="scroll"><table class="stack" id="tA"></table></div>
+</section>
+
+<section class="band coral" id="s-hora"><h2>Las primeras dos horas, minuto a minuto</h2>
+<style>.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.tl div{border-top:6px solid var(--sel);padding:14px 14px 0 0;position:relative}.tl div::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--blue)}.tl b{font-size:20px}.tl p{font-size:15px;margin-top:4px}@media(max-width:800px){.tl{grid-template-columns:1fr}.tl div{border-top:0;border-left:6px solid var(--sel);padding:0 0 18px 20px}.tl div::before{left:-13px;top:4px}}</style>
+<div class="tl"><div><b>0–5 min</b><p>Presiones bajas para que la acepte. Máscara con la mano. Fuga controlada.</p></div><div><b>5–30 min</b><p>Sube PS de 2 en 2 hasta que baje la FR. Mira FR, SpO₂, PA y confort cada 10–15 min.</p></div><div><b>60 min</b><p>Gasometría. Calcula HACOR. ¿pH sube? ¿FR baja?</p></div><div><b>2 h</b><p>Decisión: sigo, cambio o intubo. En la hipoxémica no te pases de aquí.</p></div><div><b>4 h y después</b><p>Nueva gasometría. Pausas cortas, boca, hidratación, piel. Control horario hasta las 12 h.</p></div></div>
+<div class="g2" style="margin-top:40px"><div><h3>HACOR: ¿va a fracasar?</h3><p>Se calcula a la hora de VMNI. Más de 5 puntos: riesgo alto.</p>
+<style>.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.calc label{font-weight:600;font-size:14.5px}.calc input,.calc select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:16px}.res{font-size:24px;font-weight:800;margin:14px 0 4px}</style>
+<div class="calc"><label for="cH">Frecuencia cardiaca<input id="cH" type="number" value="112" inputmode="numeric"></label><label for="cA">pH<input id="cA" type="number" step="0.01" value="7.28" inputmode="decimal"></label><label for="cC">Glasgow<input id="cC" type="number" min="3" max="15" value="14" inputmode="numeric"></label><label for="cO">PaO₂/FiO₂<input id="cO" type="number" value="210" inputmode="numeric"></label><label for="cR">Frec. respiratoria<input id="cR" type="number" value="32" inputmode="numeric"></label></div><p class="res" id="cX" aria-live="polite"></p><p class="small">Puntos por tramo: escala original de Duan 2017, consultada fuera de tus documentos, que solo citan sus componentes y el corte. Se diseñó en pacientes hipoxémicos; existe una versión propia para EPOC.</p></div>
+<div><h3>Peso ideal y volumen corriente</h3><p>Fórmula de Devine, la misma que usa el Bellavista.</p><div class="calc"><label for="wS">Sexo<select id="wS"><option value="M">Hombre</option><option value="F">Mujer</option></select></label><label for="wH">Talla (cm)<input id="wH" type="number" value="170" inputmode="numeric"></label><label for="wV">Vt en pantalla (mL)<input id="wV" type="number" value="420" inputmode="numeric"></label></div><p class="res" id="wX" aria-live="polite"></p><p id="wY"></p></div></div>
+</section>
+
+<section class="band" id="s-cuidados"><h2>Lo que hace que el paciente aguante</h2>
+<div class="g3"><div><h3>Mascarilla</h3><p>En agudo, oronasal. Si hay fuga, por orden: recoloca, otra talla del mismo modelo y, si no basta, otro tipo (de sobre nariz, como Pulmodyne o Nivairo, a bajo nariz, como Visairo, que además respeta el puente nasal). Dentadura solo si ajusta bien y el paciente está alerta: suelta o con el paciente dormido, es un peligro. Rotar interfases protege la piel.</p></div><div><h3>Fuga</h3><p>La de los agujeros es obligatoria. La otra, la no intencionada, mejor por debajo de 40 L/min. Apretar más no siempre arregla: daña la piel y da claustrofobia.</p></div><div><h3>Aerosoles</h3><p>Siempre <b>sin quitar la VMNI</b>: malla vibrante o cartucho con cámara, entre la máscara y la tubuladura. Nebulizar con oxígeno puro a un retenedor lo duerme.</p></div><div><h3>Humidificación</h3><p>Activa (calentada) si FiO₂ &gt; 40 %, secreciones espesas o muchas horas: más confort y menos boca seca. Con el humidificador montado, pasar a alto flujo en los descansos es inmediato. No uses el filtro-nariz (HME) en VNI: suma espacio muerto y la fuga lo inutiliza. Nunca los dos a la vez.</p></div><div><h3>Secreciones</h3><p>Sin tos no hay VMNI que funcione. En neuromusculares, tos asistida manual (compresión abdominal con la tos) desde el principio; la mecánica, pídela pronto, porque en urgencias no suele estar a mano.</p></div><div><h3>Alto flujo nasal</h3><p>Para la hipoxémica pura, para las pausas de VMNI y para quien no tolera la máscara. Con Bellavista: menú HFOT, cánula y humidificador, pulsioxímetro siempre. No mide volúmenes. Si el flujo no cubre lo que pide el paciente, entra aire de la habitación y la FiO₂ real baja. Para vigilarlo, índice ROX: (SpO₂/FiO₂)/FR; 4,88 o más a las 2, 6 y 12 h, bajo riesgo de intubación.</p></div></div>
+</section>
+
+<section class="band coral" id="s-dudas"><h2>Donde tus cuatro fuentes no dicen lo mismo</h2>
+<p class="lead">Lo he resuelto así en la guía y en el simulador. Cámbialo si vuestro protocolo manda otra cosa.</p>
+<div class="scroll"><table class="stack" id="tD"></table></div>
+</section>
+
+<section class="band" id="s-chuleta"><h2>Si solo recuerdas nueve frases</h2>
+<style>.nine{columns:2 330px;column-gap:44px;font-size:18px;padding-left:1.3em;margin:0 0 26px}.nine li{margin-bottom:12px;break-inside:avoid}</style>
+<ol class="nine"><li>¿SpO₂ baja? Sube <b>PEEP o FiO₂</b>. ¿CO₂ alto? Sube <b>PS</b>.</li><li>En PSV la presión va <b>sobre</b> la PEEP. IPAP = PS + PEEP.</li><li>EPOC: empujón rápido y corto, y tiempo para vaciar.</li><li>EPOC y obeso retenedor: SpO₂ 88–92 %. El 100 % es un error.</li><li>Antes de tocar parámetros, <b>arregla la fuga</b>.</li><li>Circuito A con una sola salida espiratoria y PEEP de 4 o más.</li><li>La FR que baja es la mejor noticia. La que no baja, la peor.</li><li>Gases a la hora. Decisión a las dos.</li><li>Si empeora de golpe: desconexión, tapón, neumotórax.</li></ol>
+<a class="btn" href="#simulador" style="display:inline-block;text-decoration:none">Practicarlo en el simulador</a>
+<p class="small" style="margin-top:34px">Basado en: <i>ERS Practical Handbook of Noninvasive Ventilation</i>, 2.ª ed. (2026); <i>Manual de Ventilación no Invasiva en la Insuficiencia Respiratoria Aguda</i> (Carratalá y cols., Alicante, 2017); manual de usuario bellavista 1000/1000e, software 6.0; y las diapositivas «SRNI Adjuntos SUH». Material docente: no sustituye al protocolo del hospital, al manual del equipo ni al juicio clínico.</p>
+</section>
+</main>
+<main id="vS" hidden>
+<style>
+#vS{background:var(--bg)}.pick{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1200px)/2))}.pick h1{font-size:clamp(30px,3.8vw,44px)}
+.modes{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 26px}.modes button{border:0;background:var(--coral2);border-radius:14px;padding:12px 18px;text-align:left;min-height:44px;flex:1 1 260px;max-width:440px}.modes button b{display:block}.modes button[aria-pressed=true]{background:var(--sel);color:var(--selt)}
+.lv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 24px;border-top:2px solid var(--ink);padding:16px 0 20px}.lv h2{font-size:20px;margin:6px 0 0}.lv h2 small{display:block;font-weight:500}.cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.cs button{border:0;border-radius:16px;background:var(--coral);padding:16px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:3px}.cs button:hover{filter:brightness(1.04)}.cs b{font-size:19px;line-height:1.15}.cs span{font-size:14.5px}.cs em{margin-top:auto;font-style:normal;font-weight:700;font-size:14px}
+@media(max-width:700px){.lv{grid-template-columns:1fr}}
+.run{padding:12px max(12px,calc((100vw - 1360px)/2)) 40px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}.bar h1{font-size:20px;margin:0;font-weight:800;letter-spacing:0}.bar .clk{font:600 22px "Saira Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;margin-left:auto}.seg{display:flex;background:var(--coral2);border-radius:999px;padding:3px}.seg button{border:0;background:none;border-radius:999px;min-height:38px;padding:5px 13px;font-weight:700;font-size:15px}.seg button[aria-pressed=true]{background:var(--sel);color:var(--selt)}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}}@media(max-width:520px){.left{grid-template-columns:minmax(0,1fr)}}
+.bed{background:var(--coral);border-radius:18px;overflow:hidden;position:relative}.bed svg{display:block;width:100%;height:auto;max-height:330px}.bubble{position:absolute;left:10px;top:10px;max-width:52%;background:#fff;color:#2b1022;border-radius:14px 14px 14px 3px;padding:7px 12px;font-weight:600;font-size:14.5px;line-height:1.25}.sg{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:10px 14px 12px;font-size:14px;line-height:1.3;margin:0;background:var(--coral2)}.sg dt{font-weight:700;grid-column:1}.sg dd{margin:0}
+.mon{background:#0e0a0d;color:#eee;border-radius:18px;padding:10px 12px;margin-top:10px;font-family:"Saira Semi Condensed",sans-serif}@media(max-width:900px){.mon{margin-top:0}}.mon canvas{width:100%;height:84px;display:block}.mon .v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.mon .v div{font-size:13px;line-height:1.1}.mon .v b{display:block;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.mon .v .bp b{font-size:21px;line-height:30px}
+.vent{background:#1b1519;border-radius:22px;padding:12px;box-shadow:inset 0 0 0 2px #3a2e35;font-family:"Saira Semi Condensed",sans-serif;color:#f3edf0}.scr{background:#070506;border-radius:10px;overflow:hidden;border-block:7px solid #1f6fd0}.scr.off{border-color:#3a3438}
+.stt{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 10px;background:#18141a;font-size:15px}.stt .al{flex:1;border-radius:6px;padding:4px 10px;font-weight:600;background:#262027;min-height:30px}.al.H{background:#d3202d;color:#fff}.al.M{background:#ffd21f;color:#1a1400}.al.I{background:#1f6fd0;color:#fff}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:0}.mid canvas{width:100%;height:348px;display:block}.nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2a2228;align-content:stretch}.nums div{background:#100c0f;padding:5px 9px;font-size:13px;color:#b9adb4;line-height:1.1}.nums b{display:block;font-size:25px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.nums .big{grid-column:1/-1}.nums .big b{font-size:40px}.nums div:last-child{grid-column:1/-1}.nums .y{background:#ffd21f;color:#1a1400}.nums .y b{color:#1a1400}
+@media(max-width:680px){.mid{grid-template-columns:minmax(0,1fr)}.mid canvas{height:290px}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}.nums .big{grid-column:auto}.nums div:last-child{grid-column:span 3}.nums .big b,.nums b{font-size:21px}.nums div{padding:5px 6px}}
+.set{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#18141a}.tile{background:#2b242a;border-radius:8px;padding:5px 6px;display:grid;grid-template-columns:34px minmax(44px,1fr) 34px;align-items:center;text-align:center;flex:1 1 128px;max-width:190px}.tile span{grid-column:1/-1;font-size:13px;color:#cfc3ca;white-space:nowrap}.tile b{font-size:21px;font-weight:600;line-height:1.05;white-space:nowrap}.tile b i{display:block;font:500 12px "Saira Semi Condensed",sans-serif;color:#b9adb4}.tile button{border:0;background:#463b43;border-radius:8px;height:40px;font-size:22px;line-height:1;color:#fff}.tile.ch{box-shadow:inset 0 0 0 2px #ffd21f}
+.md{display:flex;gap:4px;flex:1 1 100%}.md button,.ctl button{border:0;background:#2b242a;border-radius:8px;min-height:40px;padding:6px 14px;font-weight:600;font-size:15px;color:#f3edf0}.md button[aria-pressed=true]{background:#1f6fd0}.ctl{display:flex;flex-wrap:wrap;gap:6px;padding:10px 2px 0}.ctl .st{background:#17693f}.ctl .st.on{background:#7e1c25}.ctl .ap{background:#ffd21f;color:#1a1400}.ctl button:disabled{opacity:.4;cursor:default}.ctl button[aria-pressed=true]{background:#1f6fd0}
+.mount{padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;background:#100c0f}.mount h3{font-size:16px;margin:0 0 6px}.mount button{display:block;width:100%;text-align:left;border:0;background:#2b242a;color:#f3edf0;border-radius:8px;min-height:42px;padding:7px 12px;margin-bottom:6px;font-size:15px}.mount button[aria-pressed=true]{background:#1f6fd0}.mount button.y{background:#ffd21f;color:#1a1400}
+.lim{padding:12px;background:#100c0f;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.lim label{font-size:14px}.lim input{width:100%;min-height:40px;background:#2b242a;border:1px solid #57494f;border-radius:8px;color:#fff;padding:4px 8px;font-size:16px}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:16px}.act h2{font-size:17px;margin:0 0 8px}.act .b{display:flex;flex-wrap:wrap;gap:6px}.act button,.act select{border:0;border-radius:10px;background:var(--coral2);min-height:42px;padding:7px 12px;font-weight:600;font-size:14.5px;text-align:left}.act button:hover{background:var(--coral)}.act button.d{box-shadow:inset 0 0 0 2px var(--ok)}.act button.r{background:var(--bad);color:light-dark(#fff,#2b0808)}.act label{font-size:14px;font-weight:600;display:block;margin-bottom:8px}.act select{width:100%;margin-top:3px;font-size:16px}
+.lg{margin:14px 4px 0}@media(max-width:900px){.lg ol{max-height:230px!important}}.story{margin:0 0 10px;max-width:none;font-size:15.5px}
+.tut{background:var(--blue2);border-radius:18px;padding:14px 16px;margin-top:10px;font-size:15px}@media(max-width:900px){.tut{grid-column:1/-1;margin-top:0}}.tut h2,.lg h2{font-size:18px;margin-bottom:6px}.tut p{margin-bottom:.5em}.lg ol{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;font-size:15px}.lg li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.lg li time{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600}.lg li.bad{color:var(--bad);font-weight:600}.lg li.good{color:var(--ok);font-weight:600}.lg pre{margin:4px 0 0;font:500 14px/1.45 "Saira Semi Condensed",sans-serif;white-space:pre-wrap}
+.gl{list-style:none;margin:8px 0 0;padding:0}.gl li{padding:3px 0 3px 28px;position:relative}.gl li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}.gl li.k{color:var(--ok);font-weight:600}.gl li.k::before{background:currentColor}
+dialog{border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 30px)}dialog::backdrop{background:#1a0812cc}.dlg{padding:clamp(18px,4vw,36px)}.sco{font-size:60px;font-weight:800;line-height:1;margin:0}.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}.rep li{margin-bottom:6px}.rep svg{width:100%;height:120px;display:block}.ck{list-style:none;padding:0;margin:0}.ck li{padding-left:26px;position:relative}.ck li::before{position:absolute;left:0;font-weight:800}.ck .y::before{content:"✓";color:var(--ok)}.ck .n::before{content:"✗";color:var(--bad)}
+</style>
+<section class="pick" id="pick"><h1>Elige paciente y ponte al lado de la cama</h1>
+<p class="lead">El paciente respira, se cansa, retiene CO₂ y protesta según lo que hagas. Montas el circuito, programas el ventilador, tratas, pides gases y decides. Las asincronías no están pintadas: salen solas si programas mal.</p>
+<div class="modes" id="pm"><button data-m="1"><b>Guiado</b>El neumólogo te comenta en directo y ves tus objetivos.</button><button data-m="0"><b>Examen</b>Sin ayuda. Cada consulta resta 4 puntos.</button></div>
+<div id="lvls"></div>
+<p class="small">Pacientes ficticios. El ventilador es una recreación propia con los nombres de ajuste, rangos, códigos de alarma y lógica del manual del bellavista 1000; no es un producto de su fabricante. La fisiología es un modelo simplificado para aprender, no para decidir sobre pacientes reales.</p></section>
+<section class="run" id="run" hidden>
+<div class="bar"><button class="btn alt" id="bX">Salir</button><h1 id="rT"></h1><span class="clk" id="clk"></span><div class="seg" id="spd" role="group" aria-label="Velocidad del reloj clínico"><button data-s="0">Pausa</button><button data-s="1">×1</button><button data-s="10">×10</button><button data-s="30">×30</button></div><div class="seg" id="jmp" role="group" aria-label="Avanzar"><button data-j="5">+5 min</button><button data-j="15">+15</button><button data-j="60">+60</button></div><div class="seg"><button id="snd" aria-pressed="false">Sonido</button></div></div>
+<p class="story" id="sty"></p><div class="cols"><div class="left" id="left"><div class="bed"><svg id="pt" viewBox="0 0 360 300" role="img" aria-label="Paciente en la cama"></svg><div class="bubble" id="bub" aria-live="polite"></div><dl class="sg" id="sg"></dl></div>
+<div class="mon"><canvas id="cM"></canvas><div class="v" id="mv"></div></div><div class="tut" id="tut" aria-live="off"></div></div>
+<div><div class="vent"><div class="scr" id="scr"><div class="stt"><span class="al" id="al" aria-live="assertive"></span><span id="stT"></span></div><div class="mount" id="mount"></div><div class="mid" id="mid"><canvas id="cV"></canvas><div class="nums" id="nm"></div></div><div class="lim" id="lim" hidden></div><div class="set" id="set"></div></div>
+<div class="ctl" id="ctl"></div></div><div class="lg" id="low"><h2>Evolución</h2><ol id="lg"></ol></div></div></div>
+<div class="act" id="labP" hidden></div><div class="act" id="act"></div>
+
+</section>
+<dialog id="dlg"><div class="dlg" id="dl"></div></dialog>
+</main>
+<script>
+/* Motor fisiológico docente: pulmón monocompartimental + turbina + control respiratorio + gases */
+const E=(()=>{
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const ibw=(sex,h)=>(sex==='M'?50:45.5)+2.3*(h-152.4)/2.54;
+const phOf=(h,c)=>6.1+Math.log10(h/(0.0301*c));
+const sat=(p,ph)=>{const x=Math.max(1,p)*Math.pow(10,0.48*(ph-7.4));return 1/(23400/(x*x*x+150*x)+1)};
+function invSat(s,ph){let a=5,b=650;for(let i=0;i<28;i++){const m=(a+b)/2;sat(m,ph)<s?a=m:b=m}return (a+b)/2}
+// contenido O2 -> PaO2 (incluye disuelto)
+function paOf(c,hb,ph){let a=8,b=650;for(let i=0;i<30;i++){const m=(a+b)/2;1.34*hb*sat(m,ph)+0.003*m<c?a=m:b=m}return(a+b)/2}
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const gau=()=>(rnd()+rnd()+rnd()+rnd()-2)*1.2;
+
+const O2DEV={aire:{n:'Aire ambiente',f:.21},v24:{n:'Venturi 24 %',f:.24},v28:{n:'Venturi 28 %',f:.28},v31:{n:'Venturi 31 %',f:.31},v40:{n:'Venturi 40 %',f:.40},v50:{n:'Venturi 50 %',f:.50},res:{n:'Reservorio 15 L/min',f:.80}};
+const MASKS={dom_v:{n:'Oronasal ventilada (la de casa del paciente)',s:'oronasal ventilada domiciliaria',vent:1,bn:0,leak:14,vd:.04,cla:6,skin:1},sn_nv:{n:'Oronasal sobre nariz, no ventilada (Pulmodyne, Nivairo)',s:'oronasal sobre nariz no ventilada',vent:0,bn:0,leak:14,vd:.04,cla:6,skin:1},bn_nv:{n:'Oronasal bajo nariz, no ventilada (Visairo)',s:'oronasal bajo nariz no ventilada',vent:0,bn:1,leak:11,vd:.035,cla:5,skin:.35}};
+const CIRC={P:{n:'Una rama con orificio espiratorio (hospital)',s:'una rama con orificio espiratorio',port:1,pas:1,bv:'A'},H:{n:'Una rama sin orificio (tubo domiciliario del paciente)',s:'una rama sin orificio (domiciliario)',port:0,pas:1,bv:'A'},D:{n:'Una rama con válvula espiratoria',s:'una rama con válvula espiratoria',port:0,pas:0,bv:'D'},E:{n:'Doble rama',s:'doble rama',port:0,pas:0,bv:'E'}};
+// salidas espiratorias pasivas: orificio del tubo + agujeros de la mascarilla
+const exits=S=>(CIRC[S.circ]?.port||0)+(MASKS[S.mask]?.vent||0);
+const pasv=S=>!!CIRC[S.circ]?.pas;
+const SIZES=['S','M','L'];
+
+function make(cid,c){
+  const w=ibw(c.sex,c.h), g=c.gas;
+  const hb=c.hb||13.5;
+  const S={cid,t:0,ibw:w,hb,
+    set:Object.assign({mode:'PSV',ps:8,peep:4,cpap:5,ti:1.2,trig:2,ttype:'flow',ptrig:1,ets:25,rise:200,rate:12,fio2:40,flow:40},c.set||{}),
+    msize:c.msize||'M',misp:c.misp||0,
+    circ:c.circ||null,mask:c.mask||null,tight:c.tight??1,hum:c.hum||'no',tested:!!c.niv,
+    niv:!!c.niv,hfnc:false,tNiv:c.niv?0:null,nivMin:0,o2:c.o2||'aire',bed45:!!c.bed45,expl:!!c.expl,pad:false,
+    done:{},log:[],abgs:[],pend:[],ev:{},crit:{},marks:[],trend:[],
+    // paciente lento
+    co2:g.co2,hco3:g.hco3,hco30:g.hco3,co20:g.co2,lac:c.lac||1.2,ph:phOf(g.hco3,g.co2),pao2:60,sao2:.85,spo2:85,fi:O2DEV[c.o2||'aire'].f,
+    ed:c.ed||0,rec:c.niv?.4:0,sec:c.sec||0,bron:0,bronT:0,diu:0,nit:0,sed:0,ptx:0,inf:c.inf||0,fat:c.fat||.3,anx:c.anx??.5,
+    A:c.A||10,rr:c.rr||28,borg:c.borg||7,tol:c.tol||70,psA:c.niv?99:0,gcs:c.gcs||15,nar:c.nar||0,skin:0,dry:0,hr:c.hr||110,sbp:c.sbp||150,dbp:85,fluid:0,vaso:0,
+    stable:0,low:0,over:null,maskOff:0,
+    m:{V:0,Pm:0,ph:'E',tph:9,tl:9,tn:0,Tt:2,Tin:.9,pk:0,est:0,noi:0,qm:20,eid:0,trigE:-1,tc:0,spont:true,vi:0,ve:0,flow:0,vlast:0,dir:1,vmin:0,vmax:0,clock:0,
+       br:{vt:.4,ti:1,te:2,pip:0,peep:0,ap:0,rr:c.rr||28,leak:0,sp:100},va:3.5,vemin:8,vtm:.35,pmean:0,amean:0,efs:[],brs:[],qi:0,qu:0,peakP:0,eff:0}};
+  // arranque estacionario
+  for(let i=0;i<14;i++){adv(S,c,.35,true)}
+  S.t=0;S.co2=g.co2;S.hco3=g.hco3;S.ph=phOf(g.hco3,g.co2);S.trend=[];S.marks=[];S.crit={};S.m.efs=[];S.gcs=c.gcs||15;S.nar=c.nar||0;S.skin=0;S.low=0;S.over=null;S.maskOff=0;S.tol=c.tol||70;S.log=[];S.stable=0;S.tOut=null;S.nivMin=0;S.fat=c.fat||.3;
+  gas(S,c,1e3);S.spo2=S.sao2*100;
+  return S;
+}
+// --- mecánica
+function par(S,c){
+  const ob=c.ob||0, br=S.bron*.33;
+  const Rin=c.Rin*(1-br)*(1+.5*S.sec)*(1+1.2*S.ptx), Rex=c.Rex*(1-br)*(1+.5*S.sec)*(1+1.2*S.ptx);
+  const C=c.C*(1+.3*S.rec*(c.recMax||.2))*(1-.3*S.ed*(c.edC||0))*(1-.55*S.ptx)*(S.bed45?1.06:1);
+  return{Rin,Rex,C,ob};
+}
+const TG=.35;// fracción del flujo del paciente que ve el trigger (circuito, fuga y compresible)
+const pel=(V,C,vu)=>V/C+(V>vu?30*(V-vu)*(V-vu):0);
+const vuOf=c=>c.vu||2.2;
+function on(S){return S.niv&&S.maskOff<=0&&S.circ&&S.mask}
+function step(S,c,dt,P){
+  const m=S.m,s=S.set,act=on(S),vu=c.vu||2.2;
+  m.clock+=dt;m.tn+=dt;
+  if(m.tn>=m.Tt){ m.tn=0;m.Tt=60/Math.max(2,S.rr)*(1+.07*gau());m.Tin0=cl(.40*60/Math.max(6,S.rr),.5,1.25);m.Tin=c.tiN?c.tiN*(1+.04*gau()):m.Tin0*(c.tiK||1);m.eid++;m.eff=1;m.ampl=S.A*(1+.08*gau());
+    // obstrucción de vía aérea superior
+    const crit=c.ua?c.ua*(1+.15*S.nar)*(S.bed45?.92:1):0, pe=act?(s.mode==='CPAP'?s.cpap:s.peep):0;
+    m.uao=crit&&pe<crit&&rnd()<cl((crit-pe)/crit*1.1,0,.75)?1+7*(crit-pe)/crit:1;
+    if(m.uao>2.2)mark(S,'O'); }
+  const tr=Math.min(m.Tin,m.Tin0||m.Tin);let pm=m.tn<m.Tin?(m.ampl||S.A)*Math.sin(Math.PI/2*Math.min(1,m.tn/tr)):(m.ampl||S.A)*Math.exp(-(m.tn-m.Tin)/.09);
+  if(S.rr<2.5)pm=0;
+  const insp=m.ph==='I'&&act&&s.mode!=='CPAP';
+  if(insp&&m.tn>m.Tin+.22&&S.nar<.6&&S.sed<.5)pm-=Math.min(5,(m.tn-m.Tin-.22)*11);
+  if(m.eff&&m.tn>=m.Tin){ m.eff=0; if(act&&s.mode!=='CPAP'){const ok=m.trigE===m.eid||(!m.spont&&m.tl<2.2);m.efs.push([m.clock,ok?0:1]);if(!ok)mark(S,'I')} }
+  // turbina
+  let qi=0,qu=0,tgt=0,tau=.03;
+  if(act){
+    if(s.mode==='CPAP')tgt=s.cpap;
+    else if(insp){const r=Math.max(.06,(s.rise==='auto'?120:s.rise)/1000);tgt=s.peep+s.ps*cl(m.tph/r,0,1)}
+    else{tgt=s.peep;tau=.05}
+    m.Pm+=(tgt-m.Pm-.9*cl(m.flow,-1,1.5))*dt/tau*.8;
+    const p=Math.max(0,m.Pm);
+    qi=8.5*Math.sqrt(p)*exits(S);
+    qu=P.un*Math.sqrt(p/10);
+    const tot=m.flow*60+qi+qu; const lk=qi+qu;if(tot>215)m.Pm-=(tot-215)*dt*1.2;if(lk>95)m.Pm-=(lk-95)*dt*3.4;
+  }else{m.Pm+=(0-m.Pm)*dt/.04}
+  m.qi=qi;m.qu=qu;
+  const pe=pel(m.V,P.C,vu),dp=m.Pm+pm-pe;
+  const open=Math.abs(m.uao)||1;
+  let R=dp>0?P.Rin*open:P.Rex*(1+(P.ob?.8*Math.exp(-m.V/.4):0));
+  m.flow=cl(dp/R,-2.4,2.6); m.V=m.V+m.flow*dt;
+  // estimación del ventilador
+  m.qm+=(qu-m.qm)*dt/3;
+  m.noi+=(-m.noi/.16)*dt+gau()*Math.sqrt(dt)*(.085*Math.max(0,qu-20)+(S.ev.water?7:.25))*2.6;
+  m.est=m.flow*60+(m.ph==='I'?.2:.03)*(qu-m.qm)+m.noi;
+  if(m.ph==='E')m.qe=(m.qe??qu)+(qu-(m.qe??qu))*dt/1.5;
+  m.vd=(m.vd||0)+(m.flow+.3*(qu-(m.qe??qu))/60)*dt;
+  m.tph+=dt;m.tl+=dt;
+  if(act&&s.mode!=='CPAP'){
+    const pac=s.mode==='PAC',per=s.rate==='off'?1e9:60/s.rate;
+    if(m.ph==='E'){
+      const sig=s.ttype==='pres'?m.flow*60*.06+m.noi*.02:m.flow*60*TG+(m.est-m.flow*60);
+      m.tc=sig>(s.ttype==='pres'?s.ptrig:s.trig)&&m.tph>.22?m.tc+dt:0;
+      if(m.tc>.025||m.tl>=per)startI(S,c,P,m.tc>.025,pe);
+    }else{
+      m.pk=Math.max(m.pk,m.est);
+      let end=false;
+      if(pac||!m.spont)end=m.tph>=s.ti;
+      else{
+        if(s.ets==='auto'){const rc=P.Rex*P.C;end=m.tph>.28&&(m.est<(rc>.7?.45:.25)*m.pk||(m.tn>m.Tin+.06&&m.trigE===m.eid))}
+        else end=m.tph>Math.max(.15,(s.rise==='auto'?120:s.rise)/1000)&&m.est<s.ets/100*m.pk;
+        if(m.tph>=s.ti){end=true;m.byTi=1}
+      }
+      if(end){ m.ti=m.tph;
+        const b=m.brs[m.brs.length-1];if(b&&m.byTi&&!pac&&m.spont)b[7]=1;
+        if(m.spont&&m.trigE===m.eid){if(m.tn>m.Tin+.42){mark(S,'L');if(b)b[5]=1} else if(m.tn<m.Tin-Math.max(.2,.2*m.Tin)){mark(S,'P');if(b)b[6]=1}}
+        m.ph='E';m.tph=0;m.tc=0 }
+    }
+  }
+  // volúmenes reales (cambio de sentido)
+  if(m.dir>0){if(m.V>m.vmax)m.vmax=m.V;else if(m.V<m.vmax-.03){const v=m.vmax-m.vmin;m.vei=(m.vei||m.vmax)+(m.vmax-(m.vei||m.vmax))*.2;if(v>.05)tidal(S,c,v);m.dir=-1;m.vmin=m.V}}
+  else{if(m.V<m.vmin)m.vmin=m.V;else if(m.V>m.vmin+.03){m.dir=1;m.vmax=m.V;if(!act||s.mode==='CPAP')m.vd=m.V-m.vmin;m.apx=pe-(act?(s.mode==='CPAP'?s.cpap:s.peep):0)}}
+  const k=dt/7;
+  m.pmean+=(m.Pm-m.pmean)*k;m.amean+=(Math.max(0,pm)-m.amean)*k;
+  if(m.Pm>m.peakP)m.peakP=m.Pm;m.peakP-=m.peakP>m.Pm?dt*.25:0;
+  m.pm=pm;
+}
+function startI(S,c,P,sp,pe){
+  const m=S.m,s=S.set,neural=m.tn<m.Tin+.06&&m.ampl>.5&&m.tn>.01;
+  const auto=sp&&!neural,dbl=sp&&neural&&m.trigE===m.eid;
+  m.br.te=m.tph;m.br.ti=m.ti||1;m.br.ap=Math.max(0,pe-s.peep+(m.pm>0?m.pm*.15:0));
+  m.brs.push([m.clock,sp?1:0,auto?1:0,dbl?1:0,m.tl]);while(m.brs.length&&m.brs[0][0]<m.clock-40)m.brs.shift();while(m.efs.length&&m.efs[0][0]<m.clock-40)m.efs.shift();
+  if(auto)mark(S,'A');if(dbl)mark(S,'D');
+  if(neural)m.trigE=m.eid;
+  m.ph='I';m.tph=0;m.tl=0;m.pk=0;m.spont=sp;m.tc=0;m.nI=(m.nI||0)+1;m.byTi=0;m.vd=0;
+}
+function mark(S,k){S.marks.push([S.m.clock,k]);if(S.marks.length>60)S.marks.shift()}
+function tidal(S,c,v){
+  const m=S.m;let vd=(c.vd||.13)+(on(S)?MASKS[S.mask].vd:0)+S.vdx0+v*S.vdf;
+  const t=m.clock-(m.tv||m.clock-2);m.tv=m.clock;const tt=cl(t,.5,12);
+  vd=Math.min(vd,.8*v);const a=(v-vd)*60/tt,k=cl(tt/9,.05,.8);
+  m.va+=(a-m.va)*k;m.vemin+=(v*60/tt-m.vemin)*k;m.vtm+=(v-m.vtm)*.25;m.rrT=(m.rrT||S.rr)+(60/tt-(m.rrT||S.rr))*.2;
+}
+// índice de asincronía (0-1) y desglose, ventana 40 s
+function ai(S){const m=S.m;const n=m.efs.length,b=m.brs.length;const Z={ai:0,ie:0,au:0,db:0,lc:0,pc:0,te:0};if(!on(S)||S.set.mode==='CPAP')return Z;if(b<3){const ie=m.efs.reduce((a,x)=>a+x[1],0);return n>=3?{...Z,ai:ie/n,ie:ie/n,n:b}:Z}
+  const sm=k=>m.brs.reduce((a,x)=>a+(x[k]||0),0),lc=sm(5),pc=sm(6),te=sm(7),ie=m.efs.reduce((a,x)=>a+x[1],0),au=sm(2),db=sm(3);
+  return{ai:(ie+au+db+.5*lc+.5*pc)/(b+ie),lc:lc/b,pc:pc/b,te:te/b,ie:ie/Math.max(1,n),au:au/b,db:db/b,n:b}}
+function unleak(S,c){const M=MASKS[S.mask||'sn_nv'];const f=[2.3,1,.6][S.tight];const sz=Math.abs(SIZES.indexOf(S.msize||'M')-SIZES.indexOf(c.size||'M'));let u=M.leak*f*(M.bn?(c.faceBn||1):(c.face||1))*[1,1.7,2.6][sz]*(S.misp?1.45:1);
+  const s=S.set,pk=s.mode==='CPAP'?s.cpap:s.peep+s.ps;u*=1+Math.max(0,pk-20)*.07;if(S.ev.dent)u*=.55;if(S.tol<35)u*=1.35;return u}
+function hfFi(S){const s=S.set,dem=Math.max(20,2.6*(S.m.vemin||8)),f=s.fio2/100;return f-(f-.21)*cl(1-s.flow/dem,0,.6)}
+function gas(S,c,dtm){
+  const act=on(S),s=S.set;
+  const fT=act?s.fio2/100:S.hfnc?hfFi(S):O2DEV[S.o2].f;
+  S.fi+=(fT-S.fi)*(1-Math.exp(-dtm/(act?.75:.4)));
+  const pAO2=Math.max(20,S.fi*713-S.co2*(S.fi+(1-S.fi)/.8));
+  const pc=Math.max(18,pAO2*(1-(c.vq||.1)*(1-.5*cl((S.fi-.21)/.5,0,1))*(1+.4*S.sec)));
+  const sh=cl((c.qs||.05)*(c.edQ?(1-c.edQ+c.edQ*S.ed):1)*(1-(c.recMax||.2)*S.rec)+.10*S.sec+.30*S.ptx+.22*S.inf,0,.72);S.sh=sh;
+  const cc=1.34*S.hb*sat(pc,S.ph)+.003*pc,avd=c.avd||4.4;
+  const ca=Math.max(3,cc-sh/(1-sh)*avd);
+  const pa=paOf(ca,S.hb,S.ph);S.pao2+=(pa-S.pao2)*(1-Math.exp(-dtm/.7));S.sao2=sat(S.pao2,S.ph);
+}
+// --- avance lento (dtm minutos clínicos)
+function slow(S,c,dtm){
+  const m=S.m,act=on(S),s=S.set,x=ai(S);S.x=x;
+  const pk=act?(s.mode==='CPAP'?s.cpap:s.peep+s.ps):0, pe=act?(s.mode==='CPAP'?s.cpap:s.peep):0, ps=act&&s.mode!=='CPAP'?s.ps:0;
+  S.t+=dtm;if(act){S.nivMin+=dtm}
+  // fármacos
+  if(S.bronT>0){S.bronT-=dtm;S.bron+=(1-S.bron)*(1-Math.exp(-dtm/36))*((c.bd||1)*(S.done.mg?1.4:1)*(S.done.cort?1.15:1))}else S.bron-=S.bron*dtm/300;
+    const rT=cl((m.pmean-3)/(c.recP||7),0,1);S.rec+=((act?rT:S.hfnc?cl((s.flow/16-1)/(c.recP||7),0,.45):0)-S.rec)*(1-Math.exp(-dtm/(c.tR||11)));
+  if(S.ed>0){const k=(S.done.furo?.006:0)+(S.done.nit?.011:0)+.009*S.rec+(act?.003:-.002);S.ed=cl(S.ed*(1-k*dtm),0,1.15)}
+  if(S.sec>0||c.secG){S.sec=cl(S.sec+(c.secG||0)*(S.hum==='activa'?.45:S.niv?1.25:1)*dtm,0,1)}
+  S.sed*=Math.exp(-dtm/45);if(S.inf>0&&c.infG)S.inf=cl(S.inf+c.infG*dtm*(S.done.atb?.8:1),0,1.6);
+  // espacio muerto
+  let vx=0;if(act){if(pasv(S)&&exits(S))vx+=.10*cl((4-pe)/4,0,1);if(pasv(S)&&!exits(S))vx+=.34;if(S.hum==='hme')vx+=.05}
+  if(S.hfnc)vx-=.012+.03*cl(s.flow/50,0,1);
+  S.vdx0=(S.vdx0||0)+((vx)-(S.vdx0||0))*(1-Math.exp(-dtm/1));
+  const o2x=(c.ret||0)*cl((S.spo2-93)/6,0,1);
+  S.vdf=(c.vdf||.2)+.09*o2x+.25*S.ptx+.06*S.sec;
+  // CO2
+  const pi=!act?0:pasv(S)&&!exits(S)?34:pasv(S)?(4-pe>0?(4-pe)*2.2:0):0;S.pi=(S.pi||0)+(pi-(S.pi||0))*(1-Math.exp(-dtm));
+  const ss=cl(.863*(c.vco2||220)/Math.max(.35,m.va)+S.pi,16,190);S.co2ss=ss;
+  S.co2+=(ss-S.co2)*(1-Math.exp(-dtm/(ss<S.co2?(c.tD||66):(c.tU||55))));
+  S.hco3=S.hco30+.09*(S.co2-S.co20)-(S.lac-(c.lac||1.2))*.8;S.ph=phOf(Math.max(5,S.hco3),S.co2);
+  gas(S,c,dtm);
+  const sh=S.sbp<85?1:0;S.lac+=((S.sao2<.82?4:S.sbp<85?4.5:c.lac||1.2)*(S.sao2<.82||sh?1:.8)-S.lac)*(1-Math.exp(-dtm/60));
+  S.spo2+=(S.sao2*100-S.spo2)*(1-Math.exp(-dtm/.5));
+  if(c.evt&&c.evt.ptx&&S.t>=c.evt.ptx&&!S.ev.ptx){S.ev.ptx=1}
+  if(S.ev.ptx&&!S.done.drain)S.ptx+=((act?1:.75)-S.ptx)*(1-Math.exp(-dtm/(act?2.5:5)));if(S.done.drain)S.ptx*=Math.exp(-dtm/2.5);
+  if(act&&!S.ev.ptx&&!c.evt){S.baro=(S.baro||0)+dtm/22*(cl(((m.vei||0)-vuOf(c)*1.12)/.35,0,1)+(pk>30?.3:0));if(S.baro>1){S.ev.ptx=1;S.ev.baro=1;S.baro=0}}
+  // SNC
+  const nT=c.nT||82;const nt=cl((S.co2-nT)/38+(7.24-S.ph)*2.2,0,1);S.nar+=(nt-S.nar)*(1-Math.exp(-dtm/(nt>S.nar?9:15)));
+  S.gcs=Math.round(cl(15-9.5*S.nar-5*S.sed-(S.sao2<.75?3:0)-(S.sbp<70?3:0),3,15));
+  // anarmonía, tolerancia
+  S.psA+=(ps-S.psA)*(1-Math.exp(-dtm/3.5));
+  const drv=cl(S.A/Math.max(5,cap(S,c)),0,1),riseSlow=act&&s.mode!=='CPAP'&&s.rise!=='auto'?cl((s.rise-200)/300,0,1)*drv:0;
+  S.riseSlow=riseSlow;
+  const lk=act?unleak(S,c)*Math.sqrt(Math.max(1,m.pmean)/10):0;S.un=lk;
+  const tT=cl(82+(S.expl?10:-12)+(S.bed45?4:-6)-cl((lk-22)/30,0,1)*28-x.ai*55-riseSlow*25-cl(ps-S.psA-4,0,10)*3-cl(pk-24,0,10)*3-(S.tight===2?9:0)-S.skin*18-(act?MASKS[S.mask].cla:0)-S.dry*10-(S.sao2<.85?14:0)-S.nar*10-S.anx*14+S.sed*25-(c.tolB||0),0,100);
+  S.tol+=(tT-S.tol)*(1-Math.exp(-dtm/3));
+  if(act){S.skin=cl(S.skin+dtm/600*MASKS[S.mask].skin*(S.tight===2?3.2:1)*(S.pad?.3:1),0,1);S.dry=S.hum==='activa'?S.dry*(1-dtm/30):cl(S.dry+dtm/420*(s.fio2>40?1.6:1),0,1)}
+  if(act&&S.tol<24&&S.gcs>9&&rnd()<dtm*.10){S.maskOff=1.2;S.ev.pulled=(S.ev.pulled||0)+1;lg(S,'bad','El paciente se arranca la mascarilla. Vuelves a colocarla tras un minuto.')}
+  if(S.maskOff>0)S.maskOff-=dtm;
+  // ansiedad
+  const aT=cl((c.anx??.5)*(S.expl?.45:1)+(S.borg>6?.2:0)-S.sed,0,1);S.anx+=(aT-S.anx)*(1-Math.exp(-dtm/6));
+  // fatiga
+  const load=m.amean/Math.max(4,cap(S,c));S.fat=cl(S.fat+(load>.2?(load-.2)*.045:-(.2-load)*.05)*dtm,.0,.85);
+  // disnea, hemodinámica
+  const J=jj(S,c);
+  const bT=cl(10*(.62*drv+.16*cl((S.rr-18)/22,0,1)+.2*J+.3*x.ai+.18*riseSlow+(S.sao2<.88?.12:0)+.1*S.anx)*(1-.75*S.nar)*(1-.5*S.sed),0,10);
+  S.borg+=(bT-S.borg)*(1-Math.exp(-dtm/1.8));
+  const ap=act&&s.mode!=='CPAP'?m.br.ap:0;
+  const hT=(c.hr0||84)+3.1*S.borg+(S.sao2<.88?(.88-S.sao2)*160:0)+(S.bronT>0?7:0)+cl(S.ph<7.25?(7.25-S.ph)*90:0,0,20)+(S.sbp<95?18:0)+S.ptx*24;
+  S.hr+=((S.sao2<.5?Math.max(34,150-(.5-S.sao2)*420):cl(hT,45,172))-S.hr)*(1-Math.exp(-dtm/2));
+  const sT=(c.sbp0||125)+(c.htaX||0)*(1-.8*cl(S.rec*1.1+(S.done.nit?.5:0)+(S.done.furo?.15:0),0,1))+2.2*S.borg+S.anx*8-(c.pre||.8)*Math.max(0,m.pmean-4)*1.5-cl(ap-6,0,14)*2.2-S.sed*22-S.ptx*48-(S.done.nit?(c.nitBP||10):0)+S.fluid*12+S.vaso*26-cl((S.lac-4)*4,0,25)-(S.inf>1?14*(S.inf-1)/.6:0);
+  S.sbp+=(sT-S.sbp)*(1-Math.exp(-dtm/(S.ptx>.5?1.5:5)));S.dbp=S.sbp*.58;
+  // contadores de seguridad
+  if(S.sao2<.60||S.ph<6.97||S.sbp<55||(S.gcs<=6&&S.rr<7&&!act))S.low+=dtm;else S.low=Math.max(0,S.low-dtm);
+}
+const cap=(S,c)=>(c.P0||45)*(1-.5*S.fat)*(1-.5*cl((S.co2-90)/60,0,1))*(1-cl(S.m.br.ap/60,0,.3)*(c.ob?1:0));
+const jj=(S,c)=>(c.J||0)*(c.edQ?(1-.8*c.edQ+.8*c.edQ*S.ed)*(1-.45*S.rec):1-.25*S.rec)*(S.inf>.5?1.1:1);
+function ctrl(S,c,dt){ // control respiratorio (segundos de mecánica)
+  const m=S.m,J=jj(S,c),set=c.co2set||40,va0=.863*(c.vco2||220)/set,K=cap(S,c);
+  const o2x=(c.ret||0)*cl((S.spo2-93)/6,0,1);
+  let d=1+(c.s||4.2)*(7.385-S.ph)+(S.sao2<.9?(.9-S.sao2)*4:0)+J*.55+S.anx*.18+S.ptx*.5-.12*o2x;
+  if(S.ph>7.44)d-=(S.ph-7.44)*7;d=cl(d,.25,2.8)*(1-.72*S.nar)*(1-.45*S.sed);
+  const tar=va0*d,err=cl((tar-m.va)/tar,-1,1);S.dr=d;
+  S.A=cl(S.A+S.A*err*.07*dt,Math.max(2.6,.06*K)*(1-.5*S.nar)*(1-.5*S.sed),K*.8);
+  const g=cl((S.A/K-.12)/.62,0,1),lo=cl((5.5-m.vtm*1000/S.ibw)/4,0,1);
+  let r=(c.rr0||15)+((c.rrM||38)-(c.rr0||15))*cl(.82*g+.2*lo+.24*J+.08*S.anx+.25*S.ptx,0,1.1);
+  r*=(1-.55*S.nar)*(1-.3*S.sed);if(m.va>tar*1.15)r*=cl(1-(m.va/tar-1.15)*.5,.55,1);
+  S.rr+=(cl(r,3,52)-S.rr)*dt/9;
+}
+function lg(S,k,tx){S.log.push([+S.t.toFixed(1),k,tx])}
+// avanza dtm minutos clínicos; sec = segundos de mecánica a simular
+function adv(S,c,dtm,warm,sec){
+  sec=sec||Math.max(4,Math.min(12,dtm*12));const n=Math.max(1,Math.round(sec/.5)),h=dtm/n;
+  if(S.vdx0===undefined){S.vdx0=0;S.vdf=c.vdf||.2}
+  for(let i=0;i<n;i++){const P=par(S,c);P.un=unleak(S,c);const dt=.008;for(let j=0;j<sec/n/dt;j++)step(S,c,dt,P);ctrl(S,c,sec/n*(dtm>=.5?1.6:1));slow(S,c,h)}
+}
+function rox(S){return S.spo2/(S.hfnc?S.set.fio2:S.fi*100)*100/Math.max(4,S.rr)}
+function hacor(S,o){const f=o||{hr:S.hr,ph:S.ph,gcs:S.gcs,pf:S.pao2/S.fi,rr:Math.max(S.rr,S.m.rrT||0)};let p=0;
+  p+=f.hr>120?1:0;p+=f.ph>=7.35?0:f.ph>=7.30?2:f.ph>=7.25?3:4;p+=f.gcs>=15?0:f.gcs>=13?2:f.gcs>=11?5:10;
+  p+=f.pf>200?0:f.pf>175?2:f.pf>150?3:f.pf>125?4:f.pf>100?5:6;p+=f.rr<=30?0:f.rr<=35?1:f.rr<=40?2:f.rr<=45?3:4;return p}
+function lab(o){const c=Object.assign({sex:'M',h:172,gas:{co2:45,hco3:25},C:.05,Rin:8,Rex:10,vu:3,vd:.14,vdf:.2},o.c||{});seed=o.seed||11;const S=make('lab',c);S.circ='P';S.mask='sn_nv';S.niv=true;S.expl=S.bed45=true;
+  Object.assign(S.set,{mode:'PSV',ps:12,peep:5,ti:1.5,trig:2,ets:25,rise:150,rate:'off'},o.s||{});S.A=o.A||7;S.rr=o.rr||20;S.tol=80;S.marks=[];S.m.efs=[];S.m.brs=[];S.lab=1;S.labUn=o.un??8;return{S,c}}
+function trace(o,sec){const{S,c}=lab(o),r=[],dt=.005;for(let i=0;i<(26+sec)/dt;i++){const P=par(S,c);P.un=S.labUn;step(S,c,dt,P);if(i*dt>26&&i%4===0)r.push([i*dt-26,S.m.Pm,S.m.flow*60,S.m.V,-Math.max(0,S.m.pm)])}const t0=S.m.clock-sec;return{r,marks:S.marks.filter(x=>x[0]>t0).map(x=>[x[0]-t0,x[1]]),x:ai(S)}}
+return{make,lab,trace,adv,step,slow,ctrl,par,unleak,ai,on,hacor,rox,hfFi,ibw,O2DEV,MASKS,CIRC,SIZES,exits,pasv,cl,lg,cap,phOf,reseed:n=>seed=n}
+})();
+if(typeof module!=='undefined')module.exports=E;
+const CASES={
+eap:{lvl:1,sex:'F',h:160,kg:72,age:74,name:'Carmen',title:'Se ahoga tumbada',tag:'Edema agudo de pulmón',
+ C:.040,Rin:9,Rex:10,tR:20,recMax:.58,edQ:.9,edC:1,ed:1,qs:.40,vq:.12,J:1.1,P0:52,vco2:235,vd:.13,vdf:.16,gas:{co2:37,hco3:22},co2set:38,rrM:40,rr0:15,sbp0:128,htaX:58,pre:.6,nitBP:14,hr0:88,o2:'res',recP:9,fat:.25,anx:.8,A:18,rr:33,borg:8,sbp:198,hr:122},
+epoc:{lvl:1,sex:'M',h:170,kg:68,age:68,name:'Antonio',title:'EPOC que ya no puede más',tag:'Agudización de EPOC, pH 7,28',
+ C:.047,Rin:17,Rex:24,ob:1,vu:1.9,qs:.08,vq:.30,ret:1,J:.12,P0:29,vco2:168,vd:.180,vdf:.24,gas:{co2:68,hco3:31},co2set:50,rrM:36,rr0:14,o2:'v24',fat:.4,A:13,rr:30,borg:7,hr0:82,sbp0:128,nT:84,dent:'floja'},
+fuga:{lvl:2,sex:'F',h:155,kg:50,age:81,name:'Dolores',title:'La máscara que silba',tag:'Fuga masiva y autodisparos',
+ C:.036,Rin:16,Rex:23,ob:1,vu:1.8,qs:.07,vq:.30,ret:1,J:.12,P0:26,vco2:144,vd:.150,vdf:.24,gas:{co2:70,hco3:32},co2set:50,rrM:36,rr0:14,o2:'v24',fat:.4,A:11,rr:30,borg:7,nT:84,
+ niv:1,circ:'P',mask:'sn_nv',msize:'M',size:'S',misp:1,tight:1,face:2.5,faceBn:1.2,dent:'ok',expl:0,tol:40,set:{mode:'PSV',ps:16,peep:5,ti:1.6,trig:1,ets:25,rise:100,rate:12,fio2:28}},
+async:{lvl:2,sex:'F',h:158,kg:58,age:70,name:'Rosa',title:'Pelea con la máquina',tag:'P-A/C con T Insp fijo de 1,7 s',
+ C:.042,Rin:17,Rex:25,ob:1,vu:1.8,qs:.07,vq:.30,ret:1,J:.12,P0:26,vco2:148,vd:.155,vdf:.24,gas:{co2:66,hco3:31},co2set:50,rrM:36,rr0:14,o2:'v24',fat:.4,A:11,rr:29,borg:7,nT:84,
+ niv:1,circ:'P',mask:'sn_nv',tight:1,expl:1,bed45:1,tol:45,set:{mode:'PAC',ps:14,peep:4,ti:1.7,trig:4,ets:25,rise:200,rate:16,fio2:30}},
+soh:{lvl:2,sex:'M',h:172,kg:148,age:52,name:'Manuel',title:'Ronca despierto',tag:'Obesidad-hipoventilación + apnea del sueño',
+ C:.029,Rin:10,Rex:12,qs:.22,recMax:.6,recP:9,vq:.18,ret:.9,J:.1,P0:34,vco2:300,vd:.17,vdf:.16,gas:{co2:84,hco3:36},co2set:52,rrM:32,rr0:15,o2:'v28',ua:9.5,size:'L',fat:.35,A:15,rr:25,borg:5,gcs:13,nar:.2,nT:76,hr0:86,sbp0:140,pre:.5},
+hiper:{lvl:3,sex:'F',h:158,kg:60,age:66,name:'Pilar',title:'Saturaba 100 % y se durmió',tag:'Encefalopatía hipercápnica por exceso de O₂',
+ C:.038,Rin:16,Rex:23,ob:1,vu:1.8,qs:.09,vq:.30,ret:1.3,J:.12,P0:27,vco2:144,vd:.150,vdf:.24,tD:42,gas:{co2:95,hco3:32},co2set:52,rrM:36,rr0:14,o2:'res',fat:.5,A:8,rr:18,borg:3,gcs:11,nar:.45,nT:74,dent:'ok',inf:.25,sec:.25,secG:.0008},
+ela:{lvl:3,sex:'M',h:175,kg:63,age:58,name:'Javier',title:'Sin fuerza para toser',tag:'ELA con infección y secreciones',
+ C:.043,Rin:8,Rex:9,qs:.10,recMax:.4,vq:.15,ret:.8,J:.1,P0:15,vco2:185,vd:.12,vdf:.14,gas:{co2:78,hco3:35},co2set:48,rrM:38,rr0:15,o2:'v28',sec:.65,secG:.0035,fat:.4,A:7,rr:32,borg:6,nT:84,hr0:88},
+asma:{lvl:3,sex:'F',h:165,kg:62,age:29,name:'Lucía',title:'Silencio en el pecho',tag:'Crisis asmática grave que se agota',
+ C:.060,Rin:22,Rex:29,ob:1,vu:1.25,qs:.07,vq:.32,J:.22,P0:54,vco2:260,vd:.12,vdf:.24,gas:{co2:53,hco3:24.5},co2set:40,rrM:38,rr0:15,o2:'v40',fat:.45,A:24,rr:33,borg:9,hr0:96,bd:.95,lac:2.4,anx:.9,pre:1.1},
+nac:{lvl:4,sex:'M',h:178,kg:80,age:45,name:'Omar',title:'La mascarilla que engaña',tag:'Neumonía bilateral, hipoxemia grave',
+ C:.034,Rin:8,Rex:9,qs:.46,recMax:.30,recP:8,vq:.15,J:1.9,P0:56,vco2:270,vd:.14,vdf:.40,gas:{co2:32,hco3:20},co2set:34,rrM:42,rr0:17,o2:'res',inf:.12,infG:.0042,fat:.25,A:22,rr:34,borg:8,sbp0:108,hr0:100,lac:2.2,anx:.6,s:3},
+ptx:{lvl:4,sex:'M',h:174,kg:66,age:71,name:'Francisco',title:'Iba bien… hasta que no',tag:'Deterioro brusco durante la VMNI',
+ C:.046,Rin:16,Rex:23,ob:1,vu:1.9,qs:.07,vq:.28,ret:1,J:.12,P0:29,vco2:160,vd:.180,vdf:.24,gas:{co2:60,hco3:31},co2set:50,rrM:36,rr0:14,o2:'v24',fat:.3,A:9,rr:22,borg:4,nT:84,
+ niv:1,circ:'P',mask:'sn_nv',tight:1,expl:1,bed45:1,tol:78,set:{mode:'PSV',ps:15,peep:5,ti:1.2,trig:2,ets:45,rise:100,rate:12,fio2:28},evt:{ptx:9}},
+};
+if(typeof module!=='undefined')module.exports=CASES;
+const $=i=>document.getElementById(i),fx=(n,d=0)=>Number(n).toFixed(d).replace('.',','),V=n=>`var(--${n})`;
+const SVGt=(x,y,t,o='')=>`<text x="${x}" y="${y}" fill="currentColor" font-size="15" font-weight="600" ${o}>${t}</text>`;
+{
+// ---- portada: pulmones + curva
+const L='M150 60C120 62 78 110 66 176C58 224 66 262 92 264C118 266 150 246 162 220C170 200 168 110 164 74C162 64 158 59 150 60Z';
+let ht=0,hl=performance.now();
+function hero(){
+  const p=+$('hP').value,s=+$('hS').value,T=3.2,ti=1.15,x=ht%T,f=x<ti?Math.min(1,x/.25):Math.exp(-(x-ti)/.12);
+  const fill=x<ti?1-Math.exp(-x/.4):Math.exp(-(x-ti)/.5)*.94,op=Math.min(1,.28+p*.085),sc=.82+.05*op+(.05+s*.0075)*fill;
+  const al=[];const pts=[[104,126],[132,112],[92,160],[124,158],[148,150],[86,196],[114,196],[142,192],[94,232],[122,232],[146,222]];
+  pts.forEach((q,i)=>{const o=i<pts.length*op-.01;const r=o?9+2.4*fill*(.6+s/22):4.5;al.push(`<circle cx="${q[0]}" cy="${q[1]}" r="${r.toFixed(1)}" fill="${o?'#fff3ee':'#7c3140'}" stroke="#a8434a" stroke-width="2"/>`)});
+  const lung=`<g><path d="${L}" fill="#e2705f"/><path d="M150 60C120 62 78 110 66 176C60 210 62 240 72 254C84 180 110 110 150 60Z" fill="#f08c79"/>${al.join('')}</g>`;
+  let d='',d2='';for(let i=0;i<=160;i++){const tt=i/160*T*2.1,y=tt%T,g=y<ti?Math.min(1,y/.25):Math.exp(-(y-ti)/.12);d+=(i?'L':'M')+(372+i*1.62).toFixed(1)+' '+(270-(p+s*g)*6).toFixed(1)}
+  const cx=372+((ht%(T*2))/(T*2.1))*160*1.62,cy=270-(p+s*f)*6;
+  const ink='#2b1022',w=getComputedStyle(document.documentElement).getPropertyValue('color-scheme');
+  $('heroS').innerHTML=`<g color="currentColor"><g transform="translate(185 165) scale(${sc.toFixed(3)}) translate(-185 -165)">${lung}<g transform="translate(370 0) scale(-1 1)">${lung}</g></g>
+  <path d="M176 8h18v62c0 12 10 18 26 24l-5 14c-14-4-24-10-30-18-6 8-16 14-30 18l-5-14c16-6 26-12 26-24z" fill="#fbe4dc" stroke="#a8434a" stroke-width="2.5"/><path d="M177 20h16M177 32h16M177 44h16M177 56h16" stroke="#a8434a" stroke-width="2"/>
+  <path d="M70 284Q185 ${(250+26*fill).toFixed(0)} 300 284" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>${SVGt(146,316,'diafragma')}
+  <path d="M372 270H634M372 270V60" stroke="currentColor" stroke-width="2" fill="none"/><path d="M372 ${270-p*6}H634" stroke="currentColor" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <path d="${d}" fill="none" stroke="#b3202b" stroke-width="4" stroke-linejoin="round" style="stroke:light-dark(#b3202b,#ffb3a6)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="currentColor"/>
+  ${SVGt(372,48,'Presión en la máscara')}${SVGt(372,296,'0')}${p>1?SVGt(634,262,'PEEP '+p,'text-anchor="end"'):''}${s>2?SVGt(634,Math.max(66,270-(p+s)*6-9),'pico '+(p+s),'text-anchor="end"'):''}</g>`;
+  $('hPv').textContent=p;$('hSv').textContent=s;
+  const o=p<4?'Con PEEP menor de 4 los alveolos se cierran al espirar y, con una sola tubuladura, se vuelve a respirar CO₂.':p>9?'PEEP alta: pulmón abierto, pero ojo con la tensión arterial y, en el EPOC, con atraparlo más.':'PEEP suficiente para mantener alveolos abiertos: entra oxígeno.';
+  const v=s<5?' Casi sin empujón: el paciente hace el trabajo y el CO₂ no sale.':s+p>25?' Pico por encima de 25: más fugas, aire al estómago y peor tolerancia.':s>16?' Empujón fuerte: lava CO₂ si el paciente lo aguanta y la máscara no pierde.':' Empujón útil: más volumen en cada respiración y el CO₂ sale.';
+  const tx=o+v;if($('hT').textContent!==tx)$('hT').textContent=tx;
+}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function loop(n){const d=Math.max(0,Math.min(.05,(n-hl)/1000));hl=n;if(!$('vG').hidden&&scrollY<700){ht+=d;hero()}requestAnimationFrame(loop)}
+if(still){ht=.9;hero();for(const i of['hP','hS'])$(i).addEventListener('input',hero)}else{hero();requestAnimationFrame(loop)}
+
+// ---- índice
+const S=[['s-averias','Dos averías'],['s-quien','¿A quién?'],['s-modos','CPAP o PSV'],['s-botones','Botones'],['s-montaje','Montaje'],['s-recetas','Recetas'],['s-flujos','Flujogramas'],['s-asinc','Asincronías'],['s-alarmas','Alarmas'],['s-hora','Primeras 2 h'],['s-cuidados','Cuidados'],['s-dudas','Discrepancias'],['s-chuleta','Chuleta']];
+$('toc').innerHTML=S.map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('');$('toc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$(b.dataset.go).scrollIntoView({behavior:still?'auto':'smooth'})});
+
+// ---- dos averías
+const bub=(x,y,r,k)=>k==='ok'?`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0f5bb5" stroke-width="3"/>`:k==='w'?`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0f5bb5" stroke-width="3"/><path d="M${x-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0q-${r/2} -7 -${r} 0t-${r} 0z" fill="#4f95e0"/>`:`<path d="M${x-r*.7} ${y}q${r*.35} -${r*.5} ${r*.7} 0t${r*.7} 0q-${r*.35} ${r*.6} -${r*.7} ${r*.3}t-${r*.7} -${r*.3}z" fill="#8a3a48" stroke="#5d2130" stroke-width="2"/>`;
+$('av1').innerHTML=bub(60,74,36,'ok')+bub(155,74,36,'w')+bub(250,74,36,'w')+bub(345,78,32,'c')+[['sano',60],['con líquido',155],['con líquido',250],['cerrado',345]].map(a=>SVGt(a[1],140,a[0],'text-anchor="middle"')).join('');
+const chest=(x,fl)=>`<path d="M${x-62} 22Q${x-78} 80 ${x-66} 112L${x+66} 112Q${x+78} 80 ${x+62} 22Z" fill="#f08c79"/><path d="M${x} 22V108M${x-58} 48Q${x-30} 38 ${x-6} 46M${x-64} 74Q${x-34} 64 ${x-6} 72M${x+58} 48Q${x+30} 38 ${x+6} 46M${x+64} 74Q${x+34} 64 ${x+6} 72" stroke="#a8434a" stroke-width="3" fill="none"/><path d="M${x-68} 112Q${x} ${fl?114:62} ${x+68} 112" fill="${'#fde3db'}" stroke="#2b1022" stroke-width="6" stroke-linecap="round" style="stroke:currentColor;fill:var(--coral2)"/>`;
+$('av2').innerHTML=chest(110,0)+chest(310,1)+SVGt(110,146,'diafragma en cúpula: tira bien','text-anchor="middle" style="font-size:13.5px"')+SVGt(310,146,'aplanado: se agota','text-anchor="middle" style="font-size:13.5px"');
+
+// ---- trazas
+function plot(el,tr,o){
+  const w=el.clientWidth||600,h=el.clientHeight,rows=o.rows,pad=o.pad??8,left=o.left??8;el.setAttribute('viewBox',`0 0 ${w} ${h}`);let out='';const T=tr.r[tr.r.length-1][0],X=t=>left+t/T*(w-left-8);
+  let y0=o.top||26;for(const r of rows){const hh=r.h*(h-(o.top||26)-8),Y=v=>y0+hh-(v-r.min)/(r.max-r.min)*hh;
+    out+=`<path d="M${left} ${Y(0)}H${w-8}" stroke="${o.grid||'currentColor'}" stroke-opacity=".3"/>`;
+    let d='';for(const q of tr.r)d+=(d?'L':'M')+X(q[0]).toFixed(1)+' '+Y(Math.max(r.min,Math.min(r.max,q[r.i]))).toFixed(1);
+    if(r.fill)out+=`<path d="${d}L${X(T)} ${Y(Math.max(0,r.min))}L${X(tr.r[0][0])} ${Y(Math.max(0,r.min))}Z" fill="${r.c}" opacity=".25"/>`;
+    out+=`<path d="${d}" fill="none" stroke="${r.c}" stroke-width="2.2" stroke-linejoin="round"/><text x="${left+2}" y="${y0-4}" font-size="13" font-weight="600" fill="${r.tc||r.c}">${r.n}</text>`;y0+=hh+(r.gap||0)}
+  el.innerHTML=out+(o.extra?o.extra(X,w,h):'');}
+const base={c:{C:.045,Rin:9,Rex:11},A:6,rr:15};
+const cp=E.trace({...base,s:{mode:'CPAP',cpap:8}},9),ps=E.trace({...base,s:{ps:12,peep:8,ets:25,rise:150}},9);
+const rw=[{i:1,n:'Presión',min:0,max:24,h:.58,c:V('bad'),gap:26},{i:3,n:'Volumen',min:.2,max:1.3,h:.30,c:V('blue'),fill:1}];
+// ---- botones
+const cicle=E.trace({c:{C:.05,Rin:9,Rex:12},A:6,rr:13,s:{ps:12,peep:5,ets:30,rise:250,ti:1.6}},5.4);
+const K=[['P Support','PS','El empujón','Cuánta presión se suma a la PEEP mientras el paciente mete aire.','Empieza con 6–8 y sube de 2 en 2 cada 10–15 min. Si la FR no baja y el Vt es corto, súbela.','Pasarte: volumen enorme, más fuga, esfuerzos que la máquina no ve.'],
+['PEEP','PEEP','El suelo','La presión que queda al soltar el aire. Abre alveolos, contrarresta la auto-PEEP y barre CO₂.','4–5 en EPOC; 8–12 en obeso con apneas; 7–12 como CPAP en el edema.','Más de 8 en EPOC suele atrapar más aire que ayudar.'],
+['Trigger','TR','El portero','Cuánto tiene que tirar el paciente para que la máquina se entere. El Bellavista deja elegir trigger de flujo (L/min) o de presión (mbar por debajo de la PEEP). Número bajo = más sensible.','Flujo, 1–2 L/min. Más sensible si está débil. En VMNI, el de presión no: es más duro.','Muy bajo con fugas: se dispara sola. Por encima de 2 L/min, o de presión: esfuerzos que no disparan, sobre todo en el débil y con auto-PEEP.'],
+['Rise','RI','La prisa','Milisegundos que tarda en llegar arriba. Corto = golpe de aire rápido.','Rápida (≤ 100–200 ms, o automática) en quien tiene hambre de aire. Más lenta cuando mejora o le molesta.','Lenta en un paciente ansioso de aire: se ahoga con la máscara puesta.'],
+['Exp Trig','ET','Cuándo soltar','Cuando el flujo cae a este % del pico, se acaba el empujón. Más % = inspiración más corta.','EPOC 40–50 %. Obeso y neuromuscular 25–30 %. Si no aciertas, prueba el automático (auto.sync).','Con fuga el flujo no cae y no suelta: ahí te salva el Ti máx, o sube el Exp Trig mientras arreglas la fuga. Si suelta antes que el paciente, bájalo.'],
+['T Insp Max','TI','El tope','Tiempo máximo de empujón. También es lo que dura cada respiración de rescate.','1,0–1,2 s en EPOC; 1,2–1,6 s en restrictivo. Lo que permite es de 0,5 a 3 s.','No es lo mismo que el Ti fijo de P-A/C, que obliga siempre.'],
+['Rate Backup','RB','El paracaídas','Respiraciones por minuto que garantiza si el paciente se olvida de respirar.','12–15. Siempre por debajo de la FR del paciente.','Si la pones más alta que la suya, mandas tú: él queda fuera.'],
+['Oxígeno','O2','La mezcla','FiO₂ real, medida. No depende de la fuga, a diferencia del equipo de casa.','La mínima para el objetivo: 88–92 % en retenedores, 94–98 % en el resto.','Tarda alrededor de 1,5 min en cambiar del todo: espera antes de volver a tocar.']];
+let ks=0;
+function drawK(){const k=K[ks],A=V('blue'),tr=cicle;
+  // localizar segundo ciclo
+  let st=0,en=0;for(let i=1;i<tr.r.length;i++){if(!st&&tr.r[i][0]>.6&&tr.r[i][1]>6&&tr.r[i-1][1]<=6)st=tr.r[i][0];if(st&&!en&&tr.r[i][0]>st+.4&&tr.r[i][1]<14&&tr.r[i-1][1]>=14)en=tr.r[i][0]}
+  plot($('kS'),tr,{rows:[{i:1,n:'Presión',min:0,max:20,h:.52,c:V('bad'),gap:28},{i:2,n:'Flujo',min:-75,max:75,h:.36,c:V('ink')}],top:30,left:14,extra:(X,w,h)=>{const ph=.52*(h-38),y=v=>30+ph-v/20*ph,box=(a,b,c,d,t,tx,ty)=>`<rect x="${a}" y="${b}" width="${c}" height="${d}" fill="${A}" opacity=".26" rx="4"/><text x="${tx??a+c/2}" y="${ty??b-6}" text-anchor="middle" font-size="14" font-weight="700" fill="${A}">${t}</text>`;
+   const fy=58+ph,fh=.36*(h-38)*.5;
+   return k[1]==='PS'?box(X(st),y(17),X(en)-X(st),y(5)-y(17),'PS 12'):k[1]==='PEEP'?box(X(0),y(5),X(5.4)-X(0),y(0)-y(5),'PEEP 5',X(en+.9),y(5)-8):k[1]==='TR'?box(X(st)-14,y(7),20,y(3)-y(7),'el paciente tira',X(st)-20,y(7)-8):k[1]==='RI'?box(X(st),y(17),X(st+.25)-X(st),y(5)-y(17),'rampa'):k[1]==='ET'?box(X(en)-8,fy+fh*.25,16,fh*.8,'cae al 30 %',X(en)+56,fy+fh*.5):k[1]==='TI'?box(X(st),y(19),X(st+1.6)-X(st),y(0)-y(19),'tope 1,6 s'):k[1]==='RB'?box(X(st),y(2.2),X(st+4.6)-X(st)>w?w-X(st)-10:Math.min(w-X(st)-10,X(4.6)-X(0)),10,'si pasa este tiempo sin respirar, entra una de rescate',w/2,y(2.2)-6):`<text x="${w/2}" y="${y(19)}" text-anchor="middle" font-size="14" font-weight="700" fill="${A}">no cambia la curva: cambia el gas</text>`}});
+  $('kD').innerHTML=`<dt style="font-size:24px;margin-top:0">${k[2]}</dt><dd>${k[3]}</dd><dt>Para empezar</dt><dd>${k[4]}</dd><dt>La trampa</dt><dd>${k[5]}</dd>`;
+  [...$('kn').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ks))}
+$('kn').innerHTML=K.map(k=>`<button>${k[0]}</button>`).join('');$('kn').addEventListener('click',e=>{const i=[...$('kn').children].indexOf(e.target.closest('button'));if(i>=0){ks=i;drawK()}});
+
+// ---- trampa IPAP
+const ip=()=>{const a=+$('iI').value,b=+$('iE').value;$('iIv').textContent=a;$('iEv').textContent=b;$('iO').textContent=a>b?`Programa P Support ${a-b} y PEEP ${b}`:'La IPAP tiene que ser mayor que la EPAP'};for(const i of['iI','iE'])$(i).addEventListener('input',ip);ip();
+
+// ---- circuitos
+const vent=`<rect x="14" y="40" width="74" height="62" rx="9" fill="#2b1022"/><rect x="22" y="48" width="58" height="34" rx="3" fill="#120a10"/><path d="M26 74h8l4-16h9l3 16h9l4-16h9l3 16" fill="none" stroke="#ff8d7c" stroke-width="2"/>`;
+const mask=(v,x=250)=>`<path d="M${x} 46q34 -10 44 24q4 26 -30 34q-22 -2 -24 -30q-2 -20 10 -28z" fill="#fff" stroke="#2b1022" stroke-width="3"/>${v?[0,1,2].map(i=>`<circle cx="${x+2}" cy="${58+i*9}" r="2.6" fill="#0f5bb5"/><path d="M${x-5} ${58+i*9}l-10 ${-4+i*4}" stroke="#0f5bb5" stroke-width="2.4"/>`).join(''):''}`;
+const cir=[['Circuito A en el hospital: una rama con orificio espiratorio','Tubo con orificio espiratorio y mascarilla <b>no ventilada</b> (Pulmodyne, Nivairo o Visairo). Una sola salida para el CO₂: el orificio del tubo. Sin test de rama espiratoria: el Vt que ves es un cálculo con la fuga descontada.',`${vent}<path d="M88 70H244" stroke="#4f95e0" stroke-width="12"/><rect x="214" y="58" width="14" height="24" rx="3" fill="#fff" stroke="#2b1022" stroke-width="2.5"/><path d="M221 56V40m-6 6l6 -7l6 7" stroke="#0f5bb5" stroke-width="2.6" fill="none"/>${mask(0)}<text x="200" y="126" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">el CO₂ sale por el orificio</text>`],
+['Circuito A en casa: tubo sin orificio','Es el material del paciente: tubo sin orificio y mascarilla <b>ventilada</b>. La salida está en los agujeros de la mascarilla. No mezcles material de casa con el del hospital: tubo sin orificio con mascarilla no ventilada = reinhalación de CO₂; tubo con orificio con mascarilla ventilada = fuga doble.',`${vent}<path d="M88 70H244" stroke="#4f95e0" stroke-width="12"/>${mask(1)}<text x="212" y="126" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">el CO₂ sale por los agujeros</text>`],
+['Circuitos C y D: una rama con válvula','Mascarilla <b>sin</b> agujeros (la ventilada vale como alternativa). La válvula espiratoria la controla el ventilador y se abre al espirar. El C no mide volumen espirado.',`${vent}<path d="M88 70H244" stroke="#4f95e0" stroke-width="12"/><rect x="198" y="52" width="26" height="36" rx="5" fill="#f7b5a3" stroke="#2b1022" stroke-width="3"/><path d="M211 50V30m-6 7l6 -8l6 8" stroke="#0f5bb5" stroke-width="3" fill="none"/>${mask(0)}<text x="212" y="126" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">el CO₂ sale por la válvula</text>`],
+['Circuito E: doble rama','Mascarilla <b>sin</b> agujeros (la ventilada vale como alternativa). Con sensor de flujo mide mejor el Vt. Es el más usado en críticos.',`${vent}<path d="M88 58H206L228 70" stroke="#4f95e0" stroke-width="10" fill="none"/><path d="M88 88H206L228 72H246" stroke="#e2705f" stroke-width="10" fill="none"/>${mask(0)}<text x="212" y="126" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">el CO₂ vuelve por su rama</text>`]];
+$('cir').innerHTML=cir.map(c=>`<div><svg viewBox="0 0 320 140" role="img" aria-label="${c[0]}">${c[2]}</svg><h3 style="margin-top:12px">${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+
+// ---- tablas
+const nb=s=>String(s).replace(/(\d) (%|s\b)/g,'$1\u00a0$2').replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2');
+const tab=(el,h,r)=>{$(el).innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((y,i)=>`<td data-l="${h[i]}">${i?(el==='tR'?nb(y):y):`<b>${y}</b>`}</td>`).join('')}</tr>`).join('')}</tbody>`};
+tab('tR',['Paciente','Modo','PEEP','PS: inicio → meta','Exp Trig','Ti máx','FR resp.','SpO₂'],[
+['EPOC agudizado','PSV','4–5 (máx. 8)','6–8 → 10–16 (IPAP 15–20)','40–50 %','0,8–1,2 s','12–15','88–92 %'],
+['Obesidad-hipoventilación','PSV o P-A/C','6–8 → 8–12','6 → 14 (IPAP 22–26)','25–30 %','1,2–1,4 s','12–14','88–92 %'],
+['Edema agudo de pulmón','CPAP','8 → 10, sube de 2 en 2; habitual 8–12','No. Si retiene CO₂ o se agota: PSV 10 / PEEP 5','25 %','1,2–1,5 s','12','94–98 %'],
+['Neuromuscular (ELA…)','PSV con respaldo o P-A/C','4','6 → 10–12','25–50 %','1,2–1,5 s','12–16','88–92 % si retiene. O₂ solo, nunca'],
+['Asma grave','PSV, en críticos','3–5','5 → 8–10','40–50 %','0,8–1 s','Sin o baja','93–95 %'],
+['Neumonía / SDRA leve','PSV, en críticos','5–8','La que dé Vt 6–8 mL/kg','10–30 %','1–1,2 s','12','94–98 %']]);
+tab('tA',['Alarma','Qué te está diciendo','Qué haces, en orden'],[
+['130 Fuga alta','Se escapa demasiado aire, o la máscara está medio suelta. Sigue ventilando.','Por orden: recoloca y centra, otra talla del mismo modelo y, si no basta, otro tipo (oronasal bajo nariz). Dentadura solo si ajusta bien y está despierto. Baja PS si el pico es alto.'],
+['251 Desconexión','Circuito suelto. <b>Deja de ventilar</b> hasta que lo conectes.','Reconecta desde la máscara hasta la máquina.'],
+['104 Vt bajo · 121 MV bajo','Respiraciones pequeñas o pocas.','Fuga, secreciones, postura. Si todo está bien: sube PS.'],
+['101 Vt alto · 120 MV alto','Demasiado empujón, o paciente con mucha hambre de aire. Con fuga, puede ser falso.','Revisa fuga. Baja PS. En hipoxémica, Vt &gt; 9–9,5 mL/kg avisa de fracaso.'],
+['140 Frecuencia alta','Respira mal o la máquina se dispara sola.','Cuenta la FR en el pecho. ¿Coincide? Sube PS y trata. ¿No coincide? Autodisparo: fuga, agua, trigger.'],
+['141 FR baja · 132 Apnea','Se ha dormido, o hace esfuerzos que la máquina no ve.','¿Responde? Mira el tórax. Respaldo puesto, trigger más sensible. Valora gases ya.'],
+['111 Presión alta','Corta la inspiración. Tos, pelea o tapón.','Tranquiliza, aspira, revisa tubo acodado.'],
+['126 PEEP baja','La medida está 3 o más por debajo de la programada: fuga grande.','Como la 130.'],
+['260–262 Oclusión','Algo tapa el paso.','Acodamiento, filtro mojado, línea de presión. Si no se resuelve, quita y oxigena.'],
+['160 SpO₂ baja','Desatura (o el sensor no lee).','Sensor, fuga, PEEP, FiO₂. Si es brusco: piensa en neumotórax o tapón.'],
+['159 SpO₂ alta','En un retenedor es tan importante como la baja.','Baja FiO₂ hasta 88–92 %.'],
+['218 Alarmas suprimidas','Los dos minutos de cortesía al iniciar VNI.','No te alejes: en este rato la máquina no te avisa.']]);
+tab('tD',['Tema','Qué dice cada una','Lo que uso aquí'],[
+['SpO₂ en EPOC','Alicante: 85–89 % en el texto y 88–90 % en sus algoritmos. ERS: 88–92 %.','88–92 %'],
+['CPAP inicial en edema','Alicante: empezar en 4–5 y subir. ERS: empezar directamente en 10.','Subir rápido: 5 para acoplar y 10 en 5–10 min'],
+['Volumen corriente','Alicante: 5–7 mL/kg. Diapositivas: 6–10. ERS: 6–8 en hipoxémica y 8–10 en obeso.','6–8; hasta 10 en obeso y EPOC'],
+['Exp Trig en EPOC','Alicante: cortar al 40–50 %. ERS: alrededor del 40 %, y un caso resuelto al 70 %.','40–50 %, mirando si hay doble disparo'],
+['pH por debajo de 7,25','Alicante: &lt; 7,15 es contraindicación relativa. ERS: sin umbral prohibido en EPOC; más fracaso.','Intento en críticos con plan de intubación'],
+['Retirada','ERS: si aguanta 4 h sin apoyo, se puede quitar de golpe. Alicante: bajada escalonada.','Las dos valen; elige según reserva del paciente'],
+['Alto flujo máximo','Alicante y ERS: hasta 60 L/min. Manual Bellavista 6.0: ajuste de 2 a 50 L/min.','50 L/min en el simulador']]);
+
+// ---- flujogramas
+const N=(t,s='',c='')=>`<div class="n ${c}">${t}${s?`<small>${s}</small>`:''}</div>`,a='<i class="ar"></i>',B=(...x)=>`<div class="br${x.length>2?' c3':''}">${x.map(y=>`<div><span class="l">${y[0]}</span>${a}${y[1]}</div>`).join('')}</div>`;
+const FL=[['EPOC / CO₂ alto',N('pH &lt; 7,35 y PaCO₂ &gt; 45','Oxígeno controlado a 88–92 %, broncodilatador, corticoide, causa')+a+N('Arranca en PSV','PS 6–8, PEEP 4–5, rampa rápida, Exp Trig 40–50 %, Ti máx 1,2, respaldo 12–15','go')+a+N('Cada 10–15 min: ¿baja la FR y el Vt llega a 6–10 mL/kg?','','q')+B(['No',N('Sube PS de 2 en 2','Hasta IPAP 20. Antes mira fuga y esfuerzos inefectivos')],['Sí',N('Mantén','Ajusta FiO₂ a 88–92 %')])+a+N('Gasometría a los 60 min','','q')+B(['pH sube, FR &lt; 25',N('Sigue','Gases a las 4 h. Prepara pausas','ok')],['Igual, pero no peor',N('Optimiza','Fuga, PS, sincronía, secreciones. Repite a las 2 h')],['pH &lt; 7,25, GCS baja, HACOR &gt; 5',N('UCI e intubación','o confort, según el techo pactado','no')])],
+['Edema agudo',N('Ortopnea, crepitantes, hipertensión, SpO₂ &lt; 90 %','Sentado. Nitratos y furosemida en paralelo')+a+N('¿Retiene CO₂, EPOC o agotado?','','q')+B(['No',N('CPAP 8 → 10','FiO₂ alta y bájala pronto. Habitual 8–12','go')],['Sí',N('PSV 10 / PEEP 5','Es decir, IPAP 15 y EPAP 5','go')])+a+N('¿Mejor en 60 min?','FR &lt; 25, SpO₂ &gt; 95 %, habla','q')+B(['Sí',N('Retira','Baja de 2 en 2, o quita directamente si va muy bien','ok')],['No',N('Pasa a PSV si estabas en CPAP','FR &gt; 40, Glasgow &lt; 13, PaO₂ &lt; 60 o PaCO₂ que sube 5: fracaso. Intuba','no')])+`<p class="small" style="margin-top:20px">Shock cardiogénico: no te entretengas con la máscara, valora intubación directa.</p>`],
+['Hipoxémica sin edema',N('PaO₂/FiO₂ &lt; 300 por neumonía o SDRA')+a+N('¿PaO₂/FiO₂ &gt; 150, despierto y sin shock?','','q')+B(['Sí',N('Alto flujo 40–50 L/min','o VMNI con PEEP 5–8 y PS para Vt 6–8 mL/kg, en críticos','go')],['No',N('UCI e intubación programada','La mejor intubación es la que no es una emergencia','no')])+a+N('Revisa a 1 y 2 h, con reloj','¿FR &lt; 30? ¿Vt &lt; 9 mL/kg? ¿HACOR ≤ 5? ¿PaO₂/FiO₂ sube?','q')+B(['Todo sí',N('Continúa vigilado','','ok')],['Algo no',N('Intuba ya','Que sature 92 % con máscara no es que vaya bien','no')])],
+['Algo va mal',N('Mira al paciente, no la pantalla')+a+N('¿Empeoró de golpe?','','q')+B(['Sí',N('Desconecta y oxigena','Desconexión, tapón, vómito, neumotórax. Ausculta los dos lados y ecografía','no')],['No',N('Sigue hacia abajo')])+a+`<div class="br c3" style="margin-top:8px">${[['Fuga &gt; 40 L/min','Recoloca, otra talla, otro tipo de mascarilla, baja pico'],['FR alta + Vt bajo','Sube PS. ¿Secreciones? ¿Broncoespasmo?'],['SpO₂ baja','PEEP, FiO₂, postura'],['Esfuerzos sin premio','Sube PEEP, baja PS, trigger sensible, acorta inspiración'],['CO₂ no baja','Fuga, PS corta, PEEP &lt; 4, máscara sin agujeros, HME']].map(x=>`<div><span class="l">${x[0]}</span>${a}${N(x[1])}</div>`).join('')}</div>`],
+['Retirar',N('¿Se puede quitar?','pH &gt; 7,35 · FR &lt; 25 sin músculos accesorios · PaO₂/FiO₂ &gt; 200 con FiO₂ &lt; 0,5 · hemodinámica estable · causa tratada','q')+a+N('Desconecta y pon Venturi (o alto flujo)','SpO₂ objetivo según el paciente','go')+a+N('¿Aguanta 4 horas tranquilo?','Sin taquipnea, sin desaturar, sin acidosis','q')+B(['Sí',N('Fuera VMNI','Valora estudio de sueño y función pulmonar tras el alta. En obesidad-hipoventilación, alta con VMNI','ok')],['No',N('Vuelve a VMNI','Reintenta mañana, o baja PS de 2 en 2')])]];
+const tabs=(h,names,fn)=>{let cur=0;const d=i=>{cur=i;[...$(h).children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));fn(i)};$(h).innerHTML=names.map(n=>`<button role="tab">${n}</button>`).join('');$(h).addEventListener('click',e=>{const i=[...$(h).children].indexOf(e.target.closest('button'));if(i>=0)d(i)});d(0);return()=>fn(cur)};
+tabs('fT',FL.map(f=>f[0]),i=>{$('fB').innerHTML=`<div class="flow">${FL[i][1]}</div>`});
+
+// ---- asincronías (trazas del motor)
+const AS=[['Bien sincronizado',{},'','Cada tirón azul tiene su empujón rojo, y terminan a la vez.','Nada. Este es el dibujo que buscas.'],
+['Esfuerzo inefectivo',{c:{C:.07,Rin:16,Rex:26,ob:1},s:{ps:20,peep:4,ets:10,ti:2,trig:3},A:5,rr:26},'I','El paciente tira y la máquina no responde. Le queda aire atrapado y no logra vencerlo. Típico del EPOC sobreasistido.','Baja PS, sube un poco la PEEP, acorta la inspiración (Exp Trig 40–50 %), trigger de flujo sensible (1–2 L/min, nunca de presión en VMNI), broncodilata.'],
+['Autodisparo',{s:{trig:1,ps:10},A:5,rr:12,un:75},'A','La máquina empuja sin que nadie se lo pida. La fuga que tiembla le parece una respiración.','Arregla la fuga. Vacía el agua del tubo. Solo después, sube el trigger.'],
+['Doble disparo',{c:{C:.028,Rin:6,Rex:7,tiK:1.35},s:{ets:60,ps:8,rise:60,ti:1},A:16,rr:22},'D','El empujón acaba antes de que el paciente haya terminado de tirar, y dispara otro encima.','Alarga la inspiración: baja el Exp Trig o pruébalo en automático; si corta por Ti máx, alárgalo. Sube PS si le falta aire. En P-A/C: alarga el T Insp o pasa a PSV.'],
+['Suelta pronto',{c:{C:.03,Rin:10,Rex:12,tiN:1.3},s:{ets:65,ti:1.4,ps:15,peep:8},A:10,rr:20},'P','La máquina corta el empujón mientras el paciente todavía tira: su inspiración es más larga que la de la máquina. Se ve en la curva de esfuerzo, que sigue después de que la presión cae.','Baja el Exp Trig o pruébalo en automático. Si corta por Ti máx, alárgalo. En P-A/C: alarga el T Insp o pasa a PSV.'],
+['Suelta tarde',{c:{C:.07,Rin:15,Rex:22,ob:1},s:{ets:5,ps:14,ti:2.5},A:8,rr:20,un:60},'L','El paciente ya quiere soltar el aire y la máquina sigue empujando. Verás un pico al final de la presión.','Sube el Exp Trig, baja el Ti máx, corrige la fuga. En P-A/C, dos opciones: acorta el T Insp hasta el suyo o pasa a PSV.'],
+['Rampa perezosa',{c:{C:.04,Rin:12,Rex:14},s:{rise:1000,ps:14},A:18,rr:28},'','La presión sube en cuesta, con una panza hacia abajo: el paciente chupa más de lo que le dan.','Rise corto o automático. Si persiste, más PS.']];
+const MN={I:'sin respuesta',A:'sola',D:'doble',L:'tarde',P:'pronto'},cacheA=[];
+const drawA=tabs('aT',AS.map(x=>x[0]),i=>{const z=AS[i],tr=cacheA[i]||(cacheA[i]=E.trace(z[1],12));
+  plot($('aS'),tr,{top:62,left:12,grid:'#fff',rows:[{i:1,n:'Presión',min:0,max:26,h:.36,c:'#ff7765',gap:20},{i:2,n:'Flujo',min:-70,max:80,h:.36,c:'#f5efe9',gap:20},{i:4,n:'Esfuerzo del paciente, cmH₂O hacia abajo (invisible en la cama)',min:-19,max:0,h:.14,c:'#7cc0ff',fill:1}],extra:(X)=>{let last=-99;return tr.marks.filter(m=>z[2].includes(m[1])).map(m=>{const x=X(m[0]),t=x-last>78;if(t)last=x;return`<path d="M${x} 32v12m-5 -7l5 7l5 -7" stroke="#ffd35c" stroke-width="2.5" fill="none"/>${t?`<text x="${Math.max(38,x)}" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd35c">${MN[m[1]]}</text>`:''}`}).join('')}});
+  $('aD').innerHTML=`<h3 style="font-size:24px">${z[0]}</h3><p>${z[3]}</p><h3>Qué haces</h3><p>${z[4]}</p>`});
+const redraw=()=>{if($('vG').hidden)return;plot($('mC'),cp,{rows:rw});plot($('mP'),ps,{rows:rw});drawK();drawA()};
+let rw0=0;const roG=new ResizeObserver(()=>{const w=$('vG').clientWidth;if(w&&w!==rw0){rw0=w;redraw()}});roG.observe($('vG'));
+
+// ---- calculadoras
+function hac(){const f={hr:+$('cH').value,ph:+String($('cA').value).replace(',','.'),gcs:+$('cC').value,pf:+$('cO').value,rr:+$('cR').value},p=E.hacor(null,f);$('cX').textContent=p>5?`HACOR ${p}: riesgo alto de fracaso`:`HACOR ${p}: puedes seguir, vigilando`;$('cX').style.color=p>5?V('bad'):V('ok')}
+function wt(){const h=+$('wH').value,w=E.ibw($('wS').value,h);if(!(h>=145&&h<=220)){$('wX').textContent='Talla entre 145 y 220 cm';$('wY').textContent='';return}const v=+$('wV').value/w;$('wX').textContent=`Peso ideal ${fx(w)} kg · ${fx(v,1)} mL/kg`;$('wY').textContent=`Objetivo: 6–8 mL/kg en la hipoxémica (${fx(w*6/10)*10}–${fx(w*8/10)*10} mL) y hasta 10 en la hipercápnica, por su espacio muerto (hasta ${fx(w)*10} mL). `+(v<5?'Va corto: revisa fuga y sube PS.':v>10?'Va largo: baja PS.':v>8?'Aceptable en EPOC, obeso o neuromuscular; en la hipoxémica, más de 9 anuncia fracaso.':'En rango.')}
+for(const i of['cH','cA','cC','cO','cR'])$(i).addEventListener('input',hac);for(const i of['wS','wH','wV'])$(i).addEventListener('input',wt);hac();wt();
+}
+{
+const C=CASES,LV={1:'Muy sencillos',2:'Intermedios',3:'Difíciles',4:'Muy complejos'};
+const TX={
+eap:{ini:'Mujer de 74 años, hipertensa. Se despierta ahogada a las 3 de la mañana. Sentada, sudorosa, crepitantes hasta los vértices, PA 198/115. Llega con reservorio. Sin EPOC.',tip:'CPAP 8 para empezar (5 solo si no la tolera) y 10 en pocos minutos; lo habitual, 8–12. FiO₂ alta al principio y bajándola. Nitratos y furosemida a la vez. No necesita PS: no retiene CO₂ y su bomba funciona.',ref:['s-flujos','s-modos']},
+epoc:{ini:'Varón de 68 años, EPOC grave. Tres días de más tos y esputo. Espiración larga, sibilancias, usa el cuello para respirar. Habla con palabras sueltas. Lleva una dentadura que le baila.',tip:'PSV con PS 6–8 sobre PEEP 5 y subir de 2 en 2 hasta PS 12–16, buscando Vt de 6–10 mL/kg. Rampa rápida, Exp Trig 40–50 %, Ti máx 1–1,2 s, trigger de flujo 1–2 L/min, respaldo 12, FiO₂ para 88–92 %. Broncodilatador en línea y corticoide. La dentadura floja, fuera.',ref:['s-recetas','s-botones']},
+fuga:{ini:'Mujer de 81 años, EPOC. Te la pasan ya con VMNI desde hace 20 minutos. «Pita todo el rato y no mejora.» No lleva la dentadura, que está en el cajón. La máscara baila.',tip:'La presión programada no llega porque se escapa. Primero la interfase y por orden: recolocar y ajustar, otra talla del mismo modelo y, si no basta, otro tipo (oronasal bajo nariz). Si está despierta y la dentadura ajusta bien, póntela. Mientras haya fuga, Exp Trig 40–50 % o Ti máx más corto para que no suelte tarde. Subir PS aquí empeora la fuga.',ref:['s-cuidados','s-alarmas']},
+async:{ini:'Mujer de 70 años, EPOC, con VMNI en P-A/C, T Insp fijo de 1,7 s y trigger de 4 L/min «porque así venía puesto». Intenta soltar el aire y la máquina sigue empujando. Quiere quitarse la máscara.',tip:'Con un T Insp fijo más largo que su inspiración, espira contra la máquina y atrapa aire. Dos salidas válidas: acortar el T Insp hasta algo por debajo de su inspiración (unos 0,6 s, porque la máquina arranca un poco después que él) o pasar a PSV con Exp Trig 40–50 %, Ti máx 1,2. En los dos casos, trigger de flujo a 1–2 L/min. La FR cae en minutos.',ref:['s-asinc']},
+soh:{ini:'Varón de 52 años, 148 kg, IMC 50. Somnoliento, ronca con los ojos medio abiertos y hace pausas. Tobillos hinchados. Sin diagnóstico previo.',tip:'PEEP 8–12 para abrir la garganta y PS hasta IPAP 22–26 porque el tórax pesa. Ti máx 1,2–1,4 s y Exp Trig 25–30 %: si suelta antes que él, baja el Exp Trig o pruébalo en automático. Mascarilla de su talla (L). Con PEEP 4 la garganta se cierra y nada llega.',ref:['s-recetas']},
+hiper:{ini:'Mujer de 66 años, EPOC con oxígeno en casa. En la ambulancia saturaba 79 % y le pusieron reservorio a 15 litros. Ahora satura 99 %… y no se despierta bien. Su dentadura está en la mesilla.',tip:'Lo primero: quitar el reservorio. El exceso de O₂ empeora la relación V/Q y frena el estímulo. VMNI con respaldo 14–15, PS 14–18, FiO₂ 24–30 %. Humidificación activa por las secreciones. Vigilancia estrecha, UCI avisada y plan de intubación si en 1–2 h no despierta. La dentadura, solo cuando esté despierta.',ref:['s-quien','s-dudas']},
+ela:{ini:'Varón de 58 años con ELA de brazos y tronco, traga bien. Resfriado hace 4 días. Pulmones limpios en la radiografía, pero «suena» y no es capaz de toser.',tip:'Pulmón sano, bomba débil: empieza con PS 10–12 y sube de 2 en 2 hasta un Vt adecuado; el tope lo ponen la intolerancia, la asincronía o la fuga. Trigger de flujo sensible (1–2 L/min), respaldo 14–16, PEEP 4, humidificación activa. Tos asistida manual desde el principio y pide la mecánica: sin manejo de secreciones la VMNI fracasa. Oxígeno solo no es tratamiento.',ref:['s-cuidados','s-recetas']},
+asma:{ini:'Mujer de 29 años, asmática. Ocho horas de crisis. Apenas se oye entrar aire. PaCO₂ «normal» o alta: se está agotando. Muy asustada.',tip:'Zona de críticos. Broncodilatador continuo, corticoide y magnesio mandan; la VMNI compra tiempo. PS 8–10 y PEEP 3–5: más presión hiperinsufla, hunde la tensión y puede romper el pulmón. Plan de intubación desde el minuto cero.',ref:['s-recetas']},
+nac:{ini:'Varón de 45 años, en quimioterapia. Fiebre y disnea de 3 días, infiltrados bilaterales. Con reservorio satura 84 %. Respira hondo y rápido: PaCO₂ 32.',tip:'PaO₂/FiO₂ por debajo de 100 y mucho esfuerzo: la VMNI o el alto flujo sirven para preoxigenar o para un intento cortísimo. La saturación mejora y engaña: FR, Vt > 9 mL/kg y HACOR > 5 (con VMNI) o ROX < 4,88 (con alto flujo) dicen que fracasa. Intubación programada antes de 2 horas.',ref:['s-flujos','s-hora']},
+ptx:{ini:'Varón de 71 años, EPOC con enfisema. Lleva 3 horas con VMNI y va mucho mejor: pH 7,33. Te quedas a vigilarlo.',tip:'Deterioro brusco con presión positiva en un enfisematoso: neumotórax hasta demostrar lo contrario. El Vt cae con la misma presión, a la vez que la SpO₂, la tensión y la frecuencia cardiaca. Auscultar, ecografía, quitar la presión, drenar y después reanudar con presiones bajas. Subir PS o FiO₂ no es la respuesta.',ref:['s-flujos']}};
+const gasG=[['pH ≥ 7,33 y subiendo',S=>S.ph>=7.33],['FR < 26',S=>rrV(S)<26],['Disnea ≤ 4/10',S=>S.borg<=4.2]];
+const sR=['SpO₂ 88–93 %',S=>S.spo2>=87.5&&(S.spo2<=93.9||S.fi<.225)],sH=['SpO₂ 94–98 %',S=>S.spo2>=93.5&&S.spo2<=98.6];
+const GO={eap:[['FR < 26',S=>rrV(S)<26],sH,['PA sistólica 100–160',S=>S.sbp>=100&&S.sbp<=160],['FiO₂ ≤ 50 %',S=>S.fi<=.51]],epoc:[...gasG,sR],fuga:[['Fuga no intencionada < 40 L/min',S=>(S.un||0)<40],...gasG,sR],async:[['Asincronías < 10 %',S=>(S.x?.ai||0)<.1],...gasG,sR],soh:[['pH ≥ 7,33 y subiendo',S=>S.ph>=7.33],['Sin obstrucciones de garganta',S=>!S.marks.some(m=>m[1]==='O'&&m[0]>S.m.clock-25)],['Despierto (Glasgow 15)',S=>S.gcs>=15],sR],hiper:[['Glasgow ≥ 14',S=>S.gcs>=14],['pH ≥ 7,30',S=>S.ph>=7.30],['FR 12–25',S=>rrV(S)>=11&&rrV(S)<26],sR],ela:[...gasG,['Secreciones controladas',S=>S.sec<.3],sR],asma:[['pH ≥ 7,33',S=>S.ph>=7.33],['FR < 30',S=>rrV(S)<30],['PA sistólica > 100',S=>S.sbp>100],['SpO₂ 93–98 %',S=>S.spo2>=92.5&&S.spo2<=98.9]],nac:[['Vía aérea asegurada a tiempo',S=>S.over==='iot'&&S.t<=120]],ptx:[['Pulmón reexpandido',S=>S.ev.ptx&&S.ptx<.1],['PA sistólica > 100',S=>S.sbp>100],['FR < 28',S=>rrV(S)<28],sR]};
+// claves que puntúan: [texto, prueba, puntos]
+const ladOK=S=>{const o='rst',l=(S.ev.lad||[]);if(!l.length||l[0]!=='r')return false;for(let i=1;i<l.length;i++)if(o.indexOf(l[i])<o.indexOf(l[i-1]))return false;return true};
+const D=(k)=>S=>!!S.done[k],KEY={eap:[['Nitratos',D('nit'),8],['Furosemida',D('furo'),6],['CPAP ≥ 8 en los primeros 30 min',S=>S.ev.cpap8!=null&&S.ev.cpap8<=30,16]],epoc:[['Broncodilatador sin quitar la VMNI',S=>S.done.bron&&!S.ev.stopNeb,10],['Corticoide',D('cort'),6],['Exp Trig ≥ 35 % o automático',S=>S.set.ets==='auto'||S.set.ets>=35,8],['PS ajustada en al menos dos pasos',S=>(S.ev.psN||0)>=2,6]],fuga:[['Arreglar la interfase antes de subir presión',S=>S.ev.fixLeak&&!S.ev.psUpLeak,14],['Por orden: recolocar, talla y, si hace falta, tipo',ladOK,6],['Broncodilatador',D('bron'),5],['Proteger la piel',S=>S.pad||!!E.MASKS[S.mask]?.bn,5]],async:[['Pasar a PSV o ajustar el T Insp al suyo en menos de 15 min',S=>Math.min(S.ev.psv??99,S.ev.tiFix??99)<=15,18],['Trigger de flujo ≤ 2 L/min',S=>S.set.ttype!=='pres'&&S.set.trig<=2,4],['Broncodilatador',D('bron'),4],['Si pasas a PSV: Exp Trig ≥ 35 % o automático',S=>S.set.mode!=='PSV'||S.set.ets==='auto'||S.set.ets>=35,4]],soh:[['PEEP ≥ 8',S=>S.set.peep>=8,14],['Frecuencia de respaldo puesta',S=>S.set.rate!=='off'&&S.set.rate>=12,6],['IPAP ≥ 20',S=>S.set.peep+S.set.ps>=20,10]],hiper:[['Retirar el reservorio en menos de 10 min',S=>S.ev.o2off!=null&&S.ev.o2off<=10,14],['Avisar a UCI',D('uci'),8],['Respaldo ≥ 12',S=>S.set.rate!=='off'&&S.set.rate>=12,4],['Antibiótico y broncodilatador',S=>S.done.atb&&S.done.bron,4],['Humidificación activa',S=>S.hum==='activa',3]],ela:[['Tos asistida manual',D('tam'),10],['Pedir la tos asistida mecánica en la primera hora',S=>S.ev.mieReq!=null&&S.ev.mieReq<=60,6],['Trigger de flujo ≤ 2 L/min',S=>S.set.ttype!=='pres'&&S.set.trig<=2,6],['Respaldo ≥ 12',S=>S.set.rate!=='off'&&S.set.rate>=12,4],['Humidificación activa',S=>S.hum==='activa',4]],asma:[['Broncodilatador',D('bron'),8],['Corticoide',D('cort'),5],['Magnesio',D('mg'),5],['Avisar a UCI',D('uci'),6],['Presiones prudentes (PEEP ≤ 6, PS ≤ 12)',S=>!S.ev.asmaHi,6]],nac:[['Avisar a UCI',D('uci'),8],['Antibiótico',D('atb'),6],['Gasometría de control con soporte',S=>S.abgs.some(a=>a.s),6],['Decidir antes de la primera hora',S=>S.over==='iot'&&S.t<=65,10],['Humidificación activa con FiO₂ alta',S=>S.hum==='activa'||S.hfnc,3]],ptx:[['Auscultar',D('aus'),5],['Imagen (ecografía o radiografía) que lo confirma',S=>!!S.ev.imgPtx,8],['Quitar la presión antes de drenar',S=>!!S.ev.offPtx,7],['Drenar en menos de 15 min',S=>S.ev.drain!=null&&S.ev.drain<=15,10]]};
+let S=null,c=null,run=false,speed=10,mode=1,last=0,pend=null,mute=0,alarms=[],acc=0,buf=[],sndOn=false,AC=null,beepT=0,xray=false,limO=false,ackS=false,tutT=0,lastTip='',consults=0,frozen=false,lab=false,hold={},okT=0,curT=0;
+const rrV=S=>on()?Math.max(S.rr,4):S.rr,on=()=>S&&E.on(S);
+const best=()=>{try{return JSON.parse(localStorage.getItem('vmni-best')||'{}')}catch{return{}}};
+const esc=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+const hm=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+// ---- selector
+function pickR(){const b=best();[...$('pm').children].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===mode));
+ $('lvls').innerHTML=[1,2,3,4].map(l=>`<div class="lv"><h2>${LV[l]}</h2><div class="cs">${Object.entries(C).filter(x=>x[1].lvl===l).map(([k,v])=>`<button data-c="${k}"><b>${v.title}</b><span>${v.name}, ${v.age} años. ${v.tag.includes('Deterioro')||k==='hiper'?(k==='hiper'?'EPOC que no despierta':v.tag):v.tag}</span><em>${b[k]!=null?`Tu mejor nota: ${b[k]}`:'Empezar'}</em></button>`).join('')}</div></div>`).join('')+`<div class="lv"><h2>Sin paciente</h2><div class="cs"><button data-c="lab"><b>Laboratorio libre</b><span>Cambia pulmón, esfuerzo y fuga con deslizadores y provoca cualquier asincronía.</span><em>Abrir</em></button></div></div>`}
+$('pm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=+b.dataset.m;pickR()}});
+$('lvls').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.c)});
+function start(k,saved){lab=k==='lab';pend=null;mute=0;alarms=[];buf=[];xray=lab;limO=false;ackS=false;consults=saved?.q||0;frozen=false;okT=0;lastTip='';hold={};
+ if(lab){const L=E.lab({});S=L.S;c=L.c;S.labUn=8}
+ else{c=C[k];if(saved?.S)S=saved.S;else{E.reseed((Date.now()%9973)+1);S=E.make(k,c);abg(true)}}
+ S.lim=S.lim||{vt:[200,900],mv:[3,25],rr:[8,40],pp:[c.niv||lab?5:3,35],sp:[k==='eap'||k==='nac'||k==='asma'?90:85,k==='eap'||k==='nac'||k==='asma'?100:95],ap:20};
+ if(c.niv)S.mounted=true;if(lab)S.mounted=true;run=true;speed=10;$('pick').hidden=true;$('run').hidden=false;$('act').hidden=$('low').hidden=$('left').hidden=lab;$('labP').hidden=!lab;document.querySelector('.cols').style.gridTemplateColumns=lab?'minmax(0,1fr)':'';
+ $('jmp').hidden=lab;$('spd').hidden=lab;$('sty').hidden=lab;$('sty').textContent=lab?'':TX[k].ini;$('rT').textContent=lab?'Laboratorio libre':`${c.name}, ${c.age} años: ${c.title}`;sizeC();ui();last=performance.now();if(!saved)scrollTo(0,0)}
+function quit(){run=false;S=null;$('run').hidden=true;$('pick').hidden=false;pickR();scrollTo(0,0)}
+$('bX').onclick=quit;
+$('spd').onclick=e=>{const b=e.target.closest('button');if(b){speed=+b.dataset.s;ui0()}};
+$('jmp').onclick=e=>{const b=e.target.closest('button');if(!b||S.over)return;const n=+b.dataset.j;for(let i=0;i<n&&!S.over;i++){E.adv(S,c,1);tick(1)}buf=[];lg('',`Avanzas ${n} min.`);ui()};
+$('snd').onclick=()=>{sndOn=!sndOn;if(sndOn){try{AC=AC||new (self.AudioContext||self.webkitAudioContext)();AC.resume()}catch{}}$('snd').setAttribute('aria-pressed',sndOn)};
+function beep(f,d,t=0){if(!sndOn||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='triangle';o.connect(g);g.connect(AC.destination);const s=AC.currentTime+t;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.09,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d+.02)}catch{}}
+// ---- registro
+function lg(k,t){E.lg(S,k,t);drawLog()}
+function drawLog(){$('lg').innerHTML=S.log.slice().reverse().map(x=>`<li class="${x[1]}"><time>${hm(x[0])}</time><div>${x[2]}</div></li>`).join('')}
+function abg(first){const pf=S.pao2/S.fi,a={t:S.t,ph:S.ph,co2:S.co2,o2:S.pao2,h:S.hco3,f:S.fi,s:on()||S.hfnc,lac:S.lac};S.abgs.push(a);const p=S.abgs.length>1?S.abgs[S.abgs.length-2]:null,ar=(x,y,d)=>p?(Math.abs(x-y)<d?' =':x>y?' ↑':' ↓'):'';
+ lg('',`<b>Gasometría arterial${first?' al llegar':''}</b><pre>pH ${fx(a.ph,2)}${ar(a.ph,p?.ph,.01)}   PaCO₂ ${fx(a.co2)}${ar(a.co2,p?.co2,2)}   PaO₂ ${fx(a.o2)}\nHCO₃ ${fx(a.h)}   SaO₂ ${fx(S.sao2*100)} %   Lactato ${fx(a.lac,1)}\nFiO₂ ${fx(a.f*100)} %   PaO₂/FiO₂ ${fx(pf)}${S.hfnc?`   ROX ${fx(E.rox(S),1)}`:S.nivMin>25?`   HACOR ${E.hacor(S)}`:''}</pre>`)}
+const later=(m,k)=>S.pend.push([S.t+m,k]);
+function results(){S.pend=S.pend.filter(p=>{if(S.t<p[0])return true;const p1=S.ptx>.25;
+ if(p[1]==='abg')abg();
+ if(p[1]==='mie'){S.mieOk=1;lg('good','Llega el equipo de tos asistida mecánica.')}
+ if(p[1]==='rx'||p[1]==='eco'){if(p1)S.ev.imgPtx=1;const e=p[1]==='eco',i=S.cid;lg(p1?'bad':'',`<b>${e?'Ecografía pulmonar':'Radiografía de tórax'}</b><br>`+(p1?(e?'Sin deslizamiento pleural en el lado derecho, con punto pulmón. Neumotórax.':'Neumotórax derecho grande con pulmón colapsado.'):i==='eap'?(S.ed>.5?(e?'Líneas B múltiples en ambos lados. Función del VI deprimida.':'Edema en alas de mariposa, corazón grande.'):'Edema en clara mejoría.'):i==='nac'?(e?'Consolidaciones y líneas B parcheadas bilaterales, VI normal.':'Infiltrados bilaterales extensos.'):i==='hiper'?'Condensación basal izquierda: neumonía.':i==='ela'?(S.sec>.4?'Atelectasias laminares en bases por moco.':'Sin hallazgos relevantes.'):i==='soh'?'Corazón grande, diafragmas elevados. Sin condensación.':'Hiperinsuflación. Sin condensación ni neumotórax.'))}
+ return false})}
+// ---- acciones
+const AC1={
+ cama:['Sentar a 45°',S=>S.bed45,()=>{S.bed45=true;lg('good','Cabecero a 45°. Respira más suelto.')}],
+ expl:['Explicar y calmar',S=>S.expl,()=>{S.expl=true;lg('good','Le explicas lo que va a notar y sujetas la máscara con la mano.')}],
+ aus:['Auscultar',S=>S.done.aus&&!S.ev.ptx,()=>{S.done.aus=1;const i=S.cid;lg(S.ptx>.25?'bad':'',`<b>Auscultación:</b> `+(S.ptx>.25?'no entra aire en el hemitórax derecho, timpánico. Tráquea desviada.':S.sec>.4?'roncus gruesos, secreciones en vía alta.':i==='eap'?(S.ed>.5?'crepitantes hasta campos medios.':'crepitantes solo en bases.'):i==='nac'?'crepitantes bilaterales, soplo tubárico derecho.':i==='asma'?(S.bron>.45?'ya se oyen sibilancias: entra más aire.':'murmullo casi abolido. Tórax silente.'):i==='soh'?'muy disminuido, ronquido y pausas.':c.ob?(S.bron>.5?'sibilancias escasas, entra aire en los dos lados.':'sibilancias y espiración muy larga, simétrico.'):'ventilación simétrica.'))}],
+ pad:['Apósito en el puente nasal',S=>S.pad,()=>{S.pad=true;lg('good','Puente nasal protegido.')}],
+ dent:['Poner la dentadura',S=>S.ev.dent,()=>{if(S.ev.dent)return;if(!c.dent){lg('','No usa dentadura postiza.');return}S.ev.dent=1;if(S.gcs<14){S.crit.dent=1;lg('bad','Le pones la dentadura somnoliento: se puede desplazar con la presión y obstruir la vía aérea.');return}if(c.dent==='floja'){S.crit.dent=1;lg('bad','La prótesis está floja: con presión positiva se puede desplazar o aspirar. Mejor sin ella.');return}lg('good',S.cid==='fuga'?'Dentadura bien ajustada y paciente alerta: la cara recupera su forma y la máscara apoya mejor.':'Dentadura bien ajustada y paciente alerta: se la pones.')}],
+ recol:['Recolocar y ajustar la mascarilla',()=>0,()=>{if(!S.mask)return;S.misp=0;S.ev.recol=1;lad('r');if(S.niv)S.maskOff=Math.max(S.maskOff,.3);lg('','Recolocas la mascarilla, la centras y ajustas el arnés.')}],
+ asp:['Aspirar secreciones',()=>0,()=>{const b=S.sec;S.sec*=S.cid==='ela'?.72:.45;S.tol-=4;lg('',b>.3?'Aspiras secreciones espesas. Mejora algo el paso del aire.':'Apenas sale nada.')}],
+ tam:['Tos asistida manual',()=>0,()=>{const b=S.sec;S.done.tam=1;S.sec*=.62;S.tol-=2;lg(b>.3?'good':'',b>.3?'Compresión abdominal coordinada con su tos: arrastra secreciones y aspiras lo que sube.':'Apenas moviliza nada: no hay secreciones.')}],
+ mieR:['Pedir tos asistida mecánica',S=>S.ev.mieReq!=null,()=>{if(S.ev.mieReq!=null)return;S.ev.mieReq=S.t;later(45,'mie');lg('','Pides el equipo de tos asistida mecánica a la UCRI o a fisioterapia. Tardará en llegar.')},'',S=>!S.mieOk],
+ mie:['Tos asistida mecánica',()=>0,()=>{const b=S.sec;S.done.mie=1;S.sec*=.3;lg(b>.3?'good':'',b>.3?'Insuflación-exuflación: moviliza un tapón grande. Suena limpio.':'Sin secreciones que movilizar.')},'',S=>!!S.mieOk],
+ tubo:['Revisar tubuladura',()=>0,()=>{S.ev.water=0;lg('','Tubo sin acodar, sin agua. Conexiones firmes.')}]};
+const AC2={
+ bron:['Salbutamol + ipratropio en línea',S=>S.bronT>0,()=>{S.done.bron=1;S.bronT=240;lg('good',on()?'Aerosol por malla vibrante, sin quitar la máscara.':'Nebulización con aire medicinal.')}],
+ neb:['Quitar VMNI para nebulizar',()=>0,()=>{S.done.bron=1;S.bronT=240;if(on()){S.ev.stopNeb=1;S.maskOff=12;lg('bad','Retiras la VMNI 12 minutos para nebulizar. Pierde el apoyo y se vuelve a cansar.')}else lg('','No llevaba VMNI.')}],
+ cort:['Corticoide iv',D('cort'),()=>{S.done.cort=1;lg('','Metilprednisolona iv. Hará efecto en horas.')}],
+ mg:['Sulfato de magnesio',D('mg'),()=>{S.done.mg=1;lg('','Magnesio iv en 20 minutos.')}],
+ atb:['Antibiótico',D('atb'),()=>{S.done.atb=1;lg('','Cultivos y primera dosis de antibiótico.')}],
+ furo:['Furosemida iv',D('furo'),()=>{S.done.furo=1;if(S.cid!=='eap'&&S.cid!=='soh')S.fluid-=.6;lg('','Furosemida iv.')}],
+ nit:['Nitroglicerina iv',D('nit'),()=>{S.done.nit=1;lg(S.sbp<105?'bad':'',S.sbp<105?'Nitroglicerina con la tensión baja: se hunde.':'Perfusión de nitroglicerina.');if(S.cid!=='eap')S.fluid-=1.2}],
+ sed:['Sedación ligera',()=>0,()=>{S.sed=Math.min(1,S.sed+.4);const b=c.ret>0&&S.ph<7.3;if(b)S.crit.sed=1;lg(b?'bad':'',b?'Sedas a un retenedor acidótico: tolera la máscara, pero respira menos.':'Sedación ligera. Vigila la respiración.')}],
+ suero:['Suero 250 mL',()=>0,()=>{S.fluid=Math.min(3,S.fluid+.5);if(S.cid==='eap'){S.ed=Math.min(1.15,S.ed+.15);lg('bad','Volumen en un pulmón encharcado.')}else lg('','Carga de 250 mL.')}],
+ nora:['Noradrenalina',S=>S.vaso>0,()=>{S.vaso=S.vaso?0:1;lg('',S.vaso?'Perfusión de noradrenalina.':'Retiras noradrenalina.')}]};
+const AC3={abg:['Gasometría (3 min)',()=>0,()=>{later(3,'abg');lg('','Gasometría enviada.')}],eco:['Ecografía (4 min)',()=>0,()=>{later(4,'eco');lg('','Ecografía a pie de cama.')}],rx:['Radiografía (12 min)',()=>0,()=>{later(12,'rx');lg('','Radiografía portátil pedida.')}]};
+const AC4={uci:['Avisar a UCI',D('uci'),()=>{S.done.uci=1;lg('good','UCI avisada: conoce al paciente y el plan B.')}],
+ hf:['Pasar a alto flujo nasal',()=>S.hfnc||S.hfPend!=null,()=>{pend=null;buf=[];if(S.hfnc||S.hfPend!=null){S.hfnc=false;S.hfPend=null;lg('','Retiras el alto flujo.');return}S.niv=false;S.set.flow=40;S.set.fio2=Math.max(S.set.fio2,c.ret?30:60);if(S.hum==='activa'){S.hfnc=true;lg('','Alto flujo: el humidificador y las tubuladuras ya estaban montados, el cambio es inmediato. Cánula nasal, gas caliente y húmedo.')}else{S.hum='activa';S.hfPend=S.t+3;lg('','Montas humidificador, tubuladuras y cánula: unos 3 minutos con el oxígeno convencional.')}}],
+ dren:['Drenaje torácico',D('drain'),()=>{if(S.ptx>.2){if(!on())S.ev.offPtx=1;S.done.drain=1;S.ev.drain=S.t-(S.ev.ptxT||0);lg('good','Drenaje colocado: sale aire a presión. El pulmón se reexpande.')}else{S.crit.dren=1;lg('bad','Drenas un pulmón que no tenía neumotórax.')}}],
+ iot:['Intubar',()=>0,()=>iot(),'r'],fin:['Cerrar caso y ver informe',()=>0,()=>report()]};
+const ALLA={...AC1,...AC2,...AC3,...AC4};
+const lad=k=>{(S.ev.lad=S.ev.lad||[]).push(k)};
+function iot(){S.over='iot';const i=S.cid,h=E.hacor(S),bad=S.gcs<=8&&S.ph<7.15||S.sao2<.8||S.low>0||h>9&&S.nivMin>45;S.iotOk=i==='nac'?S.t<=120:bad;lg(S.iotOk?'good':'bad',S.iotOk?'Intubación programada con preoxigenación. Pasa a UCI.':'Lo intubas. Para este momento todavía había margen con VMNI.');report()}
+$('act').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b||S.over)return;ALLA[b.dataset.a][2]();ui()};
+$('act').onchange=e=>{const t=e.target;if(t.id==='sO'){S.o2=t.value;if(S.cid==='hiper'&&t.value!=='res'&&S.ev.o2off==null)S.ev.o2off=S.t;lg('',`Sin VMNI llevará: ${E.O2DEV[t.value].n}.`)}
+ if(t.id==='sM'){const bn0=E.MASKS[S.mask]?.bn;S.mask=t.value;S.misp=0;if(E.MASKS[t.value].bn!==bn0)lad('t');if(S.niv)S.maskOff=Math.max(S.maskOff,.5);lg('',`Cambias a mascarilla ${E.MASKS[t.value].s}.`)}
+ if(t.id==='sZ'){S.msize=t.value;S.misp=0;lad('s');if(S.niv)S.maskOff=Math.max(S.maskOff,.4);lg('',`Cambias a la talla ${t.value} del mismo modelo.`)}
+ if(t.id==='sH'){S.hum=t.value;lg('',`Humidificación: ${t.selectedOptions[0].text.toLowerCase()}.`)}
+ if(t.id==='sT'){S.tight=+t.value;lg('',`Arnés ${t.selectedOptions[0].text.toLowerCase()}.`)}ui()};
+function actR(){const G=(o,h,x='')=>`<div><h2>${h}</h2>${x}<div class="b">${Object.entries(o).filter(([k,a])=>!a[4]||a[4](S)).map(([k,a])=>`<button data-a="${k}" class="${a[3]||''} ${a[1](S)?'d':''}">${k==='hf'&&S.hfnc?'Retirar alto flujo':k==='fin'&&S.over?'Ver informe':a[0]}</button>`).join('')}</div></div>`;
+ const sel=(id,l,o,v)=>`<label for="${id}">${l}<select id="${id}">${o.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${x[1]}</option>`).join('')}</select></label>`;
+ const ms=S.mask?sel('sM','Mascarilla',Object.entries(E.MASKS).map(x=>[x[0],x[1].n]),S.mask)+sel('sZ','Talla',E.SIZES.map(z=>[z,'Talla '+z]),S.msize):'';
+ $('act').innerHTML=G(AC1,'Junto a la cama')+G(AC2,'Fármacos')+`<div><h2>Interfase y oxígeno</h2>${ms}${sel('sT','Arnés',[[0,'Flojo'],[1,'Justo'],[2,'Apretado']],S.tight)}${sel('sH','Humidificación',[['no','Sin humidificar'],['activa','Activa, calentada'],['hme','Filtro HME']],S.hum)}${sel('sO','Oxígeno cuando no lleva VMNI',Object.entries(E.O2DEV).map(x=>[x[0],x[1].n]),S.o2)}</div>`+`<div>${G(AC3,'Pruebas')}<div style="height:16px"></div>${G(AC4,'Decisiones')}</div>`}
+// ---- ventilador: ajustes
+const PA={ps:['P Support','mbar',0,40,1],pi:['P Insp','mbar',2,40,1],peep:['PEEP','mbar',0,20,1],cpap:['CPAP','mbar',4,20,1],ti:['T Insp Max','s',.5,3,.1],tf:['T Insp','s',.3,3,.1],trig:['Flow Trigger','L/min',.5,20,.5],tt:['Tipo de trigger','',0,0,0],ptrig:['P Trigger','mbar',.1,15,.1],ets:['Exp Trig','%',5,90,5],rise:['Rise','ms',0,2000,50],rate:['Rate Backup','/min',5,50,1],rf:['Rate','/min',5,50,1],fio2:['Oxígeno','%',21,100,1],flow:['Flujo','L/min',2,50,1]};
+const MO={CPAP:['cpap','fio2'],PSV:['ps','peep','ti','trig','ets','rise','rate','fio2'],PAC:['pi','peep','rf','tf','trig','rise','fio2'],HF:['flow','fio2']};const REAL={pi:'ps',tf:'ti',rf:'rate'};
+const cs=()=>pend||S.set,cm=()=>S.hfnc?'HF':cs().mode;
+function chg(k,d){const p=pend=pend||{...S.set},r=REAL[k]||k,a=PA[k];let v=p[r];
+ if(k==='tt'){p.ttype=p.ttype==='pres'?'flow':'pres';setR();return}
+ if(k==='ets'&&(v==='auto'||(v===90&&d>0))){p[r]=v==='auto'?(d<0?90:5):'auto'}else if(k==='rise'&&(v==='auto'||(v===0&&d<0)))p[r]=v==='auto'?(d>0?0:2000):'auto';
+ else if(k==='rate'&&(v==='off'||(v===5&&d<0)))p[r]=v==='off'?(d>0?5:50):'off';
+ else{let s=a[4];if(k==='ptrig')s=(d>0?v<1:v<=1)?.1:.5;if(k==='fio2'&&v%5===0&&v>=40)s=5;if(k==='rise'&&v>=600)s=100;v=Math.round((+v+d*s)*10)/10;if(k==='trig'&&v<.5)v=.5;p[r]=Math.min(a[3],Math.max(a[2],v))}
+ const lim=p.peep+p.ps;if(p.mode!=='CPAP'&&lim>40)p.ps=40-p.peep;setR()}
+function setR(){const p=cs(),m=cm();let h='';if(!S.hfnc)h+=`<div class="md" role="group" aria-label="Modo">${['CPAP','PSV','PAC'].map(x=>`<button data-md="${x}" aria-pressed="${p.mode===x}">${x==='PAC'?'P-A/C':x}</button>`).join('')}${p.mode!=='CPAP'&&(mode||lab)?`<span style="margin-left:auto;align-self:center;font-size:14.5px;color:#cfc3ca">IPAP = ${p.ps} + ${p.peep} = ${p.ps+p.peep}</span>`:''}</div>`;
+ h+=MO[m].flatMap(k=>k==='trig'?['tt',p.ttype==='pres'?'ptrig':'trig']:[k]).map(k=>{const a=PA[k],r=k==='tt'?'ttype':REAL[k]||k,v=p[r],t=k==='tt'?(v==='pres'?'Presión':'Flujo'):v==='auto'?'Auto':v==='off'?'Off':String(v).replace('.',',');return`<div class="tile ${pend&&pend[r]!==S.set[r]?'ch':''}"><span>${a[0]}</span><button data-k="${k}" data-d="-1" aria-label="Bajar ${a[0]}">−</button><b>${t}<i>${typeof v==='string'||!a[1]?'&nbsp;':a[1]}</i></b><button data-k="${k}" data-d="1" aria-label="Subir ${a[0]}">+</button></div>`}).join('');
+ $('set').innerHTML=h;ctlR()}
+let rep=0;$('set').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-k]');if(!b||S.over&&!lab)return;const k=b.dataset.k,d=+b.dataset.d;e.preventDefault();chg(k,d);let n=0;clearInterval(rep);rep=setInterval(()=>{if(++n>3)chg(k,d)},110)});addEventListener('pointerup',()=>clearInterval(rep));addEventListener('pointercancel',()=>clearInterval(rep));
+$('set').addEventListener('keydown',e=>{const b=e.target.closest('button[data-k]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const q=`[data-k="${b.dataset.k}"][data-d="${b.dataset.d}"]`;chg(b.dataset.k,+b.dataset.d);$('set').querySelector(q)?.focus()}});
+$('set').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;pend=pend||{...S.set};const m=b.dataset.md;if(m===pend.mode)return;if(m==='CPAP')pend.cpap=Math.max(4,pend.peep);if(m==='PAC'&&pend.rate==='off')pend.rate=12;pend.mode=m;setR()});
+const NAM={ps:'PS',peep:'PEEP',cpap:'CPAP',ti:'Ti',trig:'Flow Trigger',ttype:'tipo de trigger',ptrig:'P Trigger',ets:'Exp Trig',rise:'Rise',rate:'FR resp.',fio2:'FiO₂',flow:'flujo',mode:'modo'};
+const nam=(k,md)=>k==='ti'?(md==='PAC'?'T Insp':'Ti máx'):NAM[k]||k;const vtxt=v=>String(v).replace('PAC','P-A/C').replace('pres','presión').replace('flow','flujo').replace('.',',');
+function apply(){if(!pend)return;const a=S.set,ch=Object.keys(pend).filter(k=>pend[k]!==a[k]);if(ch.length){lg('',`Aplicas: ${ch.map(k=>`${nam(k,pend.mode)} ${vtxt(a[k])} → ${vtxt(pend[k])}`).join(', ')}.`);
+ if(!lab){if(ch.includes('ps')&&S.niv)S.ev.psN=(S.ev.psN||0)+1;if(ch.includes('mode')&&pend.mode==='PSV'&&S.ev.psv==null)S.ev.psv=S.t;if(S.cid==='fuga'&&pend.ps>a.ps&&(S.un||0)>40)S.ev.psUpLeak=1;if(pend.ttype==='pres'&&a.ttype!=='pres')lg('bad','Trigger de presión: en VMNI es más duro que el de flujo y favorece los esfuerzos que no disparan.')}}
+ S.set=pend;pend=null;setR()}
+function ctlR(){const v=S.niv||S.hfnc;$('ctl').innerHTML=(S.mounted||S.hfnc?`<button id="kS1" class="st ${v?'on':''}">${v?(S.hfnc?'Parar alto flujo':'Parar ventilación'):'Iniciar ventilación'}</button>`:'')+`<button id="kA" class="ap" ${pend?'':'disabled'}>Aplicar</button><button id="kC" ${pend?'':'disabled'}>Cancelar</button><button id="kM" aria-pressed="${mute>0}">Silenciar 2 min</button>${lab?'':`<button id="kO">O₂ 100 % 2 min</button><button id="kL" aria-pressed="${limO}">Límites de alarma</button>`}<button id="kF" aria-pressed="${frozen}">Congelar</button><button id="kX" aria-pressed="${xray}">Ver esfuerzo del paciente</button>`}
+$('ctl').onclick=e=>{const i=e.target.closest('button')?.id;if(!i)return;
+ if(i==='kA')apply();if(i==='kC'){pend=null;setR()}if(i==='kM'){if(supp()&&!ackS)ackS=true;mute=mute>0?0:120}if(i==='kF')frozen=!frozen;if(i==='kX')xray=!xray;if(i==='kL'){limO=!limO;limR()}
+ if(i==='kO'&&on()){S.sucT=2;S.sucF=S.set.fio2;S.set.fio2=100;lg('','O₂ al 100 % durante 2 minutos.')}
+ if(i==='kS1'&&!(S.over&&!lab)){if(S.hfnc){S.hfnc=false;lg('','Paras el alto flujo.')}else{if(pend)apply();S.niv=!S.niv;buf=[];if(S.niv){S.tNiv=S.t;S.psA=4;S.maskOff=0;S.m.ph='E';S.m.tl=0;S.m.tph=1;ackS=false;S.ev.started=S.ev.started??S.t;if(S.cid==='hiper'&&S.ev.o2off==null)S.ev.o2off=S.t;lg('good','Inicias ventilación. Alarmas de paciente calladas 2 minutos.');if(S.ptx>.3&&!S.done.drain){S.crit.nivPtx=1;lg('bad','Presión positiva con neumotórax sin drenar.')}}else{if(S.ptx>.2)S.ev.offPtx=1;lg('','Paras la VMNI y le pones oxígeno.')}}ui()}ctlR()};
+// ---- montaje
+function mountR(){const s=!S.mounted&&!S.hfnc;$('mount').hidden=!s;$('mid').hidden=s;$('set').hidden=s;$('scr').classList.toggle('off',!(S.niv));if(!s)return;const b=(k,v,t)=>`<button data-mt="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`;
+ $('mount').innerHTML=`<div><h3>1. Paciente</h3><p style="margin:0;font-size:15px">Adulto, ${c.sex==='M'?'hombre':'mujer'}, ${c.h} cm.<br>Peso ideal <b>${fx(S.ibw)} kg</b> (pesa ${c.kg}).<br>Vt objetivo ${c.ret>0?'6–10':'6–8'} mL/kg${c.ret>0?' (hipercápnico)':''}: ${fx(S.ibw*6/10)*10}–${fx(S.ibw*(c.ret>0?10:8)/10)*10} mL.<br>Talla de mascarilla según la plantilla: <b>${c.size||'M'}</b>.</p></div><div><h3>2. Tubuladura</h3>${Object.entries(E.CIRC).map(([k,v])=>b('circ',k,v.n)).join('')}</div><div><h3>3. Mascarilla</h3>${Object.entries(E.MASKS).map(x=>b('mask',x[0],x[1].n)).join('')}<div style="display:flex;gap:6px">${E.SIZES.map(z=>b('msize',z,'Talla '+z)).join('')}</div></div><div><h3>4. Comprobar</h3><button class="${S.tested?'':'y'}" data-mt="test">${S.tested?'Test de circuito correcto':'Test de circuito sin hacer'}</button><button data-mt="go" ${S.circ&&S.mask?'':'disabled'} style="${S.circ&&S.mask?'background:#17693f':'opacity:.45'}">Pasar a programar</button></div>`}
+$('mount').onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;const k=b.dataset.mt;if(k==='test'){S.tested=true;S.t+=.5}else if(k==='go'){S.mounted=true;lg('',`Montas tubuladura de ${E.CIRC[S.circ].s} con mascarilla ${E.MASKS[S.mask].s}, talla ${S.msize}${S.tested?'':' (sin test de circuito)'}.`);ui()}else{S[k]=b.dataset.v}mountR()};
+// ---- alarmas
+function limR(){$('lim').hidden=!limO;if(!limO)return;const L=S.lim,q=(k,i,t)=>`<label>${t}<input type="number" id="L${k}${i}" data-l="${k}" data-i="${i}" value="${k==='ap'?L.ap:L[k][i]}"></label>`;$('lim').innerHTML=q('vt',0,'Vt mínimo (mL)')+q('vt',1,'Vt máximo')+q('mv',0,'MV mínimo (L/min)')+q('mv',1,'MV máximo')+q('rr',0,'FR mínima')+q('rr',1,'FR máxima')+q('pp',1,'P pico máxima')+q('sp',0,'SpO₂ mínima')+q('sp',1,'SpO₂ máxima')+q('ap',0,'Apnea (s)')}
+$('lim').onchange=e=>{const t=e.target;if(t.dataset.l==='ap')S.lim.ap=+t.value;else S.lim[t.dataset.l][+t.dataset.i]=+t.value};
+const supp=()=>S.niv&&!c.niv&&!lab&&S.tNiv!=null&&S.t-S.tNiv<2&&!ackS;
+function brN(){const m=S.m,b=m.brs.filter(x=>x[0]>m.clock-22);return b.length>2?60*(b.length-1)/(b[b.length-1][0]-b[0][0]):0}
+function numbers(){const m=S.m,s=S.set,cp=s.mode==='CPAP';const r=cp?(m.rrT||S.rr):brN(),vt=m.vtm*1000*(1+(S.un||0)/900),pk=cp?s.cpap:m.peakP;return{pk,pe:cp?s.cpap:Math.max(0,S.niv&&S.maskOff<=0?s.peep-Math.max(0,(S.un||0)-60)*.02:0),vt,mv:vt*r/1000,r,ti:m.ti||1,lf:(m.qi+(S.un||0)*Math.sqrt(Math.max(1,m.pmean)/10)),un:S.un||0,sp:m.brs.length?100*m.brs.reduce((a,x)=>a+x[1],0)/m.brs.length:100}}
+function alarmCalc(dt){const A=[],L=S.lim,n=numbers(),add=(id,p,t,ok,d=3)=>{hold[id]=ok?(hold[id]||0)+dt:0;if(ok&&hold[id]>=d)A.push([id,p,t])};
+ if(S.niv&&S.maskOff>0)A.push([251,'H','Desconexión. Ventilación detenida']);else if(on()){const s=supp();if(!s){const cp=S.set.mode==='CPAP';add(130,'M','Fuga alta',n.un>60,2);if(!cp){add(104,'M','Volumen corriente bajo',n.vt<L.vt[0],6);add(101,'H','Volumen corriente alto',n.vt>L.vt[1],6);add(132,'H','Tiempo de apnea',S.m.tl>L.ap,0);add(140,'M','Frecuencia alta',n.r>L.rr[1],6);add(141,'M','Frecuencia baja',n.r>0&&n.r<L.rr[0],8)}add(121,'H','Volumen minuto bajo',n.mv<L.mv[0]&&n.r>0,7);add(111,'H','Presión alta',n.pk>L.pp[1],1)}else A.push([218,'I','Alarmas suprimidas 2 min'])}
+ if(!lab){add(160,'M','SpO₂ baja',S.spo2<L.sp[0],3);add(159,'M','SpO₂ alta',S.spo2>L.sp[1]&&(on()||S.hfnc),3)}
+ A.sort((a,b)=>'HMI'.indexOf(a[1])-'HMI'.indexOf(b[1]));alarms=A}
+// ---- consejero
+function advise(){const s=S.set,m=S.m,o=on(),n=numbers(),i=S.cid,x=S.x||{},ret=c.ret>0,hi=ret?93.5:98.5,v=m.vtm*1000/S.ibw,tiP=fx(m.Tin,1),tiM=fx(s.ti,1);
+ if(S.ptx>.25&&!S.done.drain){const pre=S.ev.vtPre,now=m.vtm*1000,vx=pre&&o&&now<pre*.85?`El Vt ha caído de ${fx(pre)} a ${fx(now)} mL con la misma presión, y la SpO₂, la tensión y la frecuencia cardiaca empeoran. `:'';return S.ev.imgPtx?['Neumotórax confirmado',vx+'Quita la presión positiva, oxígeno y drenaje ya. Reanuda la VMNI cuando el pulmón esté fuera de peligro.']:['Ha empeorado en segundos',vx+'Con presión positiva y enfisema, piensa en neumotórax, tapón o desconexión. Ausculta y mete el ecógrafo. No subas presión.']}
+ if(S.low>0)return['Está al borde de la parada','Esto ya no es terreno de la mascarilla. Intubación, salvo techo terapéutico.'];
+ if(i==='nac'&&S.t>8){if(S.hfnc&&E.rox(S)<4.88)return['No te dejes engañar por la saturación',`ROX ${fx(E.rox(S),1)} (por debajo de 4,88), FR ${fx(rrV(S))}. Con alto flujo, un ROX bajo anuncia el fracaso: intubación programada, hoy mejor que dentro de dos horas.`];if(!S.hfnc&&(E.hacor(S)>5||v>9))return['No te dejes engañar por la saturación',`HACOR ${E.hacor(S)}, FR ${fx(rrV(S))}, Vt ${fx(v,1)} mL/kg. Pulmón inflamado con esfuerzo enorme: intubación programada, hoy mejor que dentro de dos horas.`]}
+ if(i==='hiper'&&!o&&!S.hfnc&&S.o2==='res')return['Le estamos durmiendo con oxígeno','Cambia el reservorio por un Venturi al 24–28 % y prepara VMNI con frecuencia de respaldo.'];
+ if(o&&E.pasv(S)&&!E.exits(S))return['El CO₂ no tiene por dónde salir','Tubo de casa sin orificio y mascarilla de hospital sin agujeros: está respirando su propio CO₂. No mezcles material: tubo con orificio con mascarilla no ventilada, o tubo y mascarilla de casa.'];
+ if(o&&E.exits(S)>1)return['Dos salidas espiratorias','Tubo con orificio y mascarilla ventilada: fuga doble y cuesta más presurizar. Con el tubo del hospital, mascarilla no ventilada.'];
+ if(o&&E.pasv(S)&&(s.mode==='CPAP'?s.cpap:s.peep)<4)return['PEEP demasiado baja','Con circuito pasivo, por debajo de 4 no se barre el CO₂ del tubo. Ponla en 4 o 5.'];
+ if(!o&&!S.hfnc&&S.maskOff<=0&&S.hfPend==null){if(S.ph<7.35&&S.co2>45)return['Acidosis respiratoria: tiene indicación','Tubo con orificio espiratorio, mascarilla no ventilada de su talla y PSV. Mientras la montas: siéntalo, explícaselo y trata la causa.'];if(i==='eap')return['Pulmón encharcado, bomba sana','CPAP. Empieza en 8 y sube a 10. Nitratos y furosemida mientras tanto.'];if(i==='nac')return['Hipoxemia grave','Avisa a UCI ya. Un soporte corto mientras preparas la intubación, con reloj en la mano.']}
+ if(o&&(S.un||0)>40){const rs=S.msize!==(c.size||'M'),st=!S.ev.recol?'Recoloca y ajusta la mascarilla':rs&&!(S.ev.lad||[]).includes('s')?'Prueba otra talla del mismo modelo':!E.MASKS[S.mask].bn?'Cambia de tipo: oronasal bajo nariz':'Revisa el arnés',dn=c.dent==='ok'&&!S.ev.dent&&S.gcs>=14?'Está despierta y la dentadura ajusta bien: póntela. ':'',cy=x.te>.5||x.lc>.2?' Mientras tanto la máquina suelta por Ti máx: sube el Exp Trig a 40–50 % o acorta el Ti máx.':'';return['Primero la fuga',`Se escapan unos ${fx(S.un)} L/min. ${dn}${st} antes de mover presiones.${cy}`]}
+ if(!S.expl&&o)return['Está asustado','Dos minutos de explicación valen más que dos puntos de presión.'];
+ if(S.spo2<(ret?87.5:92)&&(o||S.hfnc))return['Falta oxígeno',ret?'Sube FiO₂ de 2 en 2 hasta 88–92 %.':S.hfnc?'Sube la FiO₂ y el flujo: si el flujo no cubre lo que pide, entra aire de la habitación.':`Sube ${s.mode==='CPAP'?'CPAP':'PEEP'} de 2 en 2 y la FiO₂.`];
+ if(S.sbp<95)return['La tensión cae','La presión en el tórax frena el retorno venoso. Baja PEEP o PS, y busca la causa.'];
+ if(i==='soh'&&o&&S.marks.some(k=>k[1]==='O'&&k[0]>m.clock-20))return['La garganta se cierra','El paciente tira y no pasa aire: PEEP corta. Sube de 2 en 2 hasta 8–12.'];
+ if(S.sec>.45)return['Suena a secreciones',i==='ela'?'No puede toser. Tos asistida manual ya (compresión abdominal coordinada con su tos), aspira y humidificación activa'+(S.mieOk?'. La tos asistida mecánica ya está aquí: úsala.':S.ev.mieReq!=null?'. La mecánica ya está pedida.':', y pide la tos asistida mecánica.'):'Aspira, humidifica y moviliza.'];
+ if(i==='asma'&&o&&(s.peep>6||s.ps>12))return['Demasiada presión para un asma','Ya tiene aire atrapado. PS 8–10 y PEEP 3–5.'];
+ if(o&&s.mode==='CPAP'&&S.co2>48&&S.ph<7.35)return['La CPAP no ventila','Tiene CO₂ alto: necesita empujón. Pasa a PSV.'];
+ if(o&&s.mode!=='CPAP'){const hard=s.ttype==='pres'||s.trig>2;
+  const tx=hard?` Además, el trigger ${s.ttype==='pres'?`de presión (${fx(s.ptrig,1)} mbar)`:`de ${fx(s.trig,1)} L/min`} está duro: pasa a flujo de 1–2 L/min.`:'';
+  if(s.mode==='PAC'){const lng=s.ti>m.Tin+.3,sht=s.ti<m.Tin-.25;
+   if((x.lc>.2||x.ie>.12)&&lng)return['Le obligas a inspirar más tiempo del que quiere',`Su inspiración dura unos ${tiP} s y el T Insp es de ${tiM} s: espira contra la máquina. Dos opciones: acorta el T Insp hasta algo por debajo del suyo (la máquina arranca un poco después que él), para que la presión vuelva a coincidir con el flujo, o pasa a PSV y deja que él decida cuándo soltar.`+tx];
+   if(x.pc>.2||x.db>.12||sht&&x.ai>.12)return['La máquina corta antes que él',`Su inspiración dura unos ${tiP} s y el T Insp es de ${tiM} s. Dos opciones: alarga el T Insp hasta acercarlo al suyo o pasa a PSV.`+tx]}
+  if(x.ie>.12&&hard)return['Le obligas a hacer demasiado esfuerzo para disparar',s.ttype==='pres'?`Trigger de presión de ${fx(s.ptrig,1)} mbar: en VMNI es duro. Pasa a trigger de flujo de 1–2 L/min.`:`Trigger de ${fx(s.trig,1)} L/min: está duro y muchos esfuerzos no llegan a disparar. Bájalo a 1–2 L/min.`];
+  if(x.au>.15)return['La máquina se dispara sola','Fuga o trigger muy sensible. Arregla la fuga y sube un punto el trigger.'];
+  if(x.db>.12)return['Doble disparo',x.te>.5?`Corta por Ti máx (${tiM} s) antes de que él acabe: alárgalo, o prueba el Exp Trig automático.`:'Inspiración corta para él: baja el Exp Trig, prueba el Exp Trig automático o sube PS.'];
+  if(x.pc>.25)return['La máquina suelta antes que él',`Su inspiración dura unos ${tiP} s y la de la máquina menos. `+(x.te>.5?`Corta por Ti máx (${tiM} s): alárgalo.`:'Baja el Exp Trig o prueba en automático.')];
+  if(x.ie>.12)return['Esfuerzos que no disparan',v>9?'Está sobreasistido: baja PS 2 puntos'+(s.rate!=='off'&&s.rate>=S.rr-1?' y la frecuencia de respaldo.':'.'):'Auto-PEEP: PEEP 5–6, Exp Trig 45 %, trigger de flujo 1–2.'];
+  if(x.lc>.25)return['Suelta tarde',(S.un||0)>30?'Con fuga el flujo no cae y la máquina corta por Ti máx: arregla la fuga y, mientras, sube el Exp Trig a 40–50 % o acorta el Ti máx.':'Sube Exp Trig o acorta Ti máx.']}
+ if(S.spo2>hi&&S.fi>.22&&(S.t>4)&&(o||S.hfnc||ret))return[ret?'Le sobra oxígeno':'Puedes bajar la FiO₂',ret?`Satura ${fx(S.spo2)} %. En un retenedor, 88–92 %. Baja FiO₂.`:`Satura ${fx(S.spo2)} %. Baja FiO₂ de 10 en 10 hasta 94–98 %.`];
+ if(o&&S.riseSlow>.12)return['Rampa lenta','Tiene hambre de aire. Rise a 100 o automático.'];
+ if(c.ob&&S.bronT<=0)return['Falta abrir los bronquios','Broncodilatador en línea, sin quitar la VMNI.'];
+ if(i==='eap'&&(!S.done.nit||!S.done.furo))return['Trata la causa','Falta '+[!S.done.nit&&'nitroglicerina',!S.done.furo&&'furosemida'].filter(Boolean).join(' y ')+'.'];
+ if(i==='eap'&&o&&s.mode==='CPAP'&&s.cpap<10)return['Ya se ha acoplado','Sube la CPAP de 2 en 2 hasta 10; lo habitual, 8–12.'];
+ if(o&&S.hum!=='activa'&&S.nivMin>5&&(S.sec>.2||s.fio2>40||S.dry>.4))return['Humidifica','Humidificación activa: más confort, menos boca seca'+(S.sec>.2?' y secreciones más fluidas':'')+'. Con el humidificador montado, pasar a alto flujo en los descansos es inmediato.'];
+ if(o&&s.mode!=='CPAP'){if(v>10.5&&ret&&S.nivMin>10)return['Volumen demasiado grande',`${fx(v,1)} mL/kg. Baja PS 2 puntos.`];if((rrV(S)>25||v<(ret?6:5.8))&&S.nivMin>3&&i!=='asma'&&i!=='nac'){return s.ps<18?['Todavía trabaja él',`FR ${fx(rrV(S))} y Vt ${fx(v,1)} mL/kg. Sube PS de 2 en 2 hasta un Vt de ${ret?'6–10':'6–8'} mL/kg; el tope lo ponen la intolerancia, la asincronía o la fuga.`]:['Dale un momento','Ya tiene buen empujón. El músculo tarda en recuperarse: reevalúa en 10–15 min.']}}
+ if(S.nivMin>50&&!S.abgs.some(a=>a.s&&a.t>(S.tNiv||0)+30||c.niv&&a.t>30))return['Toca gasometría','Ha pasado alrededor de una hora. Sin gases no sabes si funciona.'];
+ const miss=goals().filter(g=>!g[1]).map(g=>g[0]);
+ if(!miss.length)return['Va bien','Objetivos cumplidos. Gases de control, piel, humidificación, y cierra el caso cuando se mantenga.'];
+ if(ret&&o&&S.gcs<14)return['Vigila la conciencia',`Glasgow ${S.gcs}: el CO₂ alto le duerme. Respaldo puesto, UCI avisada y gasometría en 30–60 min. Si no despierta en 1–2 h, intubación.`];
+ return['Dale tiempo y reevalúa',`Falta: ${miss.join(' · ')}. Cambios de uno en uno; mira FR y gases cada 10–15 min.`]}
+const goals=()=>(GO[S.cid]||[]).map(g=>[g[0],!!g[1](S)]);
+function tutR(){if(lab)return;const g=goals(),a=mode?advise():null;const h=`<h2>${mode?'El neumólogo a tu lado':'Modo examen'}</h2>`+(mode?`<p><b>${a[0]}.</b> ${a[1]}</p>`:`${lastTip?`<p>${lastTip}</p>`:'<p>Decides tú. Si te atascas, consulta: resta 4 puntos.</p>'}<button class="btn" id="ask">Consultar al neumólogo</button>`)+(mode?`<ul class="gl">${g.map(x=>`<li class="${x[1]?'k':''}">${x[0]}</li>`).join('')}</ul>`:'');if($('tut').dataset.h!==h){$('tut').dataset.h=h;$('tut').innerHTML=h}}
+$('tut').onclick=e=>{if(e.target.id==='ask'){consults++;const a=advise();lastTip=`<b>${a[0]}.</b> ${a[1]}`;tutR()}};
+// ---- cada minuto clínico
+function tick(dm){results();const s=S.set;if(S.sucT>0){S.sucT-=dm;if(S.sucT<=0)S.set.fio2=S.sucF}
+ const ct=S.ct=S.ct||{};const add=(k,c2)=>{if(c2)ct[k]=(ct[k]||0)+dm};add('hiO',c.ret>0&&S.spo2>94.5&&S.fi>.23);add('loO',S.spo2<(c.ret?85:88)&&S.t>10);add('vt',on()&&s.mode!=='CPAP'&&S.m.vtm*1000/S.ibw>11.5);add('ai',on()&&S.x&&S.x.ai>.15);add('nv',on()&&E.pasv(S)&&!E.exits(S));add('p4',on()&&E.pasv(S)&&E.exits(S)>0&&(s.mode==='CPAP'?s.cpap:s.peep)<4);add('ptx',S.ptx>.4&&on());add('off',c.niv&&!on()&&S.ptx<.1);
+ if(S.ev.ptx&&S.ev.ptxT==null){S.ev.ptxT=S.t;S.ev.vtPre=S.m.vtm*1000;if(S.ev.baro)S.crit.baro=1}
+ if(S.hfPend!=null&&S.t>=S.hfPend){S.hfPend=null;S.hfnc=true;buf=[];lg('','Alto flujo funcionando: cánula nasal, gas caliente y húmedo.')}
+ if(S.cid==='fuga'&&on()&&(S.un||0)<40&&!S.ev.fixLeak)S.ev.fixLeak=1;
+ if(on()&&s.mode==='PAC'&&S.x&&S.x.n>=3&&S.x.ai<.12&&S.ev.tiFix==null)S.ev.tiFix=S.t;
+ if(on()&&s.mode==='CPAP'&&s.cpap>=8&&S.ev.cpap8==null)S.ev.cpap8=S.t;if(on()&&s.mode==='PSV'&&S.ev.psv==null)S.ev.psv=S.t;if(S.cid==='asma'&&on()&&(s.peep>6||s.mode!=='CPAP'&&s.ps>12))S.ev.asmaHi=1;
+ if(S.trend.length===0||S.t-S.trend[S.trend.length-1][0]>=1)S.trend.push([S.t,S.ph,S.co2,rrV(S),S.spo2]);
+ const ok=goals().every(g=>g[1])&&(S.cid!=='ptx'||S.done.drain);okT=ok?okT+dm:0;if(ok&&okT>10&&!S.ev.told&&S.t>25){S.ev.told=1;lg('good','Lleva 10 minutos con todos los objetivos cumplidos. Pide una gasometría de control y cierra el caso.')}
+ if(S.low>4&&!S.over){S.over='pcr';lg('bad','Parada respiratoria.');report()}
+ if(S.t>480&&!S.over){S.over='fin';report()}}
+// ---- informe
+function report(){if(S.over==null)S.over='alta';const g=goals(),k=KEY[S.cid],ct=S.ct||{};
+ let gs=g.reduce((a,x)=>a+(x[1]?1:0),0)/g.length*50;const kp=k.map(x=>[x[0],!!x[1](S),x[2]]),km=k.reduce((a,x)=>a+x[2],0),ks=kp.reduce((a,x)=>a+(x[1]?x[2]:0),0)/km*30;
+ const er=[];const X=(c2,t,p)=>{if(c2)er.push([t,p])};X(ct.hiO>15,`Exceso de oxígeno en un retenedor durante ${fx(ct.hiO)} min`,6);X(ct.loO>12,`SpO₂ demasiado baja durante ${fx(ct.loO)} min`,7);X(ct.nv>1,'Tubo sin orificio con mascarilla no ventilada: reinhalación de CO₂',12);X(ct.p4>5,'PEEP por debajo de 4 con circuito pasivo',5);X(S.crit.dent,'Dentadura puesta sin seguridad (paciente somnoliento o prótesis floja)',6);X(ct.vt>20,'Volumen corriente excesivo mantenido',4);X(ct.ai>25,`Asincronía sin corregir ${fx(ct.ai)} min`,5);X(S.ev.stopNeb,'Interrumpiste la VMNI para nebulizar',6);X(S.ev.pulled,`Se arrancó la mascarilla ${S.ev.pulled} ${S.ev.pulled>1?'veces':'vez'}`,4);X(S.crit.baro,'Neumotórax por presiones o volúmenes excesivos',12);X(S.crit.nivPtx||ct.ptx>15,'Presión positiva con neumotórax sin drenar',8);X(S.crit.dren,'Drenaje torácico innecesario',10);X(S.crit.sed&&S.cid!=='nac','Sedación en acidosis respiratoria',5);X(S.over==='iot'&&!S.iotOk&&S.cid!=='nac','Intubación evitable',25);X(S.cid==='nac'&&S.over==='iot'&&S.t>120,'Intubación tardía',15);X(S.cid==='nac'&&S.over==='alta','Cerraste el caso sin asegurar a un paciente que estaba fracasando',30);X(S.cid!=='nac'&&S.over==='alta'&&!S.abgs.some(a=>a.s),'Sin gasometría de control con VMNI',5);X(!S.tested&&!c.niv,'Circuito sin test',2);X(S.over==='pcr','Parada respiratoria',60);X(consults&&!mode,`${consults} consulta${consults>1?'s':''} en modo examen`,consults*4);
+ if(S.over==='iot'&&S.iotOk&&S.cid!=='nac')gs=Math.max(gs,20);
+ let sc=Math.round(E.cl(gs+ks+20-er.reduce((a,x)=>a+x[1],0),0,100));const b=best();if(b[S.cid]==null||b[S.cid]<sc){b[S.cid]=sc;try{localStorage.setItem('vmni-best',JSON.stringify(b))}catch{}}
+ const T=TX[S.cid],fin={pcr:'El paciente se ha parado',iot:S.iotOk?'Intubación indicada y a tiempo':'Lo intubaste cuando quedaba margen',alta:sc>=80?'Caso resuelto':sc>=50?'Resuelto a medias':'Se puede hacer mejor',fin:'Se acabó el turno'}[S.over];if(S.cid==='nac'&&S.over==='iot'&&S.t>120)S.iotOk=false;
+ $('dl').innerHTML=`<p class="sco">${sc}<span style="font-size:24px"> / 100</span></p><h2 style="margin-top:8px">${fin}</h2><p>${c.tag}. ${hm(S.t)} h de evolución.</p><div class="rep"><div><h3>Objetivos finales</h3><ul class="ck">${g.map(x=>`<li class="${x[1]?'y':'n'}">${x[0]}</li>`).join('')}</ul></div><div><h3>Lo que había que hacer</h3><ul class="ck">${kp.map(x=>`<li class="${x[1]?'y':'n'}">${x[0]}</li>`).join('')}</ul></div>${er.length?`<div><h3>Lo que restó</h3><ul class="ck">${er.map(x=>`<li class="n">${x[0]} (−${x[1]})</li>`).join('')}</ul></div>`:''}</div>
+ <h3 style="margin-top:24px">Cómo evolucionó</h3><div class="rep">${[['pH',1,2],['PaCO₂ (mmHg)',2,0],['FR (/min)',3,0],['SpO₂ (%)',4,0]].map(q=>`<figure style="margin:0"><figcaption class="small"><b>${q[0]}</b></figcaption><svg data-q="${q[1]}" data-d="${q[2]}"></svg></figure>`).join('')}</div>
+ <h3 style="margin-top:24px">Lo que haría el neumólogo</h3><p>${T.tip}</p><p>Repasar en la guía: ${T.ref.map(r=>`<a href="#${r}" data-close style="color:var(--blue);font-weight:600">${$(r).querySelector('h2').textContent}</a>`).join(' · ')}</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><button class="btn" id="dR">Repetir</button><button class="btn alt" id="dO">Elegir otro caso</button>${S.over==='alta'?'<button class="btn alt" id="dK">Seguir con este</button>':''}</div>`;
+ $('dlg').showModal();$('dl').parentElement.scrollTop=0;
+ for(const v of $('dl').querySelectorAll('svg[data-q]')){const w=v.clientWidth,h=v.clientHeight,q=+v.dataset.q,d=+v.dataset.d,t=S.trend;if(t.length<2)continue;const y=t.map(r=>r[q]);let a=Math.min(...y),z=Math.max(...y);const pd=d?.04:4;if(z-a<pd){a-=pd/2;z+=pd/2}const X1=x=>4+(x-t[0][0])/(t[t.length-1][0]-t[0][0]||1)*(w-60),Y=x=>14+(z-x)/(z-a)*(h-32);v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.innerHTML=`<path d="M4 ${h-14}H${w-56}" stroke="currentColor" opacity=".3"/><path d="${t.map((r,i)=>(i?'L':'M')+X1(r[0]).toFixed(1)+' '+Y(r[q]).toFixed(1)).join('')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X1(t[t.length-1][0])}" cy="${Y(y[y.length-1])}" r="4" fill="var(--blue)"/><text x="${w-50}" y="${Y(y[y.length-1])+5}" font-size="15" font-weight="700" fill="currentColor">${fx(y[y.length-1],d)}</text><text x="4" y="${Y(y[0])>h/2?Y(y[0])-8:Y(y[0])+18}" font-size="13" fill="currentColor">${fx(y[0],d)}</text>`}
+ $('dR').onclick=()=>{const k2=S.cid;$('dlg').close();start(k2)};$('dO').onclick=()=>{$('dlg').close();quit()};if($('dK'))$('dK').onclick=()=>{S.over=null;$('dlg').close()};for(const x of $('dl').querySelectorAll('[data-close]'))x.onclick=()=>$('dlg').close();actR()}
+// ---- paciente
+$('pt').innerHTML=`<defs><linearGradient id="gW" x1="0" x2="1"><stop offset="0" stop-color="#fbe9e2"/><stop offset="1" stop-color="#e9c8bd"/></linearGradient><clipPath id="cF"><path d="M140 92q0 -46 40 -46t40 46q0 28 -12 46q-12 18 -28 18t-28 -18q-12 -18 -12 -46z"/></clipPath></defs>
+<path d="M30 300V118q0 -44 46 -44h208q46 0 46 44V300z" fill="#c96a5d" opacity=".45"/><path d="M74 300L92 96q4 -26 30 -26h116q26 0 30 26l18 204z" fill="#fffaf7"/><path d="M96 92q84 -26 168 0l3 30q-87 -24 -174 0z" fill="#f0d9d0"/>
+<g id="pB"><path id="pN" d="M160 138h40v44h-40z" fill="#e8b79a"/><g id="pE" stroke="#8a4a3a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M165 150L173 190M195 150L187 190"/><path d="M172 186q8 7 16 0"/></g>
+<g id="pC"><path d="M72 300q-6 -78 34 -104q26 -14 54 -18q20 16 40 0q28 4 54 18q40 26 34 104z" fill="#7fb0cf"/><path d="M160 178q20 18 40 0l6 8q-26 24 -52 0z" fill="#5d92b5"/><path d="M180 198V300M112 226q30 -12 60 -4M248 226q-30 -12 -60 -4" stroke="#5d92b5" stroke-width="3" fill="none"/><path d="M72 300q-4 -60 16 -86q10 30 12 86zM288 300q4 -60 -16 -86q-10 30 -12 86z" fill="#6ba0c1"/></g>
+<g id="pH"><path d="M136 100q-10 -62 44 -64q54 2 44 64q-4 -22 -14 -28q-32 8 -62 0q-10 8 -12 28z" id="pHr" fill="#4a3630"/><path id="pF" d="M140 92q0 -46 40 -46t40 46q0 28 -12 46q-12 18 -28 18t-28 -18q-12 -18 -12 -46z" fill="#eebfa3"/><path d="M180 40q44 4 40 60q-4 40 -28 54q14 -50 -12 -114z" fill="#000" opacity=".07" clip-path="url(#cF)"/><path id="pH2" d="M139 92q-2 -48 41 -50q43 2 41 50q-6 -20 -16 -26q-26 6 -50 0q-10 6 -16 26z" fill="#4a3630"/>
+<g id="pEy"><ellipse cx="163" cy="98" rx="8" ry="5" fill="#fff"/><ellipse cx="197" cy="98" rx="8" ry="5" fill="#fff"/><circle cx="163" cy="98" r="3.6" fill="#2b1022"/><circle cx="197" cy="98" r="3.6" fill="#2b1022"/></g><g id="pLd" fill="none" stroke="#7a4434" stroke-width="3" stroke-linecap="round"><path d="M154 99q9 5 18 0M188 99q9 5 18 0"/></g><g id="pBr" stroke="#4a3630" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M153 87q9 -6 19 -2"/><path d="M207 87q-9 -6 -19 -2"/></g><path d="M180 100l-5 16h9" stroke="#b9775f" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse id="pMo" cx="180" cy="131" rx="11" ry="5" fill="#9a4b4b"/>
+<g id="pSw" fill="#bfe0f7"><path d="M150 70q-4 8 0 10q4 -2 0 -10zM211 74q-4 8 0 10q4 -2 0 -10zM172 60q-4 8 0 10q4 -2 0 -10z"/></g><g id="pMk"></g></g></g><g id="pTb"></g>`;
+const lerp=(a,b,t)=>`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')})`;let mkS='';
+function ptR(){const cy=E.cl((.90-S.sao2)/.2,0,1),pal=E.cl((105-S.sbp)/40,0,1),red=c.ret&&S.co2>75?.3:0;const col=lerp([238,191,163],[150,160,186],cy*.8).replace('rgb(','').replace(')','').split(',').map(Number);const c2=lerp(col,[236,224,214],pal*.7);$('pF').setAttribute('fill',c2);$('pN').setAttribute('fill',c2);$('pMo').setAttribute('fill',lerp([154,75,75],[84,86,140],cy));
+ const ol=c.age>62?'#b9b2ad':'#4a3630';$('pHr').setAttribute('fill',ol);$('pH2').setAttribute('fill',ol);
+ const k=E.cl(S.A/E.cap(S,c),0,1),V0=S.m.V,pm=S.m.pm||0;const ex=E.cl((S.m.V-(S.vm=(S.vm??V0)+((V0)-(S.vm??V0))*.01))/.5,-1,1);
+ $('pE').setAttribute('opacity',E.cl((k-.2)*1.5,0,1)*E.cl(.35+pm/Math.max(4,S.A)*.65,0,1));$('pC').setAttribute('transform',`translate(180 300) scale(${(1+ex*.035).toFixed(4)} ${(1+ex*.05).toFixed(4)}) translate(-180 -300)`);
+ $('pH').setAttribute('transform',S.gcs<13?`translate(8 10) rotate(${(15-S.gcs)*1.8} 180 160)`:`translate(0 ${(-pm/Math.max(6,S.A)*k*4).toFixed(1)})`);
+ const open=S.gcs>=14&&S.sed<.4,h=S.gcs>=11;$('pEy').setAttribute('opacity',h?1:0);$('pEy').setAttribute('transform',`translate(0 ${98*(1-(open?(S.borg>6?1.25:1):.45))}) scale(1 ${open?(S.borg>6?1.25:1):.45})`);$('pLd').setAttribute('opacity',open?0:1);$('pBr').setAttribute('transform',S.borg>5?'translate(0 -4)':'');$('pMo').setAttribute('ry',S.borg>6?8:3.4);$('pSw').setAttribute('opacity',E.cl((S.borg-5)/3,0,1));
+ const mk=S.niv&&S.maskOff<=0?S.mask:S.hfnc?'hf':S.o2==='aire'?'':'o2'+S.o2;if(mk!==mkS){mkS=mk;const tb='<path d="M180 142q4 30 56 40t90 60" stroke="#4f95e0" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M180 142q4 30 56 40t90 60" stroke="#9cc8f4" stroke-width="3" stroke-dasharray="3 7" fill="none"/>';
+  const str='<path d="M146 112L133 96M214 112L227 96M147 136L131 130M213 136L229 130" stroke="#24508a" stroke-width="7"/>';
+  $('pMk').innerHTML=false?'':mk==='bn_nv'?`${str}<path d="M180 106q16 0 24 14q8 20 0 28q-8 7 -24 7t-24 -7q-8 -8 0 -28q8 -14 24 -14z" fill="#dff0ff" fill-opacity=".62" stroke="#6aa5dd" stroke-width="5"/>`:mk==='dom_v'||mk==='sn_nv'?`${str}<path d="M180 84q12 2 22 22q12 26 4 38q-10 10 -26 10t-26 -10q-8 -12 4 -38q10 -20 22 -22z" fill="#dff0ff" fill-opacity=".62" stroke="#6aa5dd" stroke-width="5"/>${mk==='dom_v'?'<path d="M170 110h.1M180 108h.1M190 110h.1" stroke="#24508a" stroke-width="4.5" stroke-linecap="round"/>':''}`:mk==='hf'?'<path d="M138 104q20 18 36 14h12q16 4 36 -14" stroke="#4f95e0" stroke-width="6" fill="none"/><path d="M174 119v-7M186 119v-7" stroke="#4f95e0" stroke-width="5"/>':mk?`<path d="M150 112L139 98M210 112L221 98" stroke="#5c9c74" stroke-width="3"/><path d="M180 92q10 2 18 18q8 20 2 28q-8 6 -20 6t-20 -6q-6 -8 2 -28q8 -16 18 -18z" fill="#d9f2df" fill-opacity=".7" stroke="#5c9c74" stroke-width="3"/>${mk==='o2res'?'<path d="M168 146q-8 42 12 46q20 -4 12 -46z" fill="#e9f7ec" fill-opacity=".8" stroke="#5c9c74" stroke-width="3"/>':''}`:'';
+  $('pTb').innerHTML=mk==='hf'?'<path d="M222 104q40 60 104 130" stroke="#4f95e0" stroke-width="8" fill="none"/>':S.niv&&S.maskOff<=0?tb:''}}
+function say(){const o=on();if(S.over==='pcr')return'…';if(S.gcs<=8)return'(no responde, ronca)';if(S.gcs<=12)return'Mmm… déjame… dormir…';if(S.ptx>.4)return'¡Me duele aquí! ¡No… puedo…!';if(S.maskOff>0&&S.niv)return'¡Quítamelo! ¡No quiero eso!';if(o&&(S.un||0)>50)return'Me entra el aire en los ojos…';if(o&&S.x&&S.x.ai>.2)return'Esto… no va conmigo. Sopla cuando no toca.';if(o&&S.riseSlow>.15)return'No me llega… el aire.';if(S.borg>7.5)return S.expl?'No… puedo… hablar…':'¡Me… ahogo! ¿Qué me vais a hacer?';if(S.borg>5.5)return o?'Aprieta… pero ayuda… un poco.':'Me falta… el aire.';if(S.borg>3.5)return'Voy algo mejor. ¿Cuánto rato es esto?';if(S.dry>.6)return'Tengo la boca seca como un corcho.';return o?'Respiro bien. ¿Podré comer algo luego?':'Estoy mejor, gracias.'}
+let sayT='';
+function signs(){const k=S.A/E.cap(S,c),t=say();if(t!==sayT){sayT=t;$('bub').textContent=t}
+ const R=[['Trabajo respiratorio',k>.62?'Máximo: cuello, costillas hundidas, abdomen paradójico':k>.4?'Usa músculos del cuello':k>.22?'Algo aumentado':'Cómodo'],['Disnea',`${fx(S.borg)}/10`],['Conciencia',`Glasgow ${S.gcs}${S.gcs<15?S.gcs<9?', coma':', somnoliento':''}`],['Tolera la máscara',!S.niv?'Sin máscara':S.tol>65?'Bien':S.tol>40?'Regular':'Mal: se la va a quitar'],['Piel nasal',S.skin>.5?'Herida':S.skin>.15?'Enrojecida':'Íntegra']];$('sg').innerHTML=R.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
+// ---- lienzos
+let W=0,Hh=0,wM=0;const cv=$('cV'),cx=cv.getContext('2d'),cmn=$('cM'),cy=cmn.getContext('2d');
+function sizeC(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);wM=cmn.clientWidth;cmn.width=wM*d;cmn.height=84*d;cy.setTransform(d,0,0,d,0,0)}
+const roS=new ResizeObserver(()=>{if(run&&(cv.clientWidth!==W||cmn.clientWidth!==wM))sizeC()});roS.observe(cv);roS.observe(cmn);
+const SW=14;
+function rng(){const s=S.set,pk=s.mode==='CPAP'?s.cpap:s.peep+s.ps;return Math.max(20,Math.ceil((pk+5)/10)*10)}
+let fMx=60,vMx=.6;
+function drawV(){cx.clearRect(0,0,W,Hh);const L=40,X=t=>L+(t%SW)/SW*(W-L-6),now=curT;cx.font='500 13px "Saira Semi Condensed",sans-serif';
+ const hf=S.hfnc,rows=hf?[{k:2,h:.36,mn:0,mx:60,c:'#f4f0f2',n:'Flujo entregado L/min'},{k:3,h:.30,mn:20,mx:100,c:'#7cc0ff',n:'FiO₂ que llega al paciente % (estimada)'},{k:1,h:.34,mn:0,mx:10,c:'#ff5c4d',n:'Presión proximal mbar'}]:[{k:1,h:.34,mn:0,mx:rng(),c:'#ff5c4d',n:'Pva mbar'},{k:2,h:.36,mn:-fMx,mx:fMx,c:'#f4f0f2',n:'Flujo L/min'},{k:3,h:.30,mn:0,mx:vMx,c:'#ffe04a',n:'Volumen mL'}];
+ if(!S.niv&&!hf){cx.fillStyle='#b9adb4';cx.font='500 16px "Saira Semi Condensed",sans-serif';cx.fillText(S.hfPend!=null?'Montando el alto flujo…':'Sin soporte. Oxígeno convencional.',24,46);return}
+ const bot=xray&&!hf?58:8;const lb=[];let y=10,fm=30,vm=.3;const vis=buf.filter(q=>q[0]>now-SW+.5);if(!hf){for(const q of vis){fm=Math.max(fm,Math.abs(q[2]));vm=Math.max(vm,q[3])}}fMx+=(Math.ceil(fm*1.1/20)*20-fMx)*.1;vMx+=(Math.ceil(vm*1.15/.2)*.2-vMx)*.1;
+ for(const r of rows){const hh=r.h*(Hh-bot-26)-14,Y=v=>y+hh-(Math.min(r.mx,Math.max(r.mn,v))-r.mn)/(r.mx-r.mn)*hh;cx.strokeStyle='#3a3036';cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Y(0));cx.lineTo(W-6,Y(0));cx.stroke();cx.fillStyle='#a3969d';cx.textAlign='right';cx.fillText(r.k===3&&!hf?fx(Math.round(r.mx*10)*100):fx(r.mx),L-5,y+10);cx.fillText(fx(r.mn),L-5,y+hh+3);cx.textAlign='left';lb.push([r.c,r.n,y+8]);
+  for(const part of [0,1]){const seg=vis.filter(q=>Math.floor(q[0]/SW)===Math.floor(now/SW)-part&&(part===0||q[0]%SW>now%SW+.35));if(seg.length<2)continue;
+   let i=0;while(i<seg.length-1){const sp=seg[i][4];let j=i;while(j<seg.length-1&&seg[j][4]===sp)j++;if(sp&&!hf){cx.fillStyle=r.c;cx.globalAlpha=.55;cx.beginPath();cx.moveTo(X(seg[i][0]),Y(0));for(let k=i;k<=j;k++)cx.lineTo(X(seg[k][0]),Y(seg[k][r.k]));cx.lineTo(X(seg[j][0]),Y(0));cx.fill();cx.globalAlpha=1}i=Math.max(j,i+1)}
+   cx.strokeStyle=r.c;cx.lineWidth=1.8;cx.lineJoin='round';cx.beginPath();seg.forEach((q,k)=>k?cx.lineTo(X(q[0]),Y(q[r.k])):cx.moveTo(X(q[0]),Y(q[r.k])));cx.stroke()}
+  y+=hh+20}
+ if(xray&&!hf){const y0=Hh-48,A=Math.max(10,S.A*1.2);lb.push(['#7cc0ff','Esfuerzo del paciente (cmH₂O, hacia abajo)',y0+34,1]);cx.fillStyle='#a3969d';cx.textAlign='right';cx.fillText('0',L-5,y0+4);cx.fillText('−'+fx(A),L-5,y0+42);cx.textAlign='left';cx.strokeStyle='#3a3036';cx.beginPath();cx.moveTo(L,y0);cx.lineTo(W-6,y0);cx.stroke();cx.fillStyle='#7cc0ff';for(const part of[0,1]){const seg=vis.filter(q=>Math.floor(q[0]/SW)===Math.floor(now/SW)-part&&(part===0||q[0]%SW>now%SW+.35));if(seg.length<2)continue;cx.beginPath();cx.moveTo(X(seg[0][0]),y0);seg.forEach(q=>cx.lineTo(X(q[0]),y0+Math.max(0,q[5])/A*38));cx.lineTo(X(seg[seg.length-1][0]),y0);cx.globalAlpha=.4;cx.fill();cx.globalAlpha=1}}
+ if(xray&&!hf){const N={I:'sin respuesta',A:'sola',D:'doble',L:'tarde',P:'pronto',O:'garganta cerrada'};cx.fillStyle='#ffd21f';cx.textAlign='center';let lx=-99;const off=S.m.clock-curT;for(const k of S.marks){const t=k[0]-off;if(!N[k[1]]||t<now-SW+.6||t>now)continue;const x=X(t);cx.beginPath();cx.moveTo(x-5,y-6);cx.lineTo(x+5,y-6);cx.lineTo(x,y+1);cx.fill();if(x-lx>84){cx.fillText(N[k[1]],Math.min(W-40,Math.max(L+30,x)),y-10);lx=x}}cx.textAlign='left'}
+ const gx=X(now);cx.fillStyle='#070506';cx.fillRect(gx,0,8,Hh);for(const q of lb){cx.fillStyle=q[0];if(q[3]){cx.textAlign='right';cx.fillText(q[1],W-12,q[2]);cx.textAlign='left'}else cx.fillText(q[1],L+6,q[2])}}
+let hp=0,monB=[];
+function drawM(){const w=wM;cy.clearRect(0,0,w,84);const X=t=>(t%6)/6*w,now=curT;for(const [k,y0,sc,col] of[[1,32,26,'#57e08a'],[2,78,30,'#6cc5ff']]){cy.strokeStyle=col;cy.lineWidth=1.8;for(const p of[0,1]){const g=monB.filter(q=>Math.floor(q[0]/6)===Math.floor(now/6)-p&&(p===0||q[0]%6>now%6+.2));cy.beginPath();g.forEach((q,i)=>i?cy.lineTo(X(q[0]),y0-q[k]*sc):cy.moveTo(X(q[0]),y0-q[k]*sc));cy.stroke()}}}
+const ecg=p=>.12*Math.exp(-(((p-.18)/.03)**2))-.12*Math.exp(-(((p-.285)/.01)**2))+Math.exp(-(((p-.31)/.013)**2))-.25*Math.exp(-(((p-.34)/.012)**2))+.24*Math.exp(-(((p-.56)/.055)**2)),pl=p=>{const q=(p+.45)%1;return Math.max(0,Math.sin(Math.PI*Math.min(1,q/.42)))*.9*(q<.42?1:0)+.28*Math.exp(-(((q-.55)/.09)**2))};
+function readouts(){const o=on(),n=numbers();$('mv').innerHTML=[['FC',fx(S.hr),'#57e08a'],['PA',`${fx(S.sbp)}/${fx(S.dbp)}`,'#ff9d8e','bp'],['SpO₂',fx(Math.min(100,S.spo2)),'#6cc5ff'],['FR',fx(rrV(S)),'#ffe04a']].map(v=>`<div class="${v[3]||''}" style="color:${v[2]}">${v[0]}<b>${v[1]}</b></div>`).join('');
+ const un=o&&n.un>60,z=(v,d=0)=>o?un?`(${fx(v,d)})`:fx(v,d):'–',cp=S.set.mode==='CPAP';const al=alarms.map(a=>a[0]);const q=(l,v,b,y)=>`<div class="${b?'big':''} ${y?'y':''}">${l}<b>${v}</b></div>`;
+ $('nm').innerHTML=S.hfnc?q('Flujo L/min',S.set.flow,1)+q('FiO₂ programada %',S.set.fio2)+q('FiO₂ que llega %',fx(S.fi*100))+q('SpO₂ %',fx(S.spo2))+q('FR /min',fx(rrV(S)))+q('ROX',fx(E.rox(S),1),0,E.rox(S)<4.88)+q('Umbral ROX','≥ 4,88'):q('P pico mbar',o?fx(n.pk):'–',1,al.includes(111))+q('PEEP',o?fx(n.pe):'–')+q('Vt mL',z(n.vt),0,al.includes(104)||al.includes(101))+q('Vt/kg',z(n.vt/S.ibw,1))+q('MV L/min',z(n.mv,1),0,al.includes(121))+q('Frec /min',o?fx(n.r):'–',0,al.includes(140)||al.includes(141))+q('I:E',o&&!cp&&n.r>0?`1:${fx(Math.max(.1,60/n.r/n.ti-1),1)}`:'–')+q('Fuga L/min',o?fx(n.lf):'–',0,al.includes(130))+q('% Spont',o?fx(cp?100:n.sp):'–')+q('FiO₂ %',o?fx(S.fi*100):'–');
+ const a=alarms[0];$('al').className='al '+(a?a[1]:'');$('al').textContent=a?`${a[0]}  ${a[2]}${alarms.length>1?`  (+${alarms.length-1})`:''}${mute>0?'  · silenciada':''}`:S.niv?'Sin alarmas':S.hfnc?'Alto flujo activo':'En espera, sin ventilación';$('stT').textContent=S.hfnc?'HFOT':S.mounted?`VNI · Circuito ${E.CIRC[S.circ]?.bv||''} · ${S.set.mode==='PAC'?'P-A/C':S.set.mode}`:'';$('clk').textContent=lab?'':hm(S.t)+' h'}
+function ui0(){[...$('spd').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===speed))}
+function ui(){ui0();mountR();if(S.mounted||S.hfnc)setR();else{ctlR()}if(!lab){actR();drawLog();signs();tutR()}else labR();limR();alarmCalc(0);readouts();ptR()}
+// ---- laboratorio
+function labR(){const ti0=()=>c.tiN||Math.round(E.cl(.4*60/Math.max(6,S.rr),.5,1.25)*100)/100;
+ const R=[['C','Complianza (mL/cmH₂O)',15,100,1,()=>c.C*1000,v=>{c.C=v/1000},'Baja: pulmón o tórax rígidos.'],['R','Resistencia de vías aéreas (cmH₂O·s/L)',4,35,1,()=>c.Rin,v=>{c.Rin=v;c.Rex=v*1.35;c.ob=v>13?1:0},'Limita sobre todo la espiración: por encima de 13 los bronquios se colapsan al espirar, atrapan aire y aparece auto-PEEP.'],['A','Esfuerzo del paciente (cmH₂O)',-30,0,1,()=>-Math.round(S.A),v=>{S.A=-v},'Presión que generan sus músculos al inspirar: siempre negativa. −5 es un esfuerzo bajo; −20 o más, intenso.'],['F','Frecuencia que quiere el paciente (/min)',6,45,1,()=>S.rr,v=>{S.rr=v}],['T','Ti neural del paciente (s)',.4,2.5,.05,ti0,v=>{c.tiN=v},'Cuánto dura la inspiración que quiere el paciente, no la de la máquina. Si no coinciden, aparecen ciclado prematuro, doble disparo o ciclado tardío.'],['U','Colapso de la vía aérea superior (cmH₂O)',0,14,1,()=>c.ua||0,v=>{c.ua=v||0},'PEEP necesaria para que la garganta no se cierre (obesidad, apnea del sueño). 0 = sin colapso.'],['L','Fuga no intencionada (L/min)',0,120,5,()=>S.labUn,v=>{S.labUn=v;S.un=v}]];
+ const SC=[['Normal',[50,8,-7,18,1,0,8],'Pulmón y esfuerzo normales.'],['EPOC',[70,17,-6,26,.85,0,10],'Resistencia alta y espiración larga: auto-PEEP.'],['Pulmón rígido (SDRA, neumonía)',[25,7,-16,30,.8,0,10],'Complianza baja con impulso alto: respira rápido y hondo.'],['Tórax rígido (obesidad-hipoventilación)',[30,10,-12,22,1.1,8,12],'Complianza baja por la pared torácica, impulso menor y garganta que se cierra con PEEP baja.'],['Bomba débil (neuromuscular)',[45,8,-3,24,.9,0,8],'Pulmón casi normal, músculos sin fuerza.'],['Fuga',[50,9,-6,14,1.2,0,80],'Fuga no intencionada alta: el flujo no cae y suelta tarde.']];
+ if(!$('lbC'))$('labP').innerHTML=R.map(r=>`<label for="lb${r[0]}">${r[1]}: <span id="lv${r[0]}"></span><input id="lb${r[0]}" type="range" min="${r[2]}" max="${r[3]}" step="${r[4]}" style="width:100%;accent-color:var(--blue);height:32px">${r[7]?`<span class="small" style="display:block;font-weight:500">${r[7]}</span>`:''}</label>`).join('')+`<div><h2>Escenas listas</h2><div class="b" id="lbP">${SC.map((x,i)=>`<button data-p="${i}" title="${x[2]}">${x[0]}</button>`).join('')}</div><p class="small" id="lbD" style="margin-top:8px"></p></div>`;
+ const sh=v=>String(Math.round(v*100)/100).replace('.',',').replace('-','−');
+ R.forEach(r=>{const e=$('lb'+r[0]);e.value=r[5]();$('lv'+r[0]).textContent=sh(r[5]());e.oninput=()=>{r[6](+e.value);$('lv'+r[0]).textContent=sh(+e.value)}});
+ $('lbP').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=SC[+b.dataset.p];R.forEach((r,i)=>r[6](x[1][i]));$('lbD').textContent=x[0]+': '+x[2];labR()}}
+// ---- bucle
+function frame(n){requestAnimationFrame(frame);if(!run||$('vS').hidden||document.hidden){last=n;return}const dt=Math.max(0,Math.min(.06,(n-last)/1000));last=n;if(dt<.001)return;if(speed===0&&!lab||S.over||$('dlg').open)return;
+ if(mute>0){mute-=dt;if(mute<=0)ctlR()}
+ const P=E.par(S,c);P.un=lab?S.labUn:E.unleak(S,c);if(lab)S.un=S.labUn;const k=Math.max(1,Math.round(dt/.006)),h=dt/k;for(let i=0;i<k;i++){E.step(S,c,h,P);if(i%3===0&&!frozen){curT+=h*Math.min(3,k-i);const ns=(Math.random()-.5);const hh=S.m;buf.push(S.hfnc?[curT,Math.max(0,S.set.flow/15-hh.flow*60*.025)+ns*.05,S.set.flow+ns*.6,S.fi*100+ns*.2,0,0]:[curT,hh.Pm+ns*.15,hh.flow*60+ns*1.2+(hh.noi||0)*.6,Math.max(0,hh.vd||0),hh.ph==='I'&&hh.spont&&E.on(S)&&S.set.mode!=='CPAP'?1:0,hh.pm||0]);hp+=h*Math.min(3,k-i)*S.hr/60;const p0=hp%1;monB.push([curT,ecg(p0),pl(p0)*(S.sbp<75?.45:1)])}}
+ while(buf.length&&buf[0][0]<curT-SW)buf.shift();while(monB.length&&monB[0][0]<curT-6)monB.shift();
+ if(!lab){E.ctrl(S,c,dt);const dm=dt/60*speed;E.slow(S,c,dm);acc+=dm;if(acc>.2){tick(acc);acc=0}}else{S.t+=dt/60;S.x=E.ai(S)}
+ if(S.over)return;if(!frozen)drawV();if(!lab){drawM();ptR()}
+ tutT+=dt;if(tutT>.35){alarmCalc(tutT);readouts();if(!lab){signs();tutR()}tutT=0}
+ beepT-=dt;if(sndOn&&mute<=0&&beepT<=0&&alarms.length&&alarms[0][1]!=='I'){if(alarms[0][1]==='H'){[0,.18,.36,.62,.8].forEach((t,i)=>beep(i>2?880:740,.14,t));beepT=2.4}else{[0,.22,.44].forEach(t=>beep(587,.16,t));beepT=5}}}
+requestAnimationFrame(frame);
+const h=self.claude?.hot;h?.snapshot(()=>S&&run&&!lab?{S,q:consults,mode}:{mode});const boot=d=>{if(d?.mode!=null)mode=d.mode;pickR();if(d?.S){try{start(d.S.cid,d)}catch{}}};h?.ready?h.ready(boot):boot(h?.data);
+// ---- vistas
+function route(){const x=location.hash.slice(1),s=x.startsWith('simulador');$('vG').hidden=s;$('vS').hidden=!s;$('tabG').toggleAttribute('aria-current',!s);$('tabS').toggleAttribute('aria-current',s);for(const[a,b]of[['tabG',!s],['tabS',s]])b?$(a).setAttribute('aria-current','page'):$(a).removeAttribute('aria-current');if(!s&&x.startsWith('s-')&&$(x))$(x).scrollIntoView();else scrollTo(0,0);last=performance.now()}
+addEventListener('hashchange',route);route();
+self.__sim={get S(){return S},start,adv:n=>{for(let i=0;i<n&&!S.over;i++){E.adv(S,c,1);tick(1)}ui()},advise,goals,report};
+}
+</script><script data-goatcounter="https://mundoemergencia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

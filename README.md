@@ -35,6 +35,7 @@ Otros módulos:
 - **Ventiladores en VMNI** (pantalla de cada equipo: bellavista, Servo-u, Hamilton T1, Monnal T60, Medumat): https://drcarlosviru-hash.github.io/simulador-vmni/ventiladores.html
 - **Repaso de VMNI y fisiología** (10 lecciones): https://drcarlosviru-hash.github.io/simulador-vmni/repaso.html
 - **Guía visual de VMNI** (flujogramas, casos, glosario): https://drcarlosviru-hash.github.io/simulador-vmni/guia.html
+- **VMNI desde cero · bellavista** (guía explicada desde lo básico y simulador del bellavista 1000 con 10 casos de muy sencillos a muy complejos, montaje de tubuladura y mascarilla, trigger de flujo o de presión, asincronías, fuga y alto flujo con índice ROX; revisado por Javier Navarro, neumólogo de UCRI): https://drcarlosviru-hash.github.io/simulador-vmni/vmni-desde-cero.html
 
 Resúmenes interactivos de los dos libros de referencia (redacción y esquemas propios; no sustituyen a los originales):
 - **ERS Practical Handbook of Noninvasive Ventilation**, 2.ª ed., 2026 (49 fichas, 29 flujogramas, parámetros, asincronías, HACOR y casos): https://drcarlosviru-hash.github.io/simulador-vmni/libro-ers.html
